@@ -1,0 +1,53 @@
+{
+  "_synthesised": "Synthesised from the OpenSubsonic spec and Navidrome 0.64 source, not recorded: no Navidrome credentials existed when this was written. See README.md.",
+  "subsonic-response": {
+    "status": "ok",
+    "version": "1.16.1",
+    "type": "navidrome",
+    "serverVersion": "0.64.0 (1072e9f7)",
+    "openSubsonic": true,
+    "playlists": {
+      "playlist": [
+        {
+          "id": "1Aa2Bb3Cc4Dd5Ee6Ff7Gg8",
+          "name": "chill",
+          "comment": "deadwax:chill · kept in sync with manifests/chill.json by deadwax. Edits made here are carried into the manifest.",
+          "songCount": 2,
+          "duration": 368,
+          "public": true,
+          "owner": "listener",
+          "created": "2026-10-01T09:12:03.118Z",
+          "changed": "2026-10-06T07:40:51.902Z",
+          "coverArt": "pl-1Aa2Bb3Cc4Dd5Ee6Ff7Gg8",
+          "readonly": false
+        },
+        {
+          "id": "9Zz8Yy7Xx6Ww5Vv4Uu3Tt2",
+          "name": "chill (mine)",
+          "comment": "deadwax:chill copied from listener",
+          "songCount": 1,
+          "duration": 191,
+          "public": true,
+          "owner": "friend",
+          "created": "2026-10-01T09:12:03.118Z",
+          "changed": "2026-10-06T07:40:51.902Z",
+          "coverArt": "pl-9Zz8Yy7Xx6Ww5Vv4Uu3Tt2",
+          "readonly": true
+        },
+        {
+          "id": "0Kk1Ll2Mm3Nn4Oo5Pp6Qq7",
+          "name": "doom",
+          "comment": "Auto-imported from 'Playlists/doom.m3u8'",
+          "songCount": 214,
+          "duration": 51022,
+          "public": false,
+          "owner": "listener",
+          "created": "2026-10-01T09:12:03.118Z",
+          "changed": "2026-10-06T07:40:51.902Z",
+          "coverArt": "pl-0Kk1Ll2Mm3Nn4Oo5Pp6Qq7",
+          "readonly": true
+        }
+      ]
+    }
+  }
+}

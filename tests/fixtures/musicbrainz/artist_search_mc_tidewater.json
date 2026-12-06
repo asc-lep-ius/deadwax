@@ -1,0 +1,19 @@
+{
+  "created": "2026-12-01T00:00:00.000Z",
+  "count": 1,
+  "offset": 0,
+  "artists": [
+    {
+      "id": "a1a1a1a1-0000-4000-8000-000000000003",
+      "type": "Person",
+      "score": 100,
+      "name": "Marlow Okafor",
+      "sort-name": "Okafor, Marlow",
+      "life-span": {"ended": null},
+      "aliases": [
+        {"sort-name": "Tidewater, MC", "name": "MC Tidewater", "locale": null, "type": "Artist name", "primary": null, "begin-date": null, "end-date": null},
+        {"sort-name": "Tidewater", "name": "Tidewater", "locale": null, "type": "Search hint", "primary": null, "begin-date": null, "end-date": null}
+      ]
+    }
+  ]
+}

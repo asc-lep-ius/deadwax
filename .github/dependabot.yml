@@ -1,0 +1,20 @@
+# The public repo's update bot (#136): the pinned GitHub Actions and the image's
+# Python base, nothing else. Python dependencies are pinned on purpose in
+# uv.lock and moved by hand on the private side, and the narrate pins are
+# measured decisions (CLAUDE.md, Dependencies).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    # The python base only; uv and tailscale are pinned beside compose.yaml's.
+    allow:
+      - dependency-name: python

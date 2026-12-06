@@ -1,0 +1,4 @@
+Processing query: https://music.youtube.com/watch?v=StudioSmoke|https://open.spotify.com/track/0eGsygTp906u18L0Oimnem
+Found 1 song in 1 album
+ERROR: [youtube] StudioSmoke: Sign in to confirm you're not a bot. This helps protect our community. Learn more
+AudioProviderError: YT-DLP download error - https://music.youtube.com/watch?v=StudioSmoke

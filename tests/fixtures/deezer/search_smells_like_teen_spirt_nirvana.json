@@ -1,0 +1,129 @@
+{
+ "synthetic": "Synthetic: written in the shape of Deezer's public search, not recorded from it. The ids are invented and there is no rank; the hits, their order, ISRCs, titles, durations, artists and albums are the metadata the tests assert on.",
+ "typed": "smells like teen spirt nirvana",
+ "answer": {
+  "data": [
+   {
+    "id": 50001,
+    "title": "Smells Like Teen Spirit",
+    "isrc": "USGF19942501",
+    "duration": 301,
+    "artist": {
+     "name": "Nirvana"
+    },
+    "album": {
+     "title": "Nevermind (Remastered)"
+    }
+   },
+   {
+    "id": 50002,
+    "title": "Smells Like Teen Spirit (Live In Del Mar, California/1991)",
+    "isrc": "USGF19610505",
+    "duration": 289,
+    "artist": {
+     "name": "Nirvana"
+    },
+    "album": {
+     "title": "Nevermind (30th Anniversary Super Deluxe)"
+    }
+   },
+   {
+    "id": 50003,
+    "title": "Smells Like Teen Spirit (1992/Live at Reading)",
+    "isrc": "USUM70995906",
+    "duration": 285,
+    "artist": {
+     "name": "Nirvana"
+    },
+    "album": {
+     "title": "Live at Reading"
+    }
+   },
+   {
+    "id": 50004,
+    "title": "Smells Like Teen Spirit",
+    "isrc": "QZHNC2145712",
+    "duration": 239,
+    "artist": {
+     "name": "Malia J"
+    },
+    "album": {
+     "title": "Smells Like Teen Spirit"
+    }
+   },
+   {
+    "id": 50005,
+    "title": "Smells Like Teen Spirit (Live In Del Mar, California/1991)",
+    "isrc": "USGF19610505",
+    "duration": 287,
+    "artist": {
+     "name": "Nirvana"
+    },
+    "album": {
+     "title": "From The Muddy Banks Of The Wishkah (Live)"
+    }
+   },
+   {
+    "id": 50006,
+    "title": "Smells Like Teen Spirit (Rehearsal Demo)",
+    "isrc": "USIR10400870",
+    "duration": 338,
+    "artist": {
+     "name": "Nirvana"
+    },
+    "album": {
+     "title": "Sliver - The Best Of The Box"
+    }
+   },
+   {
+    "id": 50007,
+    "title": "Lithium (Live In Melbourne, Australia For Triple J/1992)",
+    "isrc": "AUAB02100185",
+    "duration": 283,
+    "artist": {
+     "name": "Nirvana"
+    },
+    "album": {
+     "title": "Smells Like Teen Spirit / In Bloom / On A Plain / Lithium / Breed"
+    }
+   },
+   {
+    "id": 50008,
+    "title": "Smells Like Teen Spirit (Live At The Paramount/1991)",
+    "isrc": "USUM71113789",
+    "duration": 285,
+    "artist": {
+     "name": "Nirvana"
+    },
+    "album": {
+     "title": "Live At The Paramount (Live)"
+    }
+   },
+   {
+    "id": 50009,
+    "title": "Breed (Live In Amsterdam, Netherlands/1991)",
+    "isrc": "USUG12104006",
+    "duration": 219,
+    "artist": {
+     "name": "Nirvana"
+    },
+    "album": {
+     "title": "Smells Like Teen Spirit / In Bloom / On A Plain / Lithium / Breed"
+    }
+   },
+   {
+    "id": 50010,
+    "title": "On A Plain (Live In Tokyo, Japan/1992)",
+    "isrc": "USUM72114670",
+    "duration": 192,
+    "artist": {
+     "name": "Nirvana"
+    },
+    "album": {
+     "title": "Smells Like Teen Spirit / In Bloom / On A Plain / Lithium / Breed"
+    }
+   }
+  ],
+  "total": 61
+ }
+}

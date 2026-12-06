@@ -1,0 +1,18 @@
+# An allowlist, not a denylist: the build context is only what the image is
+# built from. A checkout used as a home holds secrets/, cookies/, manifests/,
+# exports/ and caches, and the compose defaults put a whole home under data/;
+# none of it may reach a layer, so nothing is sent unless it is named here.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!NOTICE
+!src/
+!shortcuts/
+!docker/entrypoint.sh
+!docker/tools.lock
+!docker/copyleft.py
+!docker/source-bundle.sh
+!docker/upstream-sources.tsv
+**/__pycache__

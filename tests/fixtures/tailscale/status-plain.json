@@ -1,0 +1,39 @@
+{
+  "Version": "1.104.5",
+  "BackendState": "Running",
+  "Self": {
+    "ID": "nSelf",
+    "HostName": "box",
+    "DNSName": "box.tail0000.ts.net.",
+    "TailscaleIPs": [
+      "100.64.0.1"
+    ],
+    "Online": true,
+    "ExitNode": false,
+    "ExitNodeOption": true
+  },
+  "Peer": {
+    "nodekey:aaaa": {
+      "ID": "nPhone",
+      "HostName": "phone",
+      "DNSName": "phone.tail0000.ts.net.",
+      "TailscaleIPs": [
+        "100.64.0.2"
+      ],
+      "Online": true,
+      "ExitNode": false,
+      "ExitNodeOption": false
+    },
+    "nodekey:bbbb": {
+      "ID": "nLaptop",
+      "HostName": "laptop",
+      "DNSName": "laptop.tail0000.ts.net.",
+      "TailscaleIPs": [
+        "100.64.0.2"
+      ],
+      "Online": true,
+      "ExitNode": false,
+      "ExitNodeOption": false
+    }
+  }
+}

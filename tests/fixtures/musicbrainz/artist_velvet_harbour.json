@@ -1,0 +1,13 @@
+{
+  "id": "a1a1a1a1-0000-4000-8000-000000000001",
+  "type": "Group",
+  "name": "Velvet Harbour",
+  "sort-name": "Velvet Harbour",
+  "disambiguation": "",
+  "country": "GB",
+  "life-span": {"begin": "1991", "end": null, "ended": false},
+  "genres": [
+    {"id": "a1a1a1a1-0000-4000-8000-0000000000a1", "name": "harbour pop", "count": 2, "disambiguation": ""},
+    {"id": "a1a1a1a1-0000-4000-8000-0000000000a2", "name": "brine wave", "count": 1, "disambiguation": ""}
+  ]
+}

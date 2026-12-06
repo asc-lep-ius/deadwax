@@ -1,0 +1,511 @@
+# A release, on the vX.Y.Z tag tools/publish-public.sh pushes (#136): the source
+# image first, then the three images, to GHCR; the wheel and sdist to PyPI; the
+# docs to GitHub Pages and the release page. Every image is pushed by digest and
+# tagged only once each has passed its source check, matched the layers that
+# were checked, and been signed (#185); nothing reaches PyPI before that. A
+# pre-release tag, v0.0.1-rc1, goes to TestPyPI and the `rc` image tags instead,
+# and leaves the docs and `latest` alone. The moving `rc` image tag covers -aN
+# and -bN pre-releases too: check-tag-version.sh sets prerelease=true for them.
+#
+# The rc walk is `publish-public.sh --version 0.0.1-rc1 --push` from a private
+# branch whose pyproject.toml and deadwax.__version__ say 0.0.1rc1; the version
+# job refuses a tag either disagrees with, and the script refuses it first.
+#
+# No secret is stored for any of it: PyPI trusts this workflow through OIDC
+# (trusted publishing, the `pypi` and `testpypi` environments), GHCR and Pages
+# take the workflow's GITHUB_TOKEN, and cosign signs keylessly. No account is
+# named here: every path comes from github.repository and its owner.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # First, so a tag that does not name pyproject.toml's version builds nothing.
+  version:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+      prerelease: ${{ steps.check.outputs.prerelease }}
+      minor: ${{ steps.check.outputs.minor }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: check
+        run: .github/scripts/check-tag-version.sh "$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+
+  dist:
+    needs: version
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      name: ${{ steps.name.outputs.name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: "3.12"
+      - run: uv build
+      # The wheel installs on its own and its entry point runs.
+      - run: uvx --from dist/*-py3-none-any.whl deadwax --help
+      - id: name
+        run: python3 -I -c 'import tomllib; print("name=" + tomllib.load(open("pyproject.toml", "rb"))["project"]["name"])' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  # Every image and every platform is built and checked before any job pushes,
+  # so one image carrying yt-dlp, yt-dlp-ejs, spotDL or deno stops them all.
+  image-check:
+    needs: version
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: base
+            platforms: linux/amd64,linux/arm64
+          - target: books
+            platforms: linux/amd64
+          - target: books-cuda
+            platforms: linux/amd64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: contains(matrix.platforms, 'linux/arm64')
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: build amd64 for the check
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: ${{ matrix.target }}
+          platforms: linux/amd64
+          load: true
+          tags: deadwax:release-check
+          cache-from: type=gha,scope=${{ matrix.target }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.target }}
+      - run: .github/scripts/check-image-tools.sh deadwax:release-check
+      - name: build arm64 for the check
+        if: contains(matrix.platforms, 'linux/arm64')
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: ${{ matrix.target }}
+          platforms: linux/arm64
+          load: true
+          tags: deadwax:release-check-arm64
+          cache-from: type=gha,scope=${{ matrix.target }}-arm64
+          cache-to: type=gha,mode=max,scope=${{ matrix.target }}-arm64
+      - if: contains(matrix.platforms, 'linux/arm64')
+        run: .github/scripts/check-image-tools.sh deadwax:release-check-arm64
+
+  # The source image (#154, #185): the corresponding source of every copyleft
+  # package base and books install, which books-cuda adds nothing to. Pushed by
+  # digest and tagged by nothing until the tag job; its SOURCES is kept for
+  # every image leg to be checked against.
+  sources:
+    needs: [version, image-check]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+      # cosign's keyless signature.
+      id-token: write
+    outputs:
+      image: ${{ steps.image.outputs.image }}
+      digest: ${{ steps.push.outputs.digest }}
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      OWNER: ${{ github.repository_owner }}
+    steps:
+      # The toolchains a hosted runner preinstalls and this workflow never uses:
+      # the bundle and the books layers need the room.
+      - name: free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - id: image
+        run: echo "image=ghcr.io/${OWNER,,}/deadwax" >> "$GITHUB_OUTPUT"
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      # One build, two exporters: the SOURCES kept below is the pushed bundle's
+      # own. Two builds would share source-resolve only while BuildKit kept it,
+      # and a re-resolve against a Debian archive that moved would keep a list
+      # the pushed bundle does not match.
+      - id: push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: sources
+          platforms: linux/amd64
+          outputs: |
+            type=image,name=${{ steps.image.outputs.image }},push-by-digest=true,name-canonical=true,push=true
+            type=local,dest=${{ runner.temp }}/sources
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ env.VERSION }}
+          cache-from: |
+            type=gha,scope=books
+            type=gha,scope=base
+      - name: keep SOURCES, drop the local copy
+        run: |
+          bundle="$RUNNER_TEMP/sources"
+          test -s "$bundle/SOURCES"
+          test -d "$bundle/debian" && test -d "$bundle/upstream" && test -s "$bundle/README"
+          mkdir -p "$RUNNER_TEMP/sources-index"
+          cp "$bundle/SOURCES" "$RUNNER_TEMP/sources-index/SOURCES"
+          rm -rf "$bundle"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sources-index
+          path: ${{ runner.temp }}/sources-index/SOURCES
+          if-no-files-found: error
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - env:
+          IMAGE: ${{ steps.image.outputs.image }}
+          DIGEST: ${{ steps.push.outputs.digest }}
+        run: cosign sign --yes "$IMAGE@$DIGEST"
+
+  # Each leg checks its image's copyleft packages against the source image's
+  # SOURCES on every platform, pushes by digest, compares the pushed layers with
+  # the ones it checked, and signs; it tags nothing. Each stage it passes is
+  # recorded for the tag job.
+  images:
+    needs: [version, dist, image-check, sources]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+      # cosign's keyless signature.
+      id-token: write
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - target: base
+            suffix: ""
+            platforms: linux/amd64,linux/arm64
+          - target: books
+            suffix: "-books"
+            platforms: linux/amd64
+          - target: books-cuda
+            suffix: "-books-cuda"
+            platforms: linux/amd64
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      MINOR: ${{ needs.version.outputs.minor }}
+      PRERELEASE: ${{ needs.version.outputs.prerelease }}
+      OWNER: ${{ github.repository_owner }}
+      SUFFIX: ${{ matrix.suffix }}
+      TARGET: ${{ matrix.target }}
+    steps:
+      # As in sources: books-cuda leaves about 14 GB free on a runner without it.
+      - name: free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      # GHCR takes lower-case paths only, and an owner's name may not be.
+      # The bare tag is base's latest and books's `books`, as compose.yaml names them.
+      - id: tags
+        run: |
+          image="ghcr.io/${OWNER,,}/deadwax"
+          if [[ "$PRERELEASE" == true ]]; then
+            moving="rc${SUFFIX}"
+            tags="$image:${VERSION}${SUFFIX},$image:$moving"
+          else
+            moving="${SUFFIX#-}"
+            tags="$image:${VERSION}${SUFFIX},$image:${MINOR}${SUFFIX},$image:${moving:-latest}"
+          fi
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+          echo "tags=$tags" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sources-index
+          path: ${{ runner.temp }}/sources-index
+      # image-check built every platform; this amd64 build comes from its cache
+      # and is checked again, being the image the pushed one is compared with.
+      - name: build amd64 for the description
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: ${{ matrix.target }}
+          platforms: linux/amd64
+          load: true
+          tags: deadwax:release-check
+          cache-from: type=gha,scope=${{ matrix.target }}
+      - run: .github/scripts/check-image-tools.sh deadwax:release-check
+      # An image is pushed only if the source image holds the source of each of
+      # its copyleft packages at the version installed, whatever a GHA cache
+      # eviction rebuilt it with.
+      - name: source check, amd64
+        run: |
+          docker run --rm -i --entrypoint python3 deadwax:release-check -I - \
+            < docker/copyleft.py > "$RUNNER_TEMP/copyleft-amd64.tsv"
+          sh docker/check-sources.sh "$RUNNER_TEMP/copyleft-amd64.tsv" "$RUNNER_TEMP/sources-index/SOURCES"
+      # The bundle is resolved from amd64's dpkg databases. An arm64 package
+      # whose source it lacks fails here, by name, rather than ship sourceless.
+      - name: build arm64 for the source check
+        if: contains(matrix.platforms, 'linux/arm64')
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: ${{ matrix.target }}
+          platforms: linux/arm64
+          load: true
+          tags: deadwax:release-check-arm64
+          cache-from: type=gha,scope=${{ matrix.target }}-arm64
+      - name: source check, arm64
+        if: contains(matrix.platforms, 'linux/arm64')
+        run: |
+          docker run --rm -i --platform linux/arm64 --entrypoint python3 deadwax:release-check-arm64 -I - \
+            < docker/copyleft.py > "$RUNNER_TEMP/copyleft-arm64.tsv"
+          sh docker/check-sources.sh "$RUNNER_TEMP/copyleft-arm64.tsv" "$RUNNER_TEMP/sources-index/SOURCES"
+      # The Dockerfile owns the description; a multi-platform index shows its own.
+      - id: description
+        run: |
+          description=$(docker image inspect deadwax:release-check \
+            --format '{{ index .Config.Labels "org.opencontainers.image.description" }}')
+          test -n "$description"
+          echo "description=$description" >> "$GITHUB_OUTPUT"
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # By digest, with no tag: the tag job tags it once every leg is signed.
+      - id: push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: ${{ matrix.target }}
+          platforms: ${{ matrix.platforms }}
+          outputs: type=image,name=${{ steps.tags.outputs.image }},push-by-digest=true,name-canonical=true,push=true
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ env.VERSION }}
+            deadwax.sources=${{ steps.tags.outputs.image }}:${{ env.VERSION }}-sources
+          annotations: |
+            index:org.opencontainers.image.description=${{ steps.description.outputs.description }}
+            index:org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            index:org.opencontainers.image.licenses=GPL-3.0-or-later
+            index:deadwax.sources=${{ steps.tags.outputs.image }}:${{ env.VERSION }}-sources
+            manifest:deadwax.sources=${{ steps.tags.outputs.image }}:${{ env.VERSION }}-sources
+          sbom: true
+          provenance: mode=max
+          cache-from: |
+            type=gha,scope=${{ matrix.target }}
+            type=gha,scope=${{ matrix.target }}-arm64
+      - name: record pushed
+        if: always() && steps.push.outcome == 'success'
+        env:
+          DIGEST: ${{ steps.push.outputs.digest }}
+          TAGS: ${{ steps.tags.outputs.tags }}
+        run: python3 -I .github/scripts/release-tags.py record pushed "$RUNNER_TEMP/state-pushed"
+      - if: always() && steps.push.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: state-${{ matrix.target }}-pushed-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/state-pushed/state.json
+          if-no-files-found: error
+      # A cache evicted between the check and the push rebuilds what it lost,
+      # and a re-run apt-get can install what was never checked: every pushed
+      # platform's layers must be the checked image's. .Image is a map by
+      # platform for an index, and may be one config for a single platform.
+      - id: compare
+        env:
+          IMAGE: ${{ steps.tags.outputs.image }}
+          DIGEST: ${{ steps.push.outputs.digest }}
+          PLATFORMS: ${{ matrix.platforms }}
+        run: |
+          pushed=$(docker buildx imagetools inspect "$IMAGE@$DIGEST" --format '{{json .Image}}')
+          for platform in ${PLATFORMS//,/ }; do
+            case "$platform" in
+              linux/amd64) checked=deadwax:release-check ;;
+              linux/arm64) checked=deadwax:release-check-arm64 ;;
+              *) echo "::error::no checked image for $platform"; exit 1 ;;
+            esac
+            want=$(docker image inspect --format '{{json .RootFS.Layers}}' "$checked" | jq -c .)
+            got=$(jq -c --arg p "$platform" '
+              if has("rootfs")
+              then (if (.os + "/" + .architecture) == $p then .rootfs.diff_ids else null end)
+              else .[$p].rootfs.diff_ids
+              end' <<< "$pushed")
+            if [[ "$got" != "$want" ]]; then
+              echo "::error::$IMAGE@$DIGEST $platform layers $got are not those checked in $checked, $want"
+              exit 1
+            fi
+            echo "$platform: the pushed layers are the checked ones"
+          done
+      - name: record compared
+        if: always() && steps.compare.outcome == 'success'
+        env:
+          DIGEST: ${{ steps.push.outputs.digest }}
+          TAGS: ${{ steps.tags.outputs.tags }}
+        run: python3 -I .github/scripts/release-tags.py record compared "$RUNNER_TEMP/state-compared"
+      - if: always() && steps.compare.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: state-${{ matrix.target }}-compared-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/state-compared/state.json
+          if-no-files-found: error
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      # Signed by digest, so the signature covers every tag that names it.
+      - id: sign
+        env:
+          IMAGE: ${{ steps.tags.outputs.image }}
+          DIGEST: ${{ steps.push.outputs.digest }}
+        run: cosign sign --yes "$IMAGE@$DIGEST"
+      - name: record signed
+        if: always() && steps.sign.outcome == 'success'
+        env:
+          DIGEST: ${{ steps.push.outputs.digest }}
+          TAGS: ${{ steps.tags.outputs.tags }}
+        run: python3 -I .github/scripts/release-tags.py record signed "$RUNNER_TEMP/state-signed"
+      - if: always() && steps.sign.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: state-${{ matrix.target }}-signed-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/state-signed/state.json
+          if-no-files-found: error
+
+  # The only job that tags. It runs whatever came before, so a release that
+  # stopped part-way still says which digests it pushed and how far each got;
+  # it tags nothing unless the source image and every leg were signed, and the
+  # source image's tag goes first.
+  tag:
+    needs: [version, sources, images]
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      IMAGE: ${{ needs.sources.outputs.image }}
+      SOURCES_DIGEST: ${{ needs.sources.outputs.digest }}
+      SOURCES_RESULT: ${{ needs.sources.result }}
+      IMAGES_RESULT: ${{ needs.images.result }}
+      # The images job's matrix targets, every one; tests/test_release.py holds them equal.
+      LEGS: base books books-cuda
+      # A static binary at a pinned version, checked against its release
+      # sha256 before it runs, as the private CI fetches actionlint.
+      CRANE_VERSION: "0.22.1"
+      CRANE_SHA256: 0ab7a1d6932a213aed964ce97666c3077fe691c8606413674a8b3e0b9ec4cda0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: state-*
+          path: ${{ runner.temp }}/states
+      - name: fetch crane
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/crane.tar.gz" \
+            "https://github.com/google/go-containerregistry/releases/download/v${CRANE_VERSION}/go-containerregistry_Linux_x86_64.tar.gz"
+          echo "${CRANE_SHA256}  $RUNNER_TEMP/crane.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/crane.tar.gz" -C "$RUNNER_TEMP" crane
+      - if: env.IMAGE != ''
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      # crane tag points a tag at the manifest already pushed and writes nothing
+      # else, so the digest cosign signed is the one every tag names.
+      - run: |
+          mkdir -p "$RUNNER_TEMP/states"
+          CRANE="$RUNNER_TEMP/crane" python3 -I .github/scripts/release-tags.py tag "$RUNNER_TEMP/states"
+
+  # After the tags, so a release whose image fails any check publishes no package.
+  pypi:
+    needs: [version, dist, tag]
+    runs-on: ubuntu-24.04
+    environment:
+      name: ${{ needs.version.outputs.prerelease == 'true' && 'testpypi' || 'pypi' }}
+      url: ${{ needs.version.outputs.prerelease == 'true' && 'https://test.pypi.org' || 'https://pypi.org' }}/project/${{ needs.dist.outputs.name }}/${{ needs.version.outputs.version }}/
+    permissions:
+      # Trusted publishing: PyPI exchanges this job's OIDC token for an upload.
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          repository-url: ${{ needs.version.outputs.prerelease == 'true' && 'https://test.pypi.org/legacy/' || 'https://upload.pypi.org/legacy/' }}
+
+  docs:
+    needs: [version, pypi]
+    if: needs.version.outputs.prerelease == 'false'
+    runs-on: ubuntu-24.04
+    # No `github-pages` environment: its branch rules refuse a tag ref, and
+    # gh-deploy needs none, only a push to the gh-pages branch.
+    permissions:
+      # gh-deploy pushes the built site to the gh-pages branch.
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen --only-group docs
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          uv run --frozen --only-group docs mkdocs gh-deploy --strict --force --no-history
+
+  github-release:
+    needs: [version, pypi]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.version.outputs.version }}
+      PRERELEASE: ${{ needs.version.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The version's own CHANGELOG.md section; a pre-release has none.
+      - run: |
+          awk -v v="[$VERSION]" '/^## / { if (found) exit; found = (index($0, "## " v) == 1); next } found' \
+            CHANGELOG.md > notes.md
+          [[ -s notes.md ]] || echo "Pre-release $GITHUB_REF_NAME, to check the release before the first real one." > notes.md
+          flags=()
+          [[ "$PRERELEASE" == true ]] && flags+=(--prerelease)
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "deadwax $GITHUB_REF_NAME" --notes-file notes.md "${flags[@]}"

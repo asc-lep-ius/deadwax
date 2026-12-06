@@ -1,0 +1,49 @@
+name: Bug report
+description: Something deadwax does differs from what its docs say it does.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. Please leave out anything private: your
+        playlists' names, your tailnet, cookies and the contents of `secrets/.env`.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The output of `deadwax --version`, or the image tag you run.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How deadwax is installed
+      options:
+        - Container image (docker compose)
+        - pipx or pip
+        - From a checkout (uv)
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: What you ran
+      description: The command, or the step on the phone, that showed the problem.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead
+      description: The output or the log lines around it. `deadwax doctor` output helps too.
+      render: text
+    validations:
+      required: true

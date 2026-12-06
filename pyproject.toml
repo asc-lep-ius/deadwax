@@ -1,0 +1,154 @@
+[project]
+name = "deadwax-playlists"
+version = "0.1.0rc1"
+description = "A playlist archive and manifest layer: playlists kept as ordered recording identities that outlive the player"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.12"
+# Public metadata, held to the wording rules of the publishing memo (#137): an
+# archive and manifest layer, no service in a keyword, nothing a reader could
+# take for a downloader. tests/test_release.py checks the words it refuses.
+keywords = [
+    "playlist",
+    "playlist-archive",
+    "manifest",
+    "musicbrainz",
+    "isrc",
+    "navidrome",
+    "opensubsonic",
+    "self-hosted",
+    "audiobook",
+    "text-to-speech",
+]
+# No license classifier: PEP 639's license expression above replaces it.
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: System :: Archiving",
+]
+dependencies = [
+    # The only runtime dependency, and a measured one (#12). spotDL does not
+    # write the ISRC, and ffmpeg cannot add it to an .opus without destroying the
+    # cover art -- its muxer refuses the artwork stream outright, so the only
+    # invocation that works throws 211 KB away and rewrites every byte to do it.
+    # mutagen edits the Vorbis comment in place and touches no audio.
+    "mutagen>=1.47",
+]
+
+# The public repository and its docs site, as in links.DOCS_URL.
+[project.urls]
+Homepage = "https://asc-lep-ius.github.io/deadwax/"
+Documentation = "https://asc-lep-ius.github.io/deadwax/"
+Source = "https://github.com/asc-lep-ius/deadwax"
+Issues = "https://github.com/asc-lep-ius/deadwax/issues"
+Changelog = "https://github.com/asc-lep-ius/deadwax/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+# Narration and its PDF readers, never needed by the core install: each is
+# imported only inside narrate's code paths, so CI's `uv sync --frozen` and
+# `deadwax --help` run without them (CLAUDE.md, Dependencies). sherpa-onnx,
+# cuDNN and the PDF readers are pinned exactly and recorded in the book
+# manifests they make; the other CUDA wheels are ranges that uv.lock pins.
+#
+# sherpa-onnx is measured rather than argued (#63, #104): 1.13.8 is the last
+# release before 2.0.0 removed Kokoro's espeak-ng fallback, after which every
+# word the lexicon lacks and every digit is silently dropped, and the first that
+# accepts German for Supertonic 3 (1.12.40 predates it). Moving the pin is a
+# decision, gated on the canary. On Linux x86_64 it is k2-fsa's CUDA 12 build, with the CUDA libraries
+# it loads from the nvidia wheels below rather than the system. That build has
+# wheels for CPython 3.12 to 3.14 only, so a later Python takes PyPI's.
+narrate = [
+    "sherpa-onnx==1.13.8+cuda12.cudnn9.onnxruntime1.28.2; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version < '3.15'",
+    "sherpa-onnx==1.13.8; sys_platform != 'linux' or platform_machine != 'x86_64' or python_version >= '3.15'",
+    # 9.28 fails on the GTX 1070 (Pascal) with CUDNN_STATUS_EXECUTION_FAILED_CUDART,
+    # and the CUDA 13 wheels drop Pascal entirely.
+    "nvidia-cudnn-cu12==9.1.0.70; sys_platform == 'linux'",
+    "nvidia-cuda-runtime-cu12>=12,<13; sys_platform == 'linux'",
+    "nvidia-cublas-cu12>=12,<13; sys_platform == 'linux'",
+    "nvidia-cufft-cu12>=11,<12; sys_platform == 'linux'",
+    "nvidia-curand-cu12>=10,<11; sys_platform == 'linux'",
+    "nvidia-cuda-nvrtc-cu12>=12,<13; sys_platform == 'linux'",
+    # MIT, on pdfminer.six: characters with their font, size and position.
+    "pdfplumber==0.11.10",
+    # BSD: the document's metadata, its encryption and its outline.
+    "pypdf==7.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+    "pyright>=1.1",
+    # The narrate extra's PDF readers, pinned as there, so the PDF tests run in CI.
+    "pdfplumber==0.11.10",
+    "pypdf==7.1.0",
+]
+# The docs site (mkdocs.yml), built in CI's docs job alone: not a default group,
+# so `uv sync` and every other job never install it.
+docs = [
+    "mkdocs-material>=9.5",
+]
+
+[project.scripts]
+deadwax = "deadwax.cli:main"
+
+# The narrate extra's CUDA build of sherpa-onnx is not on PyPI: k2-fsa publishes
+# it on HuggingFace. Each wheel is named by URL at the commit that last added one
+# (04733bc), never resolve/main, a branch that can move, so uv.lock records the
+# sha256 of the bytes behind it and `uv sync --frozen` refuses any other (#118).
+# Moving the pin means a new commit here and a fresh `uv lock`.
+[tool.uv.sources]
+sherpa-onnx = [
+    { url = "https://huggingface.co/csukuangfj2/sherpa-onnx-wheels/resolve/04733bc51d8307ce2e722a4e40a02bfbd25779cc/cuda/1.13.8/sherpa_onnx-1.13.8%2Bcuda12.cudnn9.onnxruntime1.28.2-cp312-cp312-linux_x86_64.whl", marker = "sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.12'" },
+    { url = "https://huggingface.co/csukuangfj2/sherpa-onnx-wheels/resolve/04733bc51d8307ce2e722a4e40a02bfbd25779cc/cuda/1.13.8/sherpa_onnx-1.13.8%2Bcuda12.cudnn9.onnxruntime1.28.2-cp313-cp313-linux_x86_64.whl", marker = "sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.13'" },
+    { url = "https://huggingface.co/csukuangfj2/sherpa-onnx-wheels/resolve/04733bc51d8307ce2e722a4e40a02bfbd25779cc/cuda/1.13.8/sherpa_onnx-1.13.8%2Bcuda12.cudnn9.onnxruntime1.28.2-cp314-cp314-linux_x86_64.whl", marker = "sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.14'" },
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src"]
+force-exclude = true
+# The harness hooks are vendored from the project-claude template and
+# replaced wholesale on each refresh; their style is the template's to keep.
+extend-exclude = [".claude"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "SIM", "TC"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# The real engines and the real Navidrome are opt-in: a -m on the command line wins.
+addopts = "-m 'not narrate_engines and not navidrome_parity'"
+markers = [
+    "narrate_engines: runs real Kokoro and Supertonic through sherpa-onnx (needs the narrate extra)",
+    "navidrome_parity: runs the parity cases against a throwaway Navidrome in Docker (PARITY_CMD)",
+]
+
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
+venvPath = "."
+venv = ".venv"
+include = ["src", "tests", "docker", ".github/scripts"]
+reportPrivateUsage = "warning"
+
+[build-system]
+# PEP 639 (license expression and license-files) arrived in hatchling 1.27.
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/deadwax"]
+
+# The shortcut `request --serve` hands a phone on pairing (#132), beside the package.
+[tool.hatch.build.targets.wheel.force-include]
+"shortcuts" = "deadwax/shortcuts"

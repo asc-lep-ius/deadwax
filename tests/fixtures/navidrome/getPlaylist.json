@@ -1,0 +1,131 @@
+{
+  "_synthesised": "Synthesised from the OpenSubsonic spec and Navidrome 0.64 source, not recorded: no Navidrome credentials existed when this was written. See README.md.",
+  "subsonic-response": {
+    "status": "ok",
+    "version": "1.16.1",
+    "type": "navidrome",
+    "serverVersion": "0.64.0 (1072e9f7)",
+    "openSubsonic": true,
+    "playlist": {
+      "id": "1Aa2Bb3Cc4Dd5Ee6Ff7Gg8",
+      "name": "chill",
+      "comment": "deadwax:chill · kept in sync with manifests/chill.json by deadwax. Edits made here are carried into the manifest.",
+      "songCount": 2,
+      "duration": 368,
+      "public": true,
+      "owner": "listener",
+      "created": "2026-10-01T09:12:03.118Z",
+      "changed": "2026-10-06T07:40:51.902Z",
+      "coverArt": "pl-1Aa2Bb3Cc4Dd5Ee6Ff7Gg8",
+      "readonly": false,
+      "entry": [
+        {
+          "id": "2Wk9cQx1yVbN7pLr3TfH0a",
+          "parent": "al-2Wk9cQx1",
+          "isDir": false,
+          "title": "Smokestack Lightning",
+          "album": "Moanin' in the Moonlight",
+          "artist": "Howlin' Wolf",
+          "track": 1,
+          "year": 0,
+          "coverArt": "mf-2Wk9cQx1yVbN7pLr3TfH0a",
+          "size": 4200000,
+          "contentType": "audio/ogg",
+          "suffix": "opus",
+          "duration": 191,
+          "bitRate": 160,
+          "path": "Howlin' Wolf/Moanin' in the Moonlight/01 - Smokestack Lightning.opus",
+          "created": "2026-09-18T22:01:44.512Z",
+          "albumId": "al-2Wk9cQx1",
+          "artistId": "ar-2Wk9cQx1",
+          "type": "music",
+          "isVideo": false,
+          "bpm": 0,
+          "comment": "",
+          "sortName": "smokestack lightning",
+          "mediaType": "song",
+          "musicBrainzId": "",
+          "isrc": [
+            "USMC15746289"
+          ],
+          "genres": [],
+          "replayGain": {},
+          "channelCount": 2,
+          "samplingRate": 48000,
+          "bitDepth": 0,
+          "moods": [],
+          "artists": [
+            {
+              "id": "ar0-2Wk9cQ",
+              "name": "Howlin' Wolf"
+            }
+          ],
+          "displayArtist": "Howlin' Wolf",
+          "albumArtists": [
+            {
+              "id": "aa-2Wk9cQ",
+              "name": "Howlin' Wolf"
+            }
+          ],
+          "displayAlbumArtist": "Howlin' Wolf",
+          "contributors": [],
+          "displayComposer": "",
+          "explicitStatus": ""
+        },
+        {
+          "id": "5Hn3vRt8kQm2xZc7bLp4Ds",
+          "parent": "al-5Hn3vRt8",
+          "isDir": false,
+          "title": "Tomorrow Never Knows",
+          "album": "Revolver",
+          "artist": "The Beatles",
+          "track": 14,
+          "year": 0,
+          "coverArt": "mf-5Hn3vRt8kQm2xZc7bLp4Ds",
+          "size": 4200000,
+          "contentType": "audio/ogg",
+          "suffix": "opus",
+          "duration": 177,
+          "bitRate": 160,
+          "path": "The Beatles/Revolver/14 - Tomorrow Never Knows.opus",
+          "created": "2026-09-18T22:01:44.512Z",
+          "albumId": "al-5Hn3vRt8",
+          "artistId": "ar-5Hn3vRt8",
+          "type": "music",
+          "isVideo": false,
+          "bpm": 0,
+          "comment": "",
+          "sortName": "tomorrow never knows",
+          "mediaType": "song",
+          "musicBrainzId": "",
+          "isrc": [
+            "GBAYE0601498"
+          ],
+          "genres": [],
+          "replayGain": {},
+          "channelCount": 2,
+          "samplingRate": 48000,
+          "bitDepth": 0,
+          "moods": [],
+          "artists": [
+            {
+              "id": "ar0-5Hn3vR",
+              "name": "The Beatles"
+            }
+          ],
+          "displayArtist": "The Beatles",
+          "albumArtists": [
+            {
+              "id": "aa-5Hn3vR",
+              "name": "The Beatles"
+            }
+          ],
+          "displayAlbumArtist": "The Beatles",
+          "contributors": [],
+          "displayComposer": "",
+          "explicitStatus": ""
+        }
+      ]
+    }
+  }
+}

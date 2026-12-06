@@ -1,0 +1,129 @@
+{
+ "synthetic": "Synthetic: written in the shape of Deezer's public search, not recorded from it. The ids are invented and there is no rank; the hits, their order, ISRCs, titles, durations, artists and albums are the metadata the tests assert on.",
+ "typed": "bohemian rhaps",
+ "answer": {
+  "data": [
+   {
+    "id": 20001,
+    "title": "Bohemian Rhapsody",
+    "isrc": "GBUM71029604",
+    "duration": 354,
+    "artist": {
+     "name": "Queen"
+    },
+    "album": {
+     "title": "A Night At The Opera"
+    }
+   },
+   {
+    "id": 20002,
+    "title": "Bohemian Rhapsody (Live At Wembley Stadium / July 1986)",
+    "isrc": "GBCEE0300050",
+    "duration": 351,
+    "artist": {
+     "name": "Queen"
+    },
+    "album": {
+     "title": "Live at Wembley Stadium"
+    }
+   },
+   {
+    "id": 20003,
+    "title": "Bohemian Rhapsody (Live Aid)",
+    "isrc": "GBUM71805979",
+    "duration": 148,
+    "artist": {
+     "name": "Queen"
+    },
+    "album": {
+     "title": "Bohemian Rhapsody (The Original Soundtrack)"
+    }
+   },
+   {
+    "id": 20004,
+    "title": "Bohemian Rhapsody",
+    "isrc": "USAT29800451",
+    "duration": 238,
+    "artist": {
+     "name": "The Braids"
+    },
+    "album": {
+     "title": "Here We Come"
+    }
+   },
+   {
+    "id": 20005,
+    "title": "Bohemian Rhapsody",
+    "isrc": "QZFYY2065104",
+    "duration": 148,
+    "artist": {
+     "name": "Angelina Jordan"
+    },
+    "album": {
+     "title": "Bohemian Rhapsody"
+    }
+   },
+   {
+    "id": 20006,
+    "title": "Bohemian Rhapsody / Radio Ga Ga (Live at Wembley Stadium, 13th July 1985)",
+    "isrc": "UK6821836636",
+    "duration": 390,
+    "artist": {
+     "name": "Queen"
+    },
+    "album": {
+     "title": "Queen at Live Aid (Live at Wembley Stadium, 13th July 1985)"
+    }
+   },
+   {
+    "id": 20007,
+    "title": "Bohemian Rhapsody (feat. The White Buffalo, Billy Valentine & Franky Perez) (From Sons of Anarchy)",
+    "isrc": "USQX91401767",
+    "duration": 402,
+    "artist": {
+     "name": "The Forest Rangers"
+    },
+    "album": {
+     "title": "Songs of Anarchy, Vol. 4 (Music from Sons of Anarchy)"
+    }
+   },
+   {
+    "id": 20008,
+    "title": "Bohemian Rhapsody",
+    "isrc": "BRITK0800021",
+    "duration": 432,
+    "artist": {
+     "name": "Judson Mancebo"
+    },
+    "album": {
+     "title": "Babies Love Queen"
+    }
+   },
+   {
+    "id": 20009,
+    "title": "Bohemian Rhapsody",
+    "isrc": "USRC11700356",
+    "duration": 355,
+    "artist": {
+     "name": "Pentatonix"
+    },
+    "album": {
+     "title": "PTX Vol. IV - Classics"
+    }
+   },
+   {
+    "id": 20010,
+    "title": "Bohemian Rhapsody",
+    "isrc": "US3DF1722026",
+    "duration": 251,
+    "artist": {
+     "name": "Randy Coleman"
+    },
+    "album": {
+     "title": "Bohemian Rhapsody"
+    }
+   }
+  ],
+  "total": 300
+ }
+}

@@ -1,0 +1,154 @@
+[
+  {
+    "id": "2Wk9cQx1yVbN7pLr3TfH0a",
+    "libraryId": 1,
+    "libraryPath": "/music",
+    "libraryName": "Music Library",
+    "folderId": "fo-2Wk9cQx1",
+    "path": "Howlin' Wolf/Moanin' in the Moonlight/Smokestack Lightning [USMC15746289].opus",
+    "title": "Smokestack Lightning",
+    "album": "Moanin' in the Moonlight",
+    "artist": "Howlin' Wolf",
+    "duration": 191.42,
+    "suffix": "opus",
+    "mbzRecordingID": "",
+    "tags": {
+      "isrc": [
+        "USMC15746289"
+      ]
+    },
+    "missing": false,
+    "createdAt": "2026-09-18T22:01:44.512Z"
+  },
+  {
+    "id": "5Hn3vRt8kQm2xZc7bLp4Ds",
+    "libraryId": 1,
+    "libraryPath": "/music",
+    "libraryName": "Music Library",
+    "folderId": "fo-5Hn3vRt8",
+    "path": "The Beatles/Revolver/Tomorrow Never Knows [GBAYE0601498].opus",
+    "title": "Tomorrow Never Knows",
+    "album": "Revolver",
+    "artist": "The Beatles",
+    "duration": 177.42,
+    "suffix": "opus",
+    "mbzRecordingID": "",
+    "tags": {
+      "isrc": [
+        "GBAYE0601498"
+      ]
+    },
+    "missing": false,
+    "createdAt": "2026-09-18T22:01:44.512Z"
+  },
+  {
+    "id": "7Jq1mWs5nBv9cXk2rTy6Ef",
+    "libraryId": 1,
+    "libraryPath": "/music",
+    "libraryName": "Music Library",
+    "folderId": "fo-7Jq1mWs5",
+    "path": "Derek and the Dominos/Layla and Other Assorted Love Songs/Layla [USSM18700123].opus",
+    "title": "Layla",
+    "album": "Layla and Other Assorted Love Songs",
+    "artist": "Derek and the Dominos",
+    "duration": 423.42,
+    "suffix": "opus",
+    "mbzRecordingID": "3f5c1e2a-7d4b-4c8e-9a61-2b7d0e9f4c13",
+    "tags": {},
+    "missing": false,
+    "createdAt": "2026-09-18T22:01:44.512Z"
+  },
+  {
+    "id": "4Cx8pVn2mLq6wRt0yHb3Kd",
+    "libraryId": 1,
+    "libraryPath": "/music",
+    "libraryName": "Music Library",
+    "folderId": "fo-4Cx8pVn2",
+    "path": "potsu/Singles/bossa uh [DW1C5CAA97850EB2].opus",
+    "title": "bossa uh",
+    "album": "",
+    "artist": "potsu",
+    "duration": 132.42,
+    "suffix": "opus",
+    "mbzRecordingID": "",
+    "tags": {},
+    "missing": false,
+    "createdAt": "2026-09-18T22:01:44.512Z"
+  },
+  {
+    "id": "9Lp2nXd6oCw3vYm8sUz1Gh",
+    "libraryId": 1,
+    "libraryPath": "/music",
+    "libraryName": "Music Library",
+    "folderId": "fo-9Lp2nXd6",
+    "path": "Miles Davis/Kind of Blue/So What [USSM15900123].opus",
+    "title": "So What",
+    "album": "Kind of Blue",
+    "artist": "Miles Davis",
+    "duration": 562.42,
+    "suffix": "opus",
+    "mbzRecordingID": "",
+    "tags": {
+      "isrc": [
+        "USSM15900123"
+      ]
+    },
+    "missing": false,
+    "createdAt": "2026-09-18T22:01:44.512Z"
+  },
+  {
+    "id": "3Mr4oYe7pDx5wZn9tVa2Ij",
+    "libraryId": 1,
+    "libraryPath": "/music",
+    "libraryName": "Music Library",
+    "folderId": "fo-3Mr4oYe7",
+    "path": "Miles Davis/Kind of Blue/Blue in Green [USSM15900125].opus",
+    "title": "Blue in Green",
+    "album": "Kind of Blue",
+    "artist": "Miles Davis • Bill Evans",
+    "duration": 337.42,
+    "suffix": "opus",
+    "mbzRecordingID": "",
+    "tags": {
+      "isrc": [
+        "USSM15900125"
+      ]
+    },
+    "missing": false,
+    "createdAt": "2026-09-18T22:01:44.512Z"
+  },
+  {
+    "id": "6Ns5qZf8rEy4aXo1uWb7Lm",
+    "libraryId": 1,
+    "libraryPath": "/music",
+    "libraryName": "Music Library",
+    "folderId": "fo-6Ns5qZf8",
+    "path": "Recordings/voice memo.m4a",
+    "title": "voice memo",
+    "album": "Recordings",
+    "artist": "",
+    "duration": 64.42,
+    "suffix": "m4a",
+    "mbzRecordingID": "",
+    "tags": {},
+    "missing": false,
+    "createdAt": "2026-09-18T22:01:44.512Z"
+  },
+  {
+    "id": "8Ot6rAg9sFz5bYp2vXc8Mn",
+    "libraryId": 1,
+    "libraryPath": "/music",
+    "libraryName": "Music Library",
+    "folderId": "fo-8Ot6rAg9",
+    "path": "Night Tempo/Singles/Midnight Drive [DW75EF51079555A5].opus",
+    "title": "Midnight Drive",
+    "album": "",
+    "artist": "Night Tempo • Mariya",
+    "duration": 201.42,
+    "suffix": "opus",
+    "mbzRecordingID": "",
+    "tags": {},
+    "missing": false,
+    "createdAt": "2026-09-18T22:01:44.512Z"
+  }
+]

@@ -1,0 +1,129 @@
+{
+ "synthetic": "Synthetic: written in the shape of Deezer's public search, not recorded from it. The ids are invented and there is no rank; the hits, their order, ISRCs, titles, durations, artists and albums are the metadata the tests assert on.",
+ "typed": "losing my relegion",
+ "answer": {
+  "data": [
+   {
+    "id": 30001,
+    "title": "Losing My Religion",
+    "isrc": "USC4R1605373",
+    "duration": 266,
+    "artist": {
+     "name": "R.E.M."
+    },
+    "album": {
+     "title": "Out Of Time"
+    }
+   },
+   {
+    "id": 30002,
+    "title": "Losing My Religion",
+    "isrc": "BENN12600001",
+    "duration": 159,
+    "artist": {
+     "name": "Oscar and the Wolf"
+    },
+    "album": {
+     "title": "Losing My Religion"
+    }
+   },
+   {
+    "id": 30003,
+    "title": "Losing My Religion (Live / Acoustic)",
+    "isrc": "USWB11002635",
+    "duration": 284,
+    "artist": {
+     "name": "R.E.M."
+    },
+    "album": {
+     "title": "Losing My Religion"
+    }
+   },
+   {
+    "id": 30004,
+    "title": "Losing My Religion (Live At The Point Depot, Dublin, Ireland / February, 2005)",
+    "isrc": "USWB10703649",
+    "duration": 293,
+    "artist": {
+     "name": "R.E.M."
+    },
+    "album": {
+     "title": "R.E.M. Live"
+    }
+   },
+   {
+    "id": 30005,
+    "title": "Losing My Religion (Club Edit)",
+    "isrc": "BENN12600005",
+    "duration": 245,
+    "artist": {
+     "name": "Oscar and the Wolf"
+    },
+    "album": {
+     "title": "Losing My Religion (Club Edit)"
+    }
+   },
+   {
+    "id": 30006,
+    "title": "Losing My Religion (feat. MKLA)",
+    "isrc": "USUS12100332",
+    "duration": 168,
+    "artist": {
+     "name": "Steve Aoki"
+    },
+    "album": {
+     "title": "Losing My Religion (feat. MKLA)"
+    }
+   },
+   {
+    "id": 30007,
+    "title": "Losing My Religion (Live From Into The Night On BBC Radio 1 / 1991)",
+    "isrc": "GBCAD1800940",
+    "duration": 282,
+    "artist": {
+     "name": "R.E.M."
+    },
+    "album": {
+     "title": "R.E.M. At The BBC (Live)"
+    }
+   },
+   {
+    "id": 30008,
+    "title": "Losing My Religion",
+    "isrc": "US4E41183210",
+    "duration": 222,
+    "artist": {
+     "name": "Lacuna Coil"
+    },
+    "album": {
+     "title": "Dark Adrenaline"
+    }
+   },
+   {
+    "id": 30009,
+    "title": "Losing My Religion",
+    "isrc": "DEE862002629",
+    "duration": 193,
+    "artist": {
+     "name": "Duboss"
+    },
+    "album": {
+     "title": "Losing My Religion"
+    }
+   },
+   {
+    "id": 30010,
+    "title": "Losing My Religion (For Cello and Piano)",
+    "isrc": "ITL791800042",
+    "duration": 224,
+    "artist": {
+     "name": "GnuS Cello"
+    },
+    "album": {
+     "title": "Losing My Religion (For Cello and Piano)"
+    }
+   }
+  ],
+  "total": 299
+ }
+}

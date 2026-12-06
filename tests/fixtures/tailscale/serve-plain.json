@@ -1,0 +1,29 @@
+{
+  "TCP": {
+    "8443": {
+      "HTTPS": true
+    },
+    "8444": {
+      "HTTPS": true
+    }
+  },
+  "Web": {
+    "box.tail0000.ts.net:8443": {
+      "Handlers": {
+        "/": {
+          "Proxy": "http://127.0.0.1:8790",
+          "AcceptAppCaps": [
+            "example.com/cap/deadwax-request"
+          ]
+        }
+      }
+    },
+    "box.tail0000.ts.net:8444": {
+      "Handlers": {
+        "/": {
+          "Proxy": "http://127.0.0.1:8445"
+        }
+      }
+    }
+  }
+}

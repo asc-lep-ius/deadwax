@@ -1,0 +1,213 @@
+{
+  "title": "Teardrop",
+  "first-release-date": "1998-07-06",
+  "genres": [
+    {
+      "count": 1,
+      "disambiguation": "",
+      "name": "brindle",
+      "id": "00000000-0000-4000-8000-000000000006"
+    },
+    {
+      "count": 1,
+      "id": "00000000-0000-4000-8000-000000000007",
+      "name": "cindercore",
+      "disambiguation": ""
+    },
+    {
+      "name": "dovetone",
+      "id": "00000000-0000-4000-8000-000000000010",
+      "disambiguation": "",
+      "count": 1
+    },
+    {
+      "disambiguation": "",
+      "id": "00000000-0000-4000-8000-000000000013",
+      "name": "emberlit",
+      "count": 2
+    },
+    {
+      "count": 1,
+      "disambiguation": "",
+      "name": "emberlite",
+      "id": "00000000-0000-4000-8000-000000000014"
+    },
+    {
+      "disambiguation": "",
+      "name": "marrow chime",
+      "id": "00000000-0000-4000-8000-000000000017",
+      "count": 1
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000026",
+      "name": "tidal hum",
+      "disambiguation": "",
+      "count": 2
+    }
+  ],
+  "artist-credit": [
+    {
+      "joinphrase": "",
+      "name": "Massive Attack",
+      "artist": {
+        "country": "GB",
+        "id": "10adbe5e-a2c0-4bf3-8249-2b4cbf6e6ca8",
+        "name": "Massive Attack",
+        "disambiguation": "",
+        "type": "Group",
+        "sort-name": "Massive Attack",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+        "genres": [
+          {
+            "count": 2,
+            "name": "amber drift",
+            "id": "00000000-0000-4000-8000-000000000001",
+            "disambiguation": ""
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "name": "amber pulse",
+            "disambiguation": "",
+            "count": 1
+          },
+          {
+            "count": 7,
+            "id": "00000000-0000-4000-8000-000000000003",
+            "name": "ambrosine",
+            "disambiguation": ""
+          },
+          {
+            "count": 1,
+            "disambiguation": "",
+            "name": "bellwave",
+            "id": "00000000-0000-4000-8000-000000000004"
+          },
+          {
+            "count": 1,
+            "name": "bellwick",
+            "id": "00000000-0000-4000-8000-000000000005",
+            "disambiguation": ""
+          },
+          {
+            "count": 2,
+            "disambiguation": "",
+            "name": "clovewave",
+            "id": "00000000-0000-4000-8000-000000000008"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000009",
+            "name": "dapplestep",
+            "disambiguation": "",
+            "count": 1
+          },
+          {
+            "name": "dovetone",
+            "id": "00000000-0000-4000-8000-000000000010",
+            "disambiguation": "",
+            "count": 12
+          },
+          {
+            "count": 6,
+            "disambiguation": "",
+            "id": "00000000-0000-4000-8000-000000000011",
+            "name": "dunewave"
+          },
+          {
+            "name": "emberline",
+            "id": "00000000-0000-4000-8000-000000000012",
+            "disambiguation": "",
+            "count": 1
+          },
+          {
+            "name": "emberlit",
+            "id": "00000000-0000-4000-8000-000000000013",
+            "disambiguation": "",
+            "count": 18
+          },
+          {
+            "count": 2,
+            "disambiguation": "",
+            "id": "00000000-0000-4000-8000-000000000014",
+            "name": "emberlite"
+          },
+          {
+            "count": 1,
+            "disambiguation": "",
+            "name": "fernhollow drift",
+            "id": "00000000-0000-4000-8000-000000000015"
+          },
+          {
+            "disambiguation": "",
+            "id": "00000000-0000-4000-8000-000000000016",
+            "name": "hazel step",
+            "count": 1
+          },
+          {
+            "disambiguation": "",
+            "name": "mistle glow",
+            "id": "00000000-0000-4000-8000-000000000018",
+            "count": 1
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000019",
+            "name": "mistle hum",
+            "disambiguation": "",
+            "count": 1
+          },
+          {
+            "count": 1,
+            "id": "00000000-0000-4000-8000-000000000020",
+            "name": "pebblewave",
+            "disambiguation": ""
+          },
+          {
+            "name": "pinewood glow",
+            "id": "00000000-0000-4000-8000-000000000021",
+            "disambiguation": "",
+            "count": 1
+          },
+          {
+            "count": 1,
+            "disambiguation": "",
+            "id": "00000000-0000-4000-8000-000000000022",
+            "name": "rillstone"
+          },
+          {
+            "count": 1,
+            "id": "00000000-0000-4000-8000-000000000023",
+            "name": "tansy glow",
+            "disambiguation": ""
+          },
+          {
+            "disambiguation": "",
+            "id": "00000000-0000-4000-8000-000000000024",
+            "name": "tansywave",
+            "count": 1
+          },
+          {
+            "name": "thistle",
+            "id": "00000000-0000-4000-8000-000000000025",
+            "disambiguation": "",
+            "count": 1
+          },
+          {
+            "count": 23,
+            "disambiguation": "",
+            "name": "tidal hum",
+            "id": "00000000-0000-4000-8000-000000000026"
+          },
+          {
+            "count": 1,
+            "disambiguation": "",
+            "name": "umber reed choir",
+            "id": "00000000-0000-4000-8000-000000000027"
+          }
+        ]
+      }
+    }
+  ],
+  "video": false,
+  "disambiguation": "",
+  "length": 278866,
+  "id": "7095027c-95e9-4af8-a879-1ebd83217096"
+}

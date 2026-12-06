@@ -1,0 +1,57 @@
+{
+  "Version": "1.104.5",
+  "BackendState": "Running",
+  "Self": {
+    "ID": "nSelf",
+    "HostName": "box",
+    "DNSName": "box.tail0000.ts.net.",
+    "TailscaleIPs": [
+      "100.64.0.1"
+    ],
+    "Online": true,
+    "ExitNode": false,
+    "ExitNodeOption": true
+  },
+  "Peer": {
+    "nodekey:aaaa": {
+      "ID": "nPhone",
+      "HostName": "phone",
+      "DNSName": "phone.tail0000.ts.net.",
+      "TailscaleIPs": [
+        "100.64.0.2"
+      ],
+      "Online": true,
+      "ExitNode": false,
+      "ExitNodeOption": false
+    },
+    "nodekey:bbbb": {
+      "ID": "nLaptop",
+      "HostName": "laptop",
+      "DNSName": "laptop.tail0000.ts.net.",
+      "TailscaleIPs": [
+        "100.64.0.2"
+      ],
+      "Online": true,
+      "ExitNode": false,
+      "ExitNodeOption": false
+    },
+    "nodekey:cccc": {
+      "ID": "nMullvad",
+      "HostName": "se-sto-wg-001.mullvad.ts.net",
+      "DNSName": "se-sto-wg-001.mullvad.ts.net.tail0000.ts.net.",
+      "TailscaleIPs": [
+        "100.64.0.2"
+      ],
+      "Online": true,
+      "ExitNode": true,
+      "ExitNodeOption": true
+    }
+  },
+  "ExitNodeStatus": {
+    "ID": "nMullvad",
+    "Online": true,
+    "TailscaleIPs": [
+      "100.64.0.9/32"
+    ]
+  }
+}

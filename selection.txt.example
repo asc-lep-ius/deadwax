@@ -1,0 +1,18 @@
+# Which playlists are worth having on disk. One name per line; # comments and
+# blank lines are ignored, so the reasoning for a choice can live next to it.
+#
+# Copy this to selection.txt and uncomment what you want. With no
+# selection.txt present, acquire takes everything.
+#
+# Leaving a name out loses nothing: the manifest stays complete and the
+# tracks are simply not downloaded yet. Add the line later and re-run.
+#
+# Track counts are rows, not unique recordings -- a track that appears in
+# more than one playlist is counted once in each. The names and counts below
+# are illustrative.
+
+# road trip                                     # 400
+# focus                                         # 300
+# rainy day                                     # 200
+# kitchen                                       # 100
+# workout                                       # 50

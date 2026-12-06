@@ -1,0 +1,311 @@
+{
+  "created": "2026-12-01T00:00:00.000Z",
+  "count": 3,
+  "offset": 0,
+  "recordings": [
+    {
+      "id": "b3b3b3b3-0000-4000-8000-000000000001",
+      "score": 100,
+      "artist-credit-id": "b3b3b3b3-0000-4000-8000-000000000002",
+      "title": "Salt Lanterns",
+      "length": 320000,
+      "disambiguation": "",
+      "video": null,
+      "artist-credit": [
+        {
+          "name": "Northlight",
+          "artist": {
+            "id": "b2b2b2b2-0000-4000-8000-000000000001",
+            "name": "Northlight",
+            "sort-name": "Northlight",
+            "disambiguation": "",
+            "aliases": [
+              {
+                "sort-name": "Northlight Alias",
+                "type-id": "b3b3b3b3-0000-4000-8000-000000000011",
+                "name": "Northlight Alias",
+                "locale": null,
+                "type": "Artist name",
+                "primary": true,
+                "begin-date": null,
+                "end-date": null
+              },
+              {
+                "sort-name": "Northlight Alias",
+                "type-id": "b3b3b3b3-0000-4000-8000-000000000014",
+                "name": "Northlight Alias",
+                "locale": null,
+                "type": "Artist name",
+                "primary": true,
+                "begin-date": null,
+                "end-date": null
+              },
+              {
+                "sort-name": "Northlight Alias",
+                "name": "Northlight Alias",
+                "locale": null,
+                "type": null,
+                "primary": null,
+                "begin-date": null,
+                "end-date": null
+              }
+            ]
+          }
+        }
+      ],
+      "releases": [
+        {
+          "id": "b3b3b3b3-0000-4000-8000-000000000018",
+          "status-id": "b3b3b3b3-0000-4000-8000-000000000019",
+          "artist-credit-id": "b3b3b3b3-0000-4000-8000-000000000020",
+          "count": 1,
+          "title": "Invented title 21",
+          "status": "Bootleg",
+          "artist-credit": [
+            {
+              "name": "Invented name 22",
+              "artist": {
+                "id": "b3b3b3b3-0000-4000-8000-000000000023",
+                "name": "Invented name 24",
+                "sort-name": "Invented sort-name 25",
+                "disambiguation": "Invented disambiguation 26"
+              }
+            }
+          ],
+          "release-group": {
+            "id": "b3b3b3b3-0000-4000-8000-000000000027",
+            "type-id": "b3b3b3b3-0000-4000-8000-000000000028",
+            "primary-type-id": "b3b3b3b3-0000-4000-8000-000000000029",
+            "title": "Invented title 30",
+            "primary-type": "Album",
+            "secondary-types": [
+              "Live"
+            ],
+            "secondary-type-ids": [
+              "b3b3b3b3-0000-4000-8000-000000000031"
+            ]
+          },
+          "track-count": 16,
+          "media": [
+            {
+              "id": "b3b3b3b3-0000-4000-8000-000000000032",
+              "position": 1,
+              "track": [
+                {
+                  "id": "b3b3b3b3-0000-4000-8000-000000000033",
+                  "number": "5",
+                  "title": "Invented title 34",
+                  "length": 320000
+                }
+              ],
+              "track-count": 16,
+              "track-offset": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b3b3b3b3-0000-4000-8000-000000000035",
+      "score": 100,
+      "artist-credit-id": "b3b3b3b3-0000-4000-8000-000000000036",
+      "title": "Salt Lanterns Reprise",
+      "disambiguation": "",
+      "video": null,
+      "artist-credit": [
+        {
+          "name": "Northlight",
+          "artist": {
+            "id": "b2b2b2b2-0000-4000-8000-000000000012",
+            "name": "Northlight",
+            "sort-name": "Northlight",
+            "disambiguation": "",
+            "aliases": [
+              {
+                "sort-name": "Northlight Alias",
+                "type-id": "b3b3b3b3-0000-4000-8000-000000000045",
+                "name": "Northlight Alias",
+                "locale": null,
+                "type": "Artist name",
+                "primary": true,
+                "begin-date": null,
+                "end-date": null
+              },
+              {
+                "sort-name": "Northlight Alias",
+                "type-id": "b3b3b3b3-0000-4000-8000-000000000048",
+                "name": "Northlight Alias",
+                "locale": null,
+                "type": "Artist name",
+                "primary": true,
+                "begin-date": null,
+                "end-date": null
+              },
+              {
+                "sort-name": "Northlight Alias",
+                "name": "Northlight Alias",
+                "locale": null,
+                "type": null,
+                "primary": null,
+                "begin-date": null,
+                "end-date": null
+              }
+            ]
+          }
+        }
+      ],
+      "releases": [
+        {
+          "id": "b3b3b3b3-0000-4000-8000-000000000052",
+          "status-id": "b3b3b3b3-0000-4000-8000-000000000053",
+          "artist-credit-id": "b3b3b3b3-0000-4000-8000-000000000054",
+          "count": 1,
+          "title": "Invented title 55",
+          "status": "Bootleg",
+          "artist-credit": [
+            {
+              "name": "Invented name 56",
+              "artist": {
+                "id": "b3b3b3b3-0000-4000-8000-000000000057",
+                "name": "Invented name 58",
+                "sort-name": "Invented sort-name 59",
+                "disambiguation": "Invented disambiguation 60"
+              }
+            }
+          ],
+          "release-group": {
+            "id": "b3b3b3b3-0000-4000-8000-000000000061",
+            "type-id": "b3b3b3b3-0000-4000-8000-000000000062",
+            "primary-type-id": "b3b3b3b3-0000-4000-8000-000000000063",
+            "title": "Invented title 64",
+            "primary-type": "Album",
+            "secondary-types": [
+              "Live"
+            ],
+            "secondary-type-ids": [
+              "b3b3b3b3-0000-4000-8000-000000000065"
+            ]
+          },
+          "track-count": 18,
+          "media": [
+            {
+              "id": "b3b3b3b3-0000-4000-8000-000000000066",
+              "position": 1,
+              "track": [
+                {
+                  "id": "b3b3b3b3-0000-4000-8000-000000000067",
+                  "number": "6",
+                  "title": "Invented title 68"
+                }
+              ],
+              "track-count": 18,
+              "track-offset": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b3b3b3b3-0000-4000-8000-000000000069",
+      "score": 100,
+      "artist-credit-id": "b3b3b3b3-0000-4000-8000-000000000070",
+      "title": "Salt Lanterns",
+      "length": 177000,
+      "video": null,
+      "artist-credit": [
+        {
+          "name": "Northlight",
+          "artist": {
+            "id": "b2b2b2b2-0000-4000-8000-000000000099",
+            "name": "Northlight",
+            "sort-name": "Northlight",
+            "disambiguation": "",
+            "aliases": [
+              {
+                "sort-name": "Northlight Alias",
+                "type-id": "b3b3b3b3-0000-4000-8000-000000000078",
+                "name": "Northlight Alias",
+                "locale": null,
+                "type": "Artist name",
+                "primary": true,
+                "begin-date": null,
+                "end-date": null
+              },
+              {
+                "sort-name": "Northlight Alias",
+                "type-id": "b3b3b3b3-0000-4000-8000-000000000081",
+                "name": "Northlight Alias",
+                "locale": null,
+                "type": "Artist name",
+                "primary": true,
+                "begin-date": null,
+                "end-date": null
+              },
+              {
+                "sort-name": "Northlight Alias",
+                "name": "Northlight Alias",
+                "locale": null,
+                "type": null,
+                "primary": null,
+                "begin-date": null,
+                "end-date": null
+              }
+            ]
+          }
+        }
+      ],
+      "releases": [
+        {
+          "id": "b3b3b3b3-0000-4000-8000-000000000085",
+          "status-id": "b3b3b3b3-0000-4000-8000-000000000086",
+          "artist-credit-id": "b3b3b3b3-0000-4000-8000-000000000087",
+          "count": 1,
+          "title": "Invented title 88",
+          "status": "Bootleg",
+          "artist-credit": [
+            {
+              "name": "Invented name 89",
+              "artist": {
+                "id": "b3b3b3b3-0000-4000-8000-000000000090",
+                "name": "Invented name 91",
+                "sort-name": "Invented sort-name 92",
+                "disambiguation": "Invented disambiguation 93"
+              }
+            }
+          ],
+          "release-group": {
+            "id": "b3b3b3b3-0000-4000-8000-000000000094",
+            "type-id": "b3b3b3b3-0000-4000-8000-000000000095",
+            "primary-type-id": "b3b3b3b3-0000-4000-8000-000000000096",
+            "title": "Invented title 97",
+            "primary-type": "Album",
+            "secondary-types": [
+              "Live"
+            ],
+            "secondary-type-ids": [
+              "b3b3b3b3-0000-4000-8000-000000000098"
+            ]
+          },
+          "track-count": 21,
+          "media": [
+            {
+              "id": "b3b3b3b3-0000-4000-8000-000000000099",
+              "position": 1,
+              "track": [
+                {
+                  "id": "b3b3b3b3-0000-4000-8000-000000000100",
+                  "number": "21",
+                  "title": "Invented title 101",
+                  "length": 177000
+                }
+              ],
+              "track-count": 21,
+              "track-offset": 20
+            }
+          ]
+        }
+      ],
+      "disambiguation": ""
+    }
+  ]
+}

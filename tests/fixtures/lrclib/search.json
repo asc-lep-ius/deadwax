@@ -1,0 +1,67 @@
+[
+  {
+    "id": 4242101,
+    "name": "Lighthouse Static",
+    "trackName": "Lighthouse Static",
+    "artistName": "Orla Fenwick & The Wires",
+    "albumName": "Static Coast",
+    "duration": 240.0,
+    "instrumental": false,
+    "plainLyrics": "The beam went round and found no ship",
+    "syncedLyrics": "[00:09.10] The beam went round and found no ship",
+    "hasWordSync": false,
+    "lyricsfile": null
+  },
+  {
+    "id": 4242102,
+    "name": "Lighthouse Static",
+    "trackName": "Lighthouse Static",
+    "artistName": "Orla Fenwick",
+    "albumName": "Static Coast (Radio Cuts)",
+    "duration": 235.0,
+    "instrumental": false,
+    "plainLyrics": "Static on the shortwave\nSalt along the sill",
+    "syncedLyrics": "[00:05.00] Static on the shortwave\n[00:08.50] Salt along the sill",
+    "hasWordSync": false,
+    "lyricsfile": null
+  },
+  {
+    "id": 4242103,
+    "name": "Lighthouse Static",
+    "trackName": "Lighthouse Static",
+    "artistName": "Orla Fenwick",
+    "albumName": "Static Coast",
+    "duration": 240.0,
+    "instrumental": false,
+    "plainLyrics": "Static on the shortwave\nSalt along the sill",
+    "syncedLyrics": null,
+    "hasWordSync": false,
+    "lyricsfile": null
+  },
+  {
+    "id": 4242104,
+    "name": "Lighthouse Static",
+    "trackName": "lighthouse static ",
+    "artistName": "ORLA FENWICK",
+    "albumName": "Static Coast",
+    "duration": 241.0,
+    "instrumental": false,
+    "plainLyrics": "Static on the shortwave\nSalt along the sill",
+    "syncedLyrics": "[00:05.20] Static on the shortwave\n[00:08.70] Salt along the sill",
+    "hasWordSync": false,
+    "lyricsfile": null
+  },
+  {
+    "id": 4242100,
+    "name": "Lighthouse Static",
+    "trackName": "Lighthouse Static",
+    "artistName": "Orla Fenwick",
+    "albumName": "Static Coast",
+    "duration": 240.0,
+    "instrumental": true,
+    "plainLyrics": null,
+    "syncedLyrics": null,
+    "hasWordSync": false,
+    "lyricsfile": null
+  }
+]

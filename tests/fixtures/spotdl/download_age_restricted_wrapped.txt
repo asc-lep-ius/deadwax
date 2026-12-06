@@ -1,0 +1,16 @@
+[06:03:48 PM] DEBUG    MainThread - Downloading Lowlander      downloader.py:716
+                       Kings - Lift the Rope Up using
+                       https://music.youtube.com/watch?v=Wrapp
+                       edVid1
+[06:03:51 PM] DEBUG    asyncio_0 - Traceback (most recent      base.py:408
+                       call last):
+                         File "spotdl/providers/audio/base.py",
+                       line 64, in search
+                           raise AudioProviderError(
+                       yt_dlp.utils.ExtractorError:
+                       WrappedVid1: Sign in to confirm
+                       your age. Use
+                       --cookies-from-browser or
+                       --cookies for the authentication.
+AudioProviderError: YT-DLP download error -
+https://music.youtube.com/watch?v=WrappedVid1

@@ -1,0 +1,44 @@
+{
+  "href": "https://api.spotify.com/v1/playlists/3cEYpjA9oz9GiPac4AsH4n/tracks?offset=2&limit=2",
+  "limit": 2,
+  "offset": 2,
+  "total": 3,
+  "next": null,
+  "items": [
+    {
+      "added_at": "2024-04-11T09:02:15Z",
+      "is_local": false,
+      "track": {
+        "id": "3AhXZa8sUQht0UEdBJgpGc",
+        "name": "Layla",
+        "duration_ms": 425000,
+        "is_local": false,
+        "type": "track",
+        "artists": [
+          {
+            "id": "1KNUCVXlfCLbRA5wOdCVsK",
+            "name": "Derek & The Dominos"
+          },
+          {
+            "id": "6PAt558ZEZl0DmdXlnjMgD",
+            "name": "Duane Allman"
+          }
+        ],
+        "album": {
+          "id": "6oFRRxSPpnc3ULoDpqAUYi",
+          "name": "Layla and Other Assorted Love Songs",
+          "artists": [
+            {
+              "id": "1KNUCVXlfCLbRA5wOdCVsK",
+              "name": "Derek & The Dominos"
+            }
+          ]
+        },
+        "external_ids": {
+          "isrc": "USSM18700123"
+        },
+        "explicit": false
+      }
+    }
+  ]
+}

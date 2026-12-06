@@ -1,0 +1,433 @@
+{
+  "_synthesised": "Synthesised from the OpenSubsonic spec and Navidrome 0.64 source, not recorded: no Navidrome credentials existed when this was written. See README.md.",
+  "subsonic-response": {
+    "status": "ok",
+    "version": "1.16.1",
+    "type": "navidrome",
+    "serverVersion": "0.64.0 (1072e9f7)",
+    "openSubsonic": true,
+    "searchResult3": {
+      "song": [
+        {
+          "id": "2Wk9cQx1yVbN7pLr3TfH0a",
+          "parent": "al-2Wk9cQx1",
+          "isDir": false,
+          "title": "Smokestack Lightning",
+          "album": "Moanin' in the Moonlight",
+          "artist": "Howlin' Wolf",
+          "track": 1,
+          "year": 0,
+          "coverArt": "mf-2Wk9cQx1yVbN7pLr3TfH0a",
+          "size": 4200000,
+          "contentType": "audio/ogg",
+          "suffix": "opus",
+          "duration": 191,
+          "bitRate": 160,
+          "path": "Howlin' Wolf/Moanin' in the Moonlight/01 - Smokestack Lightning.opus",
+          "created": "2026-09-18T22:01:44.512Z",
+          "albumId": "al-2Wk9cQx1",
+          "artistId": "ar-2Wk9cQx1",
+          "type": "music",
+          "isVideo": false,
+          "bpm": 0,
+          "comment": "",
+          "sortName": "smokestack lightning",
+          "mediaType": "song",
+          "musicBrainzId": "",
+          "isrc": [
+            "USMC15746289"
+          ],
+          "genres": [],
+          "replayGain": {},
+          "channelCount": 2,
+          "samplingRate": 48000,
+          "bitDepth": 0,
+          "moods": [],
+          "artists": [
+            {
+              "id": "ar0-2Wk9cQ",
+              "name": "Howlin' Wolf"
+            }
+          ],
+          "displayArtist": "Howlin' Wolf",
+          "albumArtists": [
+            {
+              "id": "aa-2Wk9cQ",
+              "name": "Howlin' Wolf"
+            }
+          ],
+          "displayAlbumArtist": "Howlin' Wolf",
+          "contributors": [],
+          "displayComposer": "",
+          "explicitStatus": ""
+        },
+        {
+          "id": "5Hn3vRt8kQm2xZc7bLp4Ds",
+          "parent": "al-5Hn3vRt8",
+          "isDir": false,
+          "title": "Tomorrow Never Knows",
+          "album": "Revolver",
+          "artist": "The Beatles",
+          "track": 14,
+          "year": 0,
+          "coverArt": "mf-5Hn3vRt8kQm2xZc7bLp4Ds",
+          "size": 4200000,
+          "contentType": "audio/ogg",
+          "suffix": "opus",
+          "duration": 177,
+          "bitRate": 160,
+          "path": "The Beatles/Revolver/14 - Tomorrow Never Knows.opus",
+          "created": "2026-09-18T22:01:44.512Z",
+          "albumId": "al-5Hn3vRt8",
+          "artistId": "ar-5Hn3vRt8",
+          "type": "music",
+          "isVideo": false,
+          "bpm": 0,
+          "comment": "",
+          "sortName": "tomorrow never knows",
+          "mediaType": "song",
+          "musicBrainzId": "",
+          "isrc": [
+            "GBAYE0601498"
+          ],
+          "genres": [],
+          "replayGain": {},
+          "channelCount": 2,
+          "samplingRate": 48000,
+          "bitDepth": 0,
+          "moods": [],
+          "artists": [
+            {
+              "id": "ar0-5Hn3vR",
+              "name": "The Beatles"
+            }
+          ],
+          "displayArtist": "The Beatles",
+          "albumArtists": [
+            {
+              "id": "aa-5Hn3vR",
+              "name": "The Beatles"
+            }
+          ],
+          "displayAlbumArtist": "The Beatles",
+          "contributors": [],
+          "displayComposer": "",
+          "explicitStatus": ""
+        },
+        {
+          "id": "7Jq1mWs5nBv9cXk2rTy6Ef",
+          "parent": "al-7Jq1mWs5",
+          "isDir": false,
+          "title": "Layla",
+          "album": "Layla and Other Assorted Love Songs",
+          "artist": "Derek and the Dominos",
+          "track": 13,
+          "year": 0,
+          "coverArt": "mf-7Jq1mWs5nBv9cXk2rTy6Ef",
+          "size": 4200000,
+          "contentType": "audio/ogg",
+          "suffix": "opus",
+          "duration": 423,
+          "bitRate": 160,
+          "path": "Derek and the Dominos/Layla and Other Assorted Love Songs/13 - Layla.opus",
+          "created": "2026-09-18T22:01:44.512Z",
+          "albumId": "al-7Jq1mWs5",
+          "artistId": "ar-7Jq1mWs5",
+          "type": "music",
+          "isVideo": false,
+          "bpm": 0,
+          "comment": "",
+          "sortName": "layla",
+          "mediaType": "song",
+          "musicBrainzId": "3f5c1e2a-7d4b-4c8e-9a61-2b7d0e9f4c13",
+          "isrc": [],
+          "genres": [],
+          "replayGain": {},
+          "channelCount": 2,
+          "samplingRate": 48000,
+          "bitDepth": 0,
+          "moods": [],
+          "artists": [
+            {
+              "id": "ar0-7Jq1mW",
+              "name": "Derek and the Dominos"
+            }
+          ],
+          "displayArtist": "Derek and the Dominos",
+          "albumArtists": [
+            {
+              "id": "aa-7Jq1mW",
+              "name": "Derek and the Dominos"
+            }
+          ],
+          "displayAlbumArtist": "Derek and the Dominos",
+          "contributors": [],
+          "displayComposer": "",
+          "explicitStatus": ""
+        },
+        {
+          "id": "4Cx8pVn2mLq6wRt0yHb3Kd",
+          "parent": "al-4Cx8pVn2",
+          "isDir": false,
+          "title": "bossa uh",
+          "album": "",
+          "artist": "potsu",
+          "track": 1,
+          "year": 0,
+          "coverArt": "mf-4Cx8pVn2mLq6wRt0yHb3Kd",
+          "size": 4200000,
+          "contentType": "audio/ogg",
+          "suffix": "opus",
+          "duration": 132,
+          "bitRate": 160,
+          "path": "potsu/[Unknown Album]/bossa uh.opus",
+          "created": "2026-09-18T22:01:44.512Z",
+          "albumId": "al-4Cx8pVn2",
+          "artistId": "ar-4Cx8pVn2",
+          "type": "music",
+          "isVideo": false,
+          "bpm": 0,
+          "comment": "",
+          "sortName": "bossa uh",
+          "mediaType": "song",
+          "musicBrainzId": "",
+          "isrc": [],
+          "genres": [],
+          "replayGain": {},
+          "channelCount": 2,
+          "samplingRate": 48000,
+          "bitDepth": 0,
+          "moods": [],
+          "artists": [
+            {
+              "id": "ar0-4Cx8pV",
+              "name": "potsu"
+            }
+          ],
+          "displayArtist": "potsu",
+          "albumArtists": [
+            {
+              "id": "aa-4Cx8pV",
+              "name": "potsu"
+            }
+          ],
+          "displayAlbumArtist": "potsu",
+          "contributors": [],
+          "displayComposer": "",
+          "explicitStatus": ""
+        },
+        {
+          "id": "9Lp2nXd6oCw3vYm8sUz1Gh",
+          "parent": "al-9Lp2nXd6",
+          "isDir": false,
+          "title": "So What",
+          "album": "Kind of Blue",
+          "artist": "Miles Davis",
+          "track": 1,
+          "year": 0,
+          "coverArt": "mf-9Lp2nXd6oCw3vYm8sUz1Gh",
+          "size": 4200000,
+          "contentType": "audio/ogg",
+          "suffix": "opus",
+          "duration": 562,
+          "bitRate": 160,
+          "path": "Miles Davis/Kind of Blue/01 - So What.opus",
+          "created": "2026-09-18T22:01:44.512Z",
+          "albumId": "al-9Lp2nXd6",
+          "artistId": "ar-9Lp2nXd6",
+          "type": "music",
+          "isVideo": false,
+          "bpm": 0,
+          "comment": "",
+          "sortName": "so what",
+          "mediaType": "song",
+          "musicBrainzId": "",
+          "isrc": [
+            "USSM15900123"
+          ],
+          "genres": [],
+          "replayGain": {},
+          "channelCount": 2,
+          "samplingRate": 48000,
+          "bitDepth": 0,
+          "moods": [],
+          "artists": [
+            {
+              "id": "ar0-9Lp2nX",
+              "name": "Miles Davis"
+            }
+          ],
+          "displayArtist": "Miles Davis",
+          "albumArtists": [
+            {
+              "id": "aa-9Lp2nX",
+              "name": "Miles Davis"
+            }
+          ],
+          "displayAlbumArtist": "Miles Davis",
+          "contributors": [],
+          "displayComposer": "",
+          "explicitStatus": ""
+        },
+        {
+          "id": "3Mr4oYe7pDx5wZn9tVa2Ij",
+          "parent": "al-3Mr4oYe7",
+          "isDir": false,
+          "title": "Blue in Green",
+          "album": "Kind of Blue",
+          "artist": "Miles Davis • Bill Evans",
+          "track": 3,
+          "year": 0,
+          "coverArt": "mf-3Mr4oYe7pDx5wZn9tVa2Ij",
+          "size": 4200000,
+          "contentType": "audio/ogg",
+          "suffix": "opus",
+          "duration": 337,
+          "bitRate": 160,
+          "path": "Miles Davis/Kind of Blue/03 - Blue in Green.opus",
+          "created": "2026-09-18T22:01:44.512Z",
+          "albumId": "al-3Mr4oYe7",
+          "artistId": "ar-3Mr4oYe7",
+          "type": "music",
+          "isVideo": false,
+          "bpm": 0,
+          "comment": "",
+          "sortName": "blue in green",
+          "mediaType": "song",
+          "musicBrainzId": "",
+          "isrc": [
+            "USSM15900125"
+          ],
+          "genres": [],
+          "replayGain": {},
+          "channelCount": 2,
+          "samplingRate": 48000,
+          "bitDepth": 0,
+          "moods": [],
+          "artists": [
+            {
+              "id": "ar0-3Mr4oY",
+              "name": "Miles Davis"
+            },
+            {
+              "id": "ar1-3Mr4oY",
+              "name": "Bill Evans"
+            }
+          ],
+          "displayArtist": "Miles Davis • Bill Evans",
+          "albumArtists": [
+            {
+              "id": "aa-3Mr4oY",
+              "name": "Miles Davis"
+            }
+          ],
+          "displayAlbumArtist": "Miles Davis",
+          "contributors": [],
+          "displayComposer": "",
+          "explicitStatus": ""
+        },
+        {
+          "id": "6Ns5qZf8rEy4aXo1uWb7Lm",
+          "parent": "al-6Ns5qZf8",
+          "isDir": false,
+          "title": "voice memo",
+          "album": "Recordings",
+          "artist": "",
+          "track": 1,
+          "year": 0,
+          "coverArt": "mf-6Ns5qZf8rEy4aXo1uWb7Lm",
+          "size": 4200000,
+          "contentType": "audio/ogg",
+          "suffix": "m4a",
+          "duration": 64,
+          "bitRate": 160,
+          "path": "[Unknown Artist]/Recordings/voice memo.m4a",
+          "created": "2026-09-18T22:01:44.512Z",
+          "albumId": "al-6Ns5qZf8",
+          "artistId": "ar-6Ns5qZf8",
+          "type": "music",
+          "isVideo": false,
+          "bpm": 0,
+          "comment": "",
+          "sortName": "voice memo",
+          "mediaType": "song",
+          "musicBrainzId": "",
+          "isrc": [],
+          "genres": [],
+          "replayGain": {},
+          "channelCount": 2,
+          "samplingRate": 48000,
+          "bitDepth": 0,
+          "moods": [],
+          "artists": [],
+          "displayArtist": "",
+          "albumArtists": [
+            {
+              "id": "aa-6Ns5qZ",
+              "name": ""
+            }
+          ],
+          "displayAlbumArtist": "",
+          "contributors": [],
+          "displayComposer": "",
+          "explicitStatus": ""
+        },
+        {
+          "id": "8Ot6rAg9sFz5bYp2vXc8Mn",
+          "parent": "al-8Ot6rAg9",
+          "isDir": false,
+          "title": "Midnight Drive",
+          "album": "",
+          "artist": "Night Tempo • Mariya",
+          "track": 1,
+          "year": 0,
+          "coverArt": "mf-8Ot6rAg9sFz5bYp2vXc8Mn",
+          "size": 4200000,
+          "contentType": "audio/ogg",
+          "suffix": "opus",
+          "duration": 201,
+          "bitRate": 160,
+          "path": "Night Tempo/[Unknown Album]/Midnight Drive.opus",
+          "created": "2026-09-18T22:01:44.512Z",
+          "albumId": "al-8Ot6rAg9",
+          "artistId": "ar-8Ot6rAg9",
+          "type": "music",
+          "isVideo": false,
+          "bpm": 0,
+          "comment": "",
+          "sortName": "midnight drive",
+          "mediaType": "song",
+          "musicBrainzId": "",
+          "isrc": [],
+          "genres": [],
+          "replayGain": {},
+          "channelCount": 2,
+          "samplingRate": 48000,
+          "bitDepth": 0,
+          "moods": [],
+          "artists": [
+            {
+              "id": "ar0-8Ot6rA",
+              "name": "Night Tempo"
+            },
+            {
+              "id": "ar1-8Ot6rA",
+              "name": "Mariya"
+            }
+          ],
+          "displayArtist": "Night Tempo • Mariya",
+          "albumArtists": [
+            {
+              "id": "aa-8Ot6rA",
+              "name": "Night Tempo"
+            }
+          ],
+          "displayAlbumArtist": "Night Tempo",
+          "contributors": [],
+          "displayComposer": "",
+          "explicitStatus": ""
+        }
+      ]
+    }
+  }
+}

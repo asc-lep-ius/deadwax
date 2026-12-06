@@ -1,0 +1,79 @@
+# The docs site, built from docs/ with mkdocs-material (the `docs` dependency
+# group, never a runtime dependency):
+#
+#     uv run --group docs mkdocs build --strict
+#
+# Preview it over HTTP, not by opening site/index.html: every link is a bare
+# directory (setup/), which a browser shows as a listing from file://.
+#
+#     uv run --group docs mkdocs serve     # or: python3 -m http.server -d site
+#
+# site_url is links.DOCS_URL, which every help string builds its docs URLs
+# from; tests/test_docs_links.py checks that each of those paths is a page here.
+site_name: deadwax
+site_description: A playlist that outlives the player.
+site_url: https://asc-lep-ius.github.io/deadwax/
+# Pages live at <path>/, the shape links.DOCS_URL's paths take.
+use_directory_urls: true
+
+theme:
+  name: material
+  # System fonts: the default loads Roboto from Google's servers on every page,
+  # handing each reader's address to a third party the site has no need of.
+  font: false
+  features:
+    - navigation.sections
+    - navigation.footer
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Light mode
+
+# Under --strict every warning fails the build. mkdocs only reports a missing
+# anchor at info level by default, so a link to a heading no page defines would
+# pass; these make it, and every other unresolvable link, a warning.
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - Why deadwax: why.md
+  - The recommended setup: setup.md
+  - Getting your playlists in: playlists.md
+  - Features:
+      - Every feature: features/index.md
+      - Phone: phone/index.md
+      - The phone's shortcut: phone/shortcut.md
+      - Download: features/download.md
+      - YouTube and your IP: youtube.md
+      - Version checks: features/versions.md
+      - Deezer search: features/deezer.md
+      - Lyrics: features/lyrics.md
+      - Radio: features/radio.md
+      - Spotify Web API (advanced): features/spotify-api.md
+  - Books: books.md
+  - Sync:
+      - Deleting a song: sync/deleting.md
+  - Security: security.md
+  - Troubleshooting: troubleshooting.md
+  - iPhone: iphone.md

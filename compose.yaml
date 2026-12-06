@@ -1,0 +1,209 @@
+# deadwax, the recommended setup: Navidrome, a Tailscale sidecar serving it and
+# the phone's request server on the tailnet, and one service per long-running
+# deadwax process (#129). Copy .env.example to .env (mode 600), make the
+# directories it names, then:
+#
+#   docker compose up -d                       # the profiles .env chooses
+#   docker compose run --rm sync deadwax init  # once; every service waits for it
+#
+# The images ship no downloader (#159). On its first start, acquire installs
+# yt-dlp, spotDL and deno, and request installs yt-dlp and deno -- deno and
+# yt-dlp-ejs because yt-dlp's documentation lists them as its requirements --
+# at the versions and hashes docker/tools.lock pins, into cache/tools/ in the
+# home. Every later start reuses them, with no network. A start that cannot
+# install them waits, logging once a minute what and why, and never restarts.
+#
+# Profiles, chosen with COMPOSE_PROFILES in .env or --profile:
+#   (default)   tailscale, navidrome, sync
+#   phone       request --serve, reached through the sidecar
+#               (https://asc-lep-ius.github.io/deadwax/phone/); pair with
+#               'docker compose exec request deadwax request --pair'
+#   download    acquire --watch
+#   books       narrate --watch, on the CPU
+#   books-cuda  narrate --watch on an NVIDIA GPU (NVIDIA Container Toolkit)
+#   radio       radio --watch, the radio playlists rebuilt once a radio day at
+#               RADIO_HOUR (secrets/.env) in the zone TZ names (.env)
+# A profile and deadwax.toml's [features] switch must agree: a container whose
+# feature is switched off waits, saying which to change, rather than restarting.
+#
+# The Tailscale admin console needs two switches on before the sidecar can
+# serve anything: MagicDNS, and HTTPS Certificates (both under DNS). Navidrome
+# is then https://deadwax.<tailnet>.ts.net/, and the request server is
+# https://deadwax.<tailnet>.ts.net:8443/. Where another node already has the
+# name, this one is deadwax-1, and so are both addresses.
+#
+# NETWORK POLICY. No service publishes a port to the host: the sidecar is the
+# only way in, and only from the tailnet. CI fails a compose file that adds a
+# `ports:` entry. And YouTube traffic -- acquire's downloads, request's
+# metadata reads, which leave through the sidecar's network -- must leave from
+# this host's own address, never a VPN exit, whose addresses YouTube flags. A
+# first start's installs from PyPI and GitHub leave the same way:
+#   - never attach acquire or request to a Gluetun (or any VPN) network;
+#   - never give the sidecar an exit node, Tailscale's Mullvad add-on included.
+#     TS_EXTRA_ARGS clears it on every start, and 'deadwax doctor' fails if one
+#     is chosen.
+
+name: deadwax
+
+x-deadwax: &deadwax
+  image: deadwax:latest
+  build:
+    context: .
+    target: base
+  # One user for every deadwax service and Navidrome, so Navidrome reads every
+  # file acquire and narrate write, and every file stays the host user's.
+  user: "${PUID:-1000}:${PGID:-1000}"
+  read_only: true
+  # tini as PID 1: stop signals reach deadwax, and a crash is a restart.
+  init: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs:
+    - /tmp:mode=1777
+    # HOME: spotDL and deno write there.
+    - /home/deadwax:uid=${PUID:-1000},gid=${PGID:-1000},mode=0700
+  environment:
+    # The image sets these too. secrets/.env, written by init, wins over both.
+    DEADWAX_HOME: /data/home
+    DEADWAX_LIBRARY_ROOT: /data/music/library
+    DEADWAX_ARCHIVE_ROOT: /data/music/library-archive
+    DEADWAX_UPDATE_YTDLP: "${DEADWAX_UPDATE_YTDLP:-1}"
+    # Every service's clock, so radio's hour is the owner's, by the watch or by
+    # a 'docker compose run --rm sync deadwax radio --once' alike. Unset, UTC.
+    TZ: ${TZ:-UTC}
+  volumes:
+    # The data repo, caches, secrets/.env, and in cache/tools/ the downloaders
+    # the entrypoint installs.
+    - ${DEADWAX_HOME_PATH:-./data/home}:/data/home
+    # The music parent, not the library alone: acquire's YouTube lock and the
+    # deleted-song archive are made beside the library, and must be writable.
+    - ${MUSIC_PATH:-./data/music}:/data/music
+  restart: unless-stopped
+
+x-books: &books
+  <<: *deadwax
+  image: deadwax:books
+  build:
+    context: .
+    target: books
+  command: ["deadwax", "narrate", "--watch"]
+  volumes:
+    - ${DEADWAX_HOME_PATH:-./data/home}:/data/home
+    # audiobooks/, inbox/ and sources/; narrate never reads the music library.
+    - ${BOOKS_PATH:-./data/books}:/data/books
+  environment:
+    DEADWAX_HOME: /data/home
+    DEADWAX_AUDIOBOOK_ROOT: /data/books/audiobooks
+    DEADWAX_AUDIOBOOK_INBOX: /data/books/inbox
+    DEADWAX_AUDIOBOOK_SOURCES: /data/books/sources
+    DEADWAX_UPDATE_YTDLP: "0"
+    TZ: ${TZ:-UTC}
+
+services:
+  tailscale:
+    image: tailscale/tailscale:v1.104.7
+    hostname: deadwax
+    environment:
+      TS_AUTHKEY: ${TS_AUTHKEY:-}
+      TS_HOSTNAME: deadwax
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_SOCKET: /var/run/tailscale/tailscaled.sock
+      # :443 -> Navidrome, :8443 -> request --serve on the shared loopback.
+      TS_SERVE_CONFIG: /config/serve.json
+      # Userspace networking: no TUN device and no added capability, and the
+      # containers on this network keep their ordinary route to the internet.
+      TS_USERSPACE: "true"
+      # No exit node, ever: cleared explicitly on every start (see the top).
+      TS_EXTRA_ARGS: --exit-node=
+    volumes:
+      - ${TAILSCALE_STATE_PATH:-./data/tailscale}:/var/lib/tailscale
+      - ./docker/serve.json:/config/serve.json:ro
+      # The daemon's socket, read by request --pair and doctor in `request`.
+      - tailscale-socket:/var/run/tailscale
+    restart: unless-stopped
+
+  navidrome:
+    image: deluan/navidrome:0.64.2
+    user: "${PUID:-1000}:${PGID:-1000}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp:mode=1777
+    environment:
+      # deadwax pushes the playlists over the API (sync); the rendered .m3u8
+      # files in the library's Playlists/ are the portable copy, not imported.
+      ND_AUTOIMPORTPLAYLISTS: "false"
+    volumes:
+      - ${NAVIDROME_DATA_PATH:-./data/navidrome}:/data
+      - ${MUSIC_PATH:-./data/music}/library:/music:ro
+      # With books: add a library named Audiobooks at /audiobooks in
+      # Navidrome's settings. Without, this folder stays empty.
+      - ${BOOKS_PATH:-./data/books}/audiobooks:/audiobooks:ro
+    restart: unless-stopped
+
+  sync:
+    <<: *deadwax
+    command: ["deadwax", "sync", "--watch"]
+    volumes:
+      - ${DEADWAX_HOME_PATH:-./data/home}:/data/home
+      - ${MUSIC_PATH:-./data/music}:/data/music
+      # So 'docker compose run --rm sync deadwax init' can suggest the phone
+      # owner's Tailscale login, read from the sidecar's daemon.
+      - tailscale-socket:/var/run/tailscale:ro
+
+  request:
+    <<: *deadwax
+    profiles: [phone]
+    command: ["deadwax", "request", "--serve"]
+    # The sidecar's network namespace: request's 127.0.0.1 is the sidecar's,
+    # which is where `tailscale serve` forwards :8443, and no port is published.
+    # Its YouTube metadata reads leave through this namespace too, hence no
+    # exit node on the sidecar.
+    network_mode: service:tailscale
+    depends_on: [tailscale]
+    volumes:
+      # Not the music: request never reads the library.
+      - ${DEADWAX_HOME_PATH:-./data/home}:/data/home
+      - tailscale-socket:/var/run/tailscale:ro
+
+  acquire:
+    <<: *deadwax
+    profiles: [download]
+    command: ["deadwax", "acquire", "--watch"]
+    # Safe only because of #127: a run that stops early writes
+    # cache/acquire/paused.json, and a restarted watch that finds it starts
+    # paused, sending YouTube nothing until the owner runs
+    # 'docker compose exec acquire deadwax acquire --resume'.
+    restart: unless-stopped
+
+  radio:
+    <<: *deadwax
+    profiles: [radio]
+    command: ["deadwax", "radio", "--watch"]
+    volumes:
+      - ${DEADWAX_HOME_PATH:-./data/home}:/data/home
+      # Read-only: radio picks songs from the library and never writes it.
+      - ${MUSIC_PATH:-./data/music}:/data/music:ro
+
+  narrate:
+    <<: *books
+    profiles: [books]
+
+  narrate-cuda:
+    <<: *books
+    profiles: [books-cuda]
+    image: deadwax:books-cuda
+    build:
+      context: .
+      target: books-cuda
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  tailscale-socket:

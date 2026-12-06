@@ -1,0 +1,31 @@
+[ogg @ 0x6503ebc0ff00] 1045 bytes of comment header remain
+Input #0, ogg, from 'file:tests/fixtures/audio/silence.opus':
+  Duration: 00:00:01.01, start: 0.000000, bitrate: 12 kb/s
+  Stream #0:0: Audio: opus, 48000 Hz, stereo, fltp
+    Metadata:
+      encoder         : Lavc60.31.102 libopus
+Stream mapping:
+  Stream #0:0 -> #0:0 (opus (native) -> pcm_s16le (native))
+Output #0, null, to 'pipe:':
+  Metadata:
+    encoder         : Lavf60.16.100
+  Stream #0:0: Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s
+    Metadata:
+      encoder         : Lavc60.31.102 pcm_s16le
+[null @ 0x6503ebc17580] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 47688 >= 47688
+[out#0/null @ 0x6503ebc11b80] video:0kB audio:188kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown
+size=N/A time=00:00:00.99 bitrate=N/A speed= 220x    
+[Parsed_ebur128_0 @ 0x6503ebc66400] Summary:
+
+  Integrated loudness:
+    I:         -70.0 LUFS
+    Threshold:   0.0 LUFS
+
+  Loudness range:
+    LRA:         0.0 LU
+    Threshold:   0.0 LUFS
+    LRA low:     0.0 LUFS
+    LRA high:    0.0 LUFS
+
+  Sample peak:
+    Peak:      -91.7 dBFS

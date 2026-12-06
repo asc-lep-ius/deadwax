@@ -1,0 +1,78 @@
+{
+  "_synthesised": "Synthesised from the OpenSubsonic spec and Navidrome 0.64 source, not recorded: no Navidrome credentials existed when this was written. See README.md.",
+  "subsonic-response": {
+    "status": "ok",
+    "version": "1.16.1",
+    "type": "navidrome",
+    "serverVersion": "0.64.0 (1072e9f7)",
+    "openSubsonic": true,
+    "playlist": {
+      "id": "2Rr3Ss4Tt5Uu6Vv7Ww8Xx9",
+      "name": "chill",
+      "comment": "",
+      "songCount": 1,
+      "duration": 191,
+      "public": false,
+      "owner": "listener",
+      "created": "2026-10-01T09:12:03.118Z",
+      "changed": "2026-10-06T07:40:51.902Z",
+      "coverArt": "pl-2Rr3Ss4Tt5Uu6Vv7Ww8Xx9",
+      "readonly": false,
+      "entry": [
+        {
+          "id": "2Wk9cQx1yVbN7pLr3TfH0a",
+          "parent": "al-2Wk9cQx1",
+          "isDir": false,
+          "title": "Smokestack Lightning",
+          "album": "Moanin' in the Moonlight",
+          "artist": "Howlin' Wolf",
+          "track": 1,
+          "year": 0,
+          "coverArt": "mf-2Wk9cQx1yVbN7pLr3TfH0a",
+          "size": 4200000,
+          "contentType": "audio/ogg",
+          "suffix": "opus",
+          "duration": 191,
+          "bitRate": 160,
+          "path": "Howlin' Wolf/Moanin' in the Moonlight/01 - Smokestack Lightning.opus",
+          "created": "2026-09-18T22:01:44.512Z",
+          "albumId": "al-2Wk9cQx1",
+          "artistId": "ar-2Wk9cQx1",
+          "type": "music",
+          "isVideo": false,
+          "bpm": 0,
+          "comment": "",
+          "sortName": "smokestack lightning",
+          "mediaType": "song",
+          "musicBrainzId": "",
+          "isrc": [
+            "USMC15746289"
+          ],
+          "genres": [],
+          "replayGain": {},
+          "channelCount": 2,
+          "samplingRate": 48000,
+          "bitDepth": 0,
+          "moods": [],
+          "artists": [
+            {
+              "id": "ar0-2Wk9cQ",
+              "name": "Howlin' Wolf"
+            }
+          ],
+          "displayArtist": "Howlin' Wolf",
+          "albumArtists": [
+            {
+              "id": "aa-2Wk9cQ",
+              "name": "Howlin' Wolf"
+            }
+          ],
+          "displayAlbumArtist": "Howlin' Wolf",
+          "contributors": [],
+          "displayComposer": "",
+          "explicitStatus": ""
+        }
+      ]
+    }
+  }
+}

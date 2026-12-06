@@ -1,0 +1,38 @@
+{
+  "version": 92,
+  "compatibilityVersion": 90,
+  "categories": [
+    {
+      "id": "4d13429a-7aa7-473e-8201-d656ab14c253",
+      "name": "deadwax",
+      "layoutType": "linear_list",
+      "background": "default",
+      "shortcuts": [
+        {
+          "id": "3ad5e94a-5ce0-43d7-a728-c7f2acfa5ee5",
+          "name": "Deadwax",
+          "description": "Add a song to a deadwax playlist",
+          "executionType": "scripting",
+          "codeOnPrepare": "",
+          "excludeFromFileSharing": true
+        }
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "id": "7726c780-826f-4e32-baee-8dc155575d3b",
+      "key": "deadwax_token",
+      "type": "constant",
+      "value": "",
+      "isExcludeValueFromExport": true
+    },
+    {
+      "id": "b08f4233-5d3f-440f-b3c0-2fac81eb5ea8",
+      "key": "deadwax_shared",
+      "type": "constant",
+      "value": "",
+      "isShareText": true
+    }
+  ]
+}

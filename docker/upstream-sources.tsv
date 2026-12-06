@@ -1,0 +1,17 @@
+# The source of copyleft code compiled into a Python wheel the images install,
+# which no Debian source package and no .py file in the image provides (#154).
+# One row per file, tab-separated:
+#   distribution  version  file  size  sha256  url
+# distribution and version are as docker/copyleft.py prints them for a
+# `bundle` row; source-bundle.sh refuses a bundle row with no line here, so a
+# version bump of the wheel fails the build until its source is pinned.
+#
+# sherpa-onnx's _sherpa_onnx extension links espeak-ng (GPL-3.0-or-later),
+# through piper-phonemize. The source is the tag the wheel was built from and
+# the two archives its cmake/espeak-ng-for-piper.cmake and
+# cmake/piper-phonemize.cmake pin, at the SHA-256 those files name; every other
+# dependency that build fetches is permissive and pinned by URL and SHA-256 in
+# the same cmake/ directory.
+sherpa-onnx	1.13.8+cuda12.cudnn9.onnxruntime1.28.2	sherpa-onnx-1.13.8.tar.gz	11642707	b0374cc56dbc186d442ae73d5de743bb092470b640c4c50ce7b029044c0c4fa8	https://github.com/k2-fsa/sherpa-onnx/archive/refs/tags/v1.13.8.tar.gz
+sherpa-onnx	1.13.8+cuda12.cudnn9.onnxruntime1.28.2	espeak-ng-ed530aa113046142eb5115cf2fc9157854d0ffe1.zip	18011501	e4e262cbe34f7fe21f91f1ba3397f2728e1f30eafbae7853f2b753a9ed13f0dd	https://github.com/csukuangfj/espeak-ng/archive/ed530aa113046142eb5115cf2fc9157854d0ffe1.zip
+sherpa-onnx	1.13.8+cuda12.cudnn9.onnxruntime1.28.2	piper-phonemize-f3ff95afc03640bc1399e113e83361192a2fafb4.zip	9805962	d9cca4e2bdc7d6dd8dffb96a4668283dbd3f77a9c194a3e530c1e8eba9406a5d	https://github.com/csukuangfj/piper-phonemize/archive/f3ff95afc03640bc1399e113e83361192a2fafb4.zip

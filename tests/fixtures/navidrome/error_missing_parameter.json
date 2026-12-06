@@ -1,0 +1,14 @@
+{
+  "_recorded": "Recorded 2026-10-06 from Navidrome 0.64.0 (1072e9f7), unauthenticated. A GET of rest/ping.view with no credentials.",
+  "subsonic-response": {
+    "status": "failed",
+    "version": "1.16.1",
+    "type": "navidrome",
+    "serverVersion": "0.64.0 (1072e9f7)",
+    "openSubsonic": true,
+    "error": {
+      "code": 10,
+      "message": "missing parameter: 'u'"
+    }
+  }
+}
