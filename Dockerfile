@@ -22,7 +22,7 @@ FROM tailscale/tailscale:v1.104.7 AS tailscale
 
 # Named literally in both stages rather than through an ARG, which Dependabot
 # cannot read, so the base image's updates reach the PR queue.
-FROM python:3.12-slim-bookworm AS build
+FROM python:3.15-slim-bookworm AS build
 COPY --from=uv /uv /usr/local/bin/uv
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
@@ -39,7 +39,7 @@ RUN uv sync --frozen --no-dev --no-editable
 FROM build AS build-books
 RUN uv sync --frozen --no-dev --no-editable --extra narrate
 
-FROM python:3.12-slim-bookworm AS base
+FROM python:3.15-slim-bookworm AS base
 # No target ships yt-dlp, yt-dlp-ejs, spotDL or deno (#159). The entrypoint
 # installs them into the home's cache/tools/ at a service's first start, at the
 # versions and hashes docker/tools.lock pins, then yt-dlp's latest release over
