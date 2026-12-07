@@ -45,8 +45,17 @@
 
 name: deadwax
 
+# IMAGES. Each deadwax service runs the image this release published to GHCR,
+# signed by its release workflow, and the tag is this checkout's own version:
+# a clone of a release runs exactly that release's images, and 'docker compose
+# up -d' after 'git pull' pulls the new tag, moving both together ('docker
+# compose pull' exits 1 where a service must be built). Where none is
+# published for the tag or for this machine (the books images are amd64 only),
+# compose builds it from this checkout instead, and 'docker compose build'
+# always does. The tag is pyproject.toml's version, and a test holds the two
+# equal.
 x-deadwax: &deadwax
-  image: deadwax:latest
+  image: ghcr.io/asc-lep-ius/deadwax:0.1.0rc2
   build:
     context: .
     target: base
@@ -82,7 +91,7 @@ x-deadwax: &deadwax
 
 x-books: &books
   <<: *deadwax
-  image: deadwax:books
+  image: ghcr.io/asc-lep-ius/deadwax:0.1.0rc2-books
   build:
     context: .
     target: books
@@ -166,6 +175,16 @@ services:
       # Not the music: request never reads the library.
       - ${DEADWAX_HOME_PATH:-./data/home}:/data/home
       - tailscale-socket:/var/run/tailscale:ro
+      # The inbox alone of the books: a book shared from the phone lands here
+      # for narrate. Request never reads the audiobooks or the sources.
+      - ${BOOKS_PATH:-./data/books}/inbox:/data/books/inbox
+    # Replaces the anchor's map rather than merging with it, so the home, the
+    # zone and the yt-dlp update are repeated here.
+    environment:
+      DEADWAX_HOME: /data/home
+      DEADWAX_AUDIOBOOK_INBOX: /data/books/inbox
+      DEADWAX_UPDATE_YTDLP: "${DEADWAX_UPDATE_YTDLP:-1}"
+      TZ: ${TZ:-UTC}
 
   acquire:
     <<: *deadwax
@@ -193,7 +212,7 @@ services:
   narrate-cuda:
     <<: *books
     profiles: [books-cuda]
-    image: deadwax:books-cuda
+    image: ghcr.io/asc-lep-ius/deadwax:0.1.0rc2-books-cuda
     build:
       context: .
       target: books-cuda

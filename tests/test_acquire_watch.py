@@ -59,6 +59,7 @@ from test_acquire_acceptance import (
     video_track,
 )
 from test_lyrics_acceptance import Library, Songs
+from test_lyrics_lrclib import held_elsewhere
 from test_sync_acceptance import row
 from test_sync_watch import start_watching
 
@@ -69,6 +70,7 @@ from deadwax.acquire.genre_step import FAILURES_TO_REST, REST_SECONDS, GenreStep
 from deadwax.acquire.pacing import SECONDS_BETWEEN_TRACKS, SECONDS_BETWEEN_VIDEO_FETCHES, Pacer
 from deadwax.acquire.watch import (
     LYRICS_REST_SECONDS,
+    LYRICS_TURN_SECONDS,
     UNBANNABLE,
     UNLISTABLE,
     Art,
@@ -1511,6 +1513,107 @@ def test_a_refusal_is_not_counted_among_the_failures(
     assert len(resting_lines(caplog)) == 1
     land_one_more(watched, downloads, 7)
     assert len(lyricked.fake.asked) == 6
+
+
+# --- Scenario: the watch's landing never waits on another lyrics run (#279) ---
+
+#: A bound short enough to spend twice in a test, and past two of a pass's
+#: songs at :data:`SPACING`, each a lookup and its search taking :data:`HOLDING`.
+TURN_WITHIN = 2 * 2 * (SPACING + HOLDING)
+
+
+def bounded_step(lyricked: Lyricked) -> Lyrics:
+    """:func:`shared_step`, waiting for the turn at most :data:`TURN_WITHIN`."""
+    return replace(shared_step(lyricked), turn_within=TURN_WITHIN)
+
+
+def gave_up_lines(caplog: pytest.LogCaptureFixture) -> list[str]:
+    return [r.getMessage() for r in caplog.records if "another lyrics run" in r.getMessage()]
+
+
+def test_a_pass_holding_the_turn_does_not_stop_a_landing(
+    watched: Watched, lyricked: Lyricked, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level("INFO")
+    lyricked.fake.answers["Paper Lanterns"] = timed_at_the_file_s_length()
+    downloads = watched.downloads(lyrics=bounded_step(lyricked))
+    timeline = Timeline(until=600)
+    timeline.at(1, lambda: watched.commit("phone", lanterns()))
+    second = requested(1, "Ani Kuni", "AniKuniVid1")
+    timeline.at(300, lambda: watched.commit("phone", lanterns(), second))
+
+    with held_elsewhere(pace.beside(lyricked.cache_path)):
+        started = time.monotonic()
+        assert watched.watch(downloads, timeline).run(timeline, INTERVAL) is None
+        took = time.monotonic() - started
+
+    assert watched.paused() is None
+    assert not watched.marker.exists()
+    # The watch went on: the song committed after the first landed too.
+    assert len(watched.run.tools.fetched_directly) == 2
+    rendered = watched.rendered("phone")
+    assert "Paper Lanterns" in rendered and "Ani Kuni" in rendered
+    assert watched.server.scans_started == 2
+    landed = layout.audio_files(watched.run.library)
+    assert len(landed) == 2
+    assert all(finished(path)["fingerprint"] for path in landed)
+    assert all(lyric_fields(path) == {} for path in landed)
+    # One bound for the first; the holder had not let go, so none for the second.
+    assert took < 2 * TURN_WITHIN + 5
+    first, then = gave_up_lines(caplog)
+    assert f"held LRCLIB's turn past {TURN_WITHIN:g} s" in first
+    assert "since this asker last gave up" in then
+    assert all("owed" in line and "deadwax lyrics --write" in line for line in (first, then))
+    assert lyrics_step_lines(caplog) == []
+    # Nothing sent, and nothing kept: each song stays owed, so the next pass asks it.
+    assert lyricked.fake.asked == []
+    assert lyricked.kept(lanterns_key()) is None
+    second_key = identity.key_for(second)
+    assert second_key is not None
+    assert lyricked.kept(second_key) is None
+    assert kept_refusal(lyricked) is None
+
+    # The holder gone, the next pass catches the song up.
+    with LyricsCache.open(lyricked.cache_path) as cache:
+        summary = lyrics_runner.run(
+            library_root=watched.run.library,
+            manifests=sorted(watched.manifests.glob("*.json")),
+            cache=cache,
+            client=shared_step(lyricked).client,
+            write=True,
+        )
+    assert summary.written[Kind.TIMED] == 1
+    [caught_up] = [path for path in landed if "Paper Lanterns" in path.name]
+    assert lyric_fields(caught_up)[tagging.LYRICS_FIELD] == fixture("timed")["syncedLyrics"]
+
+
+def test_a_landing_while_a_pass_asks_waits_its_turn_inside_the_bound(
+    watched: Watched, lyricked: Lyricked, beside: Beside, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level("INFO")
+    lyricked.fake.answers["Paper Lanterns"] = timed_at_the_file_s_length()
+    asking = threading.Event()
+    beside.fake.meanwhile[1] = asking.set
+    watched.commit("phone", lanterns())
+    thread = beside.start()
+    asking.wait()
+
+    assert watched.downloads(lyrics=bounded_step(lyricked))() is None
+    thread.join()
+
+    assert gave_up_lines(caplog) == []
+    assert len(lyricked.fake.asked) == 1
+    assert len(beside.fake.asked) == len(BACKLOG)
+    assert spaced(lyricked.fake.arrivals + beside.fake.arrivals, SPACING) == []
+    landed_and_finished(watched)
+
+
+def test_the_bound_outlasts_a_song_of_a_pass_whose_requests_time_out() -> None:
+    from deadwax.lyrics.lrclib import MIN_REQUEST_INTERVAL_SECONDS
+    from deadwax.snapshot.transport import DEFAULT_TIMEOUT_SECONDS
+
+    # A lookup and its search, each after the pace's wait and at the timeout.
+    assert LYRICS_TURN_SECONDS > 2 * (MIN_REQUEST_INTERVAL_SECONDS + DEFAULT_TIMEOUT_SECONDS)
 
 
 # --- Scenario: the switch turns the step off (#212) ---------------------------

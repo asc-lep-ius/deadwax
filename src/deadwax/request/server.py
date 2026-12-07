@@ -1,4 +1,4 @@
-"""``deadwax request --serve``: five routes, on loopback, for the owner and the token alone.
+"""``deadwax request --serve``: six routes, on loopback, for the owner and the token alone.
 
 ``GET /search?q=`` searches MusicBrainz for a song, Deezer first where its switch is on (see
 :mod:`~deadwax.request.search`), or reads the one video a pasted YouTube link
@@ -9,8 +9,10 @@ manifests a few typed letters could mean, the likeliest first (see
 for an ``mbid`` of ``youtube:<video id>``, that video. A YouTube playlist link
 typed where the playlist's name goes is not matched against names: the
 playlist is read and offered as an ``import``, and ``POST /import`` with
-``{"youtube_playlist": ...}`` makes it a manifest of its own (#77). Every
-answer is JSON; a refusal carries an ``error`` saying why.
+``{"youtube_playlist": ...}`` makes it a manifest of its own (#77). ``POST
+/upload`` puts a book shared from the phone into narrate's inbox (#295; see
+:mod:`~deadwax.request.upload`). Every answer is JSON; a refusal carries an
+``error`` saying why.
 
 *Who is asking* is one of two headers, and either is believed for one reason
 only: the socket is bound to 127.0.0.1, so the one thing that can reach it from
@@ -47,7 +49,9 @@ owner's phone, and that includes a request a page open in its browser sends on
 its own. So a request carrying what only a browser sends — an ``Origin``, or a
 ``Sec-Fetch-Site`` other than ``none`` — is refused, and an add must say it is
 JSON, which a page cannot send to another site without a preflight this server
-never answers. The shortcut sends neither header and says it is JSON.
+never answers. An upload must name its file in ``X-Filename``, a header a page
+cannot send cross-site without that same preflight. The shortcut sends neither
+browser header, says an add is JSON, and names the file it uploads.
 
 *MusicBrainz is asked one request at a time.* A thread serves each request, and
 the client they share lets one through per second however many phones ask. It
@@ -56,22 +60,24 @@ retries nothing: a phone is told MusicBrainz is busy rather than kept waiting.
 
 from __future__ import annotations
 
+import contextlib
 import hmac
 import json
 import logging
 import re
+import socket
 import time
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any, BinaryIO, cast
 from urllib.parse import parse_qs, urlsplit
 
 from deadwax.acquire import pause
 from deadwax.acquire.processes import Subprocess
 from deadwax.library.banned import BannedError
-from deadwax.request import pairing, playlists, ranking, search, youtube
+from deadwax.request import pairing, playlists, ranking, search, upload, youtube
 from deadwax.request.edits import EditTimes
 from deadwax.resolve.musicbrainz import MBID_PATTERN, MusicBrainzError, is_busy
 from deadwax.snapshot.manifest import ManifestError
@@ -110,6 +116,10 @@ MAX_BODY_BYTES = 4096
 #: How long a connection may sit idle before its thread gives up on it.
 CONNECTION_TIMEOUT_SECONDS = 30
 
+#: How long a refused upload's connection drops what the phone still sends,
+#: after the answer, before it is closed.
+LINGER_SECONDS = 2
+
 #: The one route the token does not open: ``GET /pair/<code>`` (#132).
 PAIR_PREFIX = "/pair/"
 
@@ -137,7 +147,21 @@ NO_PLAYLISTS = (
     "playlist link when the shortcut asks which playlist, to import that one."
 )
 
-ROUTES = {"/search": "GET", "/playlists": "GET", "/add": "POST", "/import": "POST"}
+UPLOAD_PATH = "/upload"
+
+ROUTES = {
+    "/search": "GET",
+    "/playlists": "GET",
+    "/add": "POST",
+    "/import": "POST",
+    UPLOAD_PATH: "POST",
+}
+
+#: What ``/upload`` says when nobody told the server where the inbox is.
+NO_INBOX = (
+    "books are not set up here: turn the books switch on in deadwax.toml and set "
+    "DEADWAX_AUDIOBOOK_INBOX, then restart request --serve"
+)
 
 #: The most videos a playlist pasted on the phone may hold to be imported: each
 #: is a download, and a pasted link is one tap. ``REQUEST_PLAYLIST_MAX``.
@@ -181,6 +205,10 @@ class Asked:
     hosts: tuple[str, ...] = ()
     #: ``https`` when ``tailscale serve`` took the request over TLS.
     forwarded_proto: str | None = None
+    #: The ``X-Filename`` an upload names its file in, as ``http.server`` decoded it.
+    filename: str | None = None
+    content_length: str | None = None
+    transfer_encoding: str | None = None
 
     @property
     def path(self) -> str:
@@ -213,6 +241,12 @@ class App:
         pause_marker: Path | None = None,
         #: The deno a pasted video's read hands yt-dlp, or ``None`` for none (#274).
         js_runtime: str | None = None,
+        #: Narrate's inbox, which ``/upload`` writes into; ``None`` refuses every upload.
+        inbox: Path | None = None,
+        #: Why there is no inbox, naming what to set: what ``/upload`` is told.
+        no_inbox: str = NO_INBOX,
+        #: The largest file ``/upload`` takes: ``REQUEST_UPLOAD_MAX_BYTES``.
+        upload_max: int = upload.DEFAULT_MAX_BYTES,
     ) -> None:
         self._owner = (owner or "").strip()
         self._capability = (capability or "").strip()
@@ -235,6 +269,9 @@ class App:
         #: The pairing store ``GET /pair/<code>`` spends codes from; ``None`` pairs nothing.
         self._pairing = pairing
         self._shortcuts = shortcuts
+        self._inbox = inbox
+        self._no_inbox = no_inbox
+        self._upload_max = upload_max
         self._manifest_dir = manifest_dir
         self._repository = repository
         self._now = now
@@ -313,8 +350,12 @@ class App:
             f"--accept-app-caps={self._capability}; never Funnel this."
         )
 
-    def handle(self, asked: Asked, body: bytes = b"") -> Reply:
-        """Answer one request, the gate first."""
+    def handle(self, asked: Asked, body: bytes = b"", stream: BinaryIO | None = None) -> Reply:
+        """Answer one request, the gate first.
+
+        ``body`` is a song route's, read whole; ``stream`` is an upload's, read
+        only once every check of it has passed.
+        """
         if is_pairing(asked.path):
             return self._pair(asked)
         refusal = self.gate(asked)
@@ -332,6 +373,8 @@ class App:
                 return self._playlists(urlsplit(asked.target).query)
             if asked.path == "/import":
                 return self._import(asked, body)
+            if asked.path == UPLOAD_PATH:
+                return self._upload(asked, stream)
             return self._add(asked, body)
         except MusicBrainzError as exc:
             return refused(HTTPStatus.BAD_GATEWAY, _musicbrainz_trouble(exc))
@@ -344,6 +387,27 @@ class App:
             # ValueError: a title the manifest cannot be encoded with, on write.
             logger.exception("%s %s failed", asked.method, asked.path)
             return refused(HTTPStatus.INTERNAL_SERVER_ERROR, f"{asked.path} failed: {exc}")
+
+    def _upload(self, asked: Asked, stream: BinaryIO | None) -> Reply:
+        """A shared book into the inbox, every check made before a byte is read."""
+        if self._inbox is None:
+            return refused(HTTPStatus.SERVICE_UNAVAILABLE, self._no_inbox)
+        try:
+            name = upload.file_name(asked.filename)
+            length = upload.declared_length(
+                asked.content_length, asked.transfer_encoding, self._upload_max
+            )
+            if stream is None:
+                raise upload.UploadRefused(HTTPStatus.BAD_REQUEST, "the upload has no body")
+            chunks = upload.body(stream, length, self._upload_max)
+            stored = upload.store(self._inbox, name, chunks, self._now())
+        except upload.UploadRefused as exc:
+            return refused(exc.status, str(exc))
+        logger.info("queued %s in %s for narration", stored, self._inbox)
+        return Reply(
+            HTTPStatus.CREATED,
+            {"queued": stored, "message": f"Queued {name} for narration."},
+        )
 
     def _pair(self, asked: Asked) -> Reply:
         """The shortcut's import file, for the owner holding the live pairing code.
@@ -748,9 +812,18 @@ class Handler(BaseHTTPRequestHandler):
             content_type=self.headers.get("Content-Type"),
             hosts=tuple(self.headers.get_all("Host") or ()),
             forwarded_proto=self.headers.get("X-Forwarded-Proto"),
+            filename=self.headers.get(upload.FILENAME_HEADER),
+            content_length=self.headers.get("Content-Length"),
+            transfer_encoding=self.headers.get("Transfer-Encoding"),
         )
         reply = app.gate(asked)
-        if reply is None:
+        streamed = reply is None and asked.path == UPLOAD_PATH
+        if streamed:
+            # Streamed by the route, never read here: the song routes' cap is not its.
+            # Whatever it leaves unread is dropped with the connection.
+            self.close_connection = True
+            reply = app.handle(asked, stream=cast("BinaryIO", self.rfile))
+        elif reply is None:
             body = self._body()
             reply = body if isinstance(body, Reply) else app.handle(asked, body)
         payload = json.dumps(reply.body, ensure_ascii=False).encode()
@@ -767,6 +840,24 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header(name, value)
         self.end_headers()
         self.wfile.write(payload)
+        if streamed and reply.status >= HTTPStatus.BAD_REQUEST:
+            self._linger()
+
+    def _linger(self) -> None:
+        """Close a refused upload's connection without resetting it.
+
+        A socket closed with the body still arriving is reset, and the reset can
+        reach the phone before the answer does, so it shows a broken connection
+        instead of why. The sending half is shut first, so the phone has the whole
+        answer, and what it still sends is dropped for :data:`LINGER_SECONDS`.
+        """
+        deadline = time.monotonic() + LINGER_SECONDS
+        # The phone may have gone already: then there is nothing left to drop.
+        with contextlib.suppress(OSError):
+            self.connection.shutdown(socket.SHUT_WR)
+            self.connection.settimeout(LINGER_SECONDS)
+            while time.monotonic() < deadline and self.rfile.read1(upload.CHUNK_BYTES):
+                pass
 
     def _body(self) -> bytes | Reply:
         """The body, read only up to the length it declares, and only once that is sane."""

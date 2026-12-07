@@ -41,7 +41,11 @@ scan that started is kept in :attr:`FakeNavidrome.scan_targets` with the
 ``target`` folders it named, empty for a whole-library scan, and
 ``getMusicFolders`` lists :attr:`FakeNavidrome.libraries` the calling account
 may see: the music library, under Navidrome's own default name, and, as the
-deployment serves it, a second one for audiobooks (#83).
+deployment serves it, a second one for audiobooks (#83). ``search3`` with a
+``musicFolderId`` lists only the songs of that library, and refuses one the
+calling account cannot see with 70, as 0.64.2 does (#298); a song is in the
+music library unless :meth:`FakeNavidrome.place` or
+:meth:`FakeNavidrome.add_part` put it in another.
 
 A play is :meth:`FakeNavidrome.play`, or a ``scrobble`` submitted. ``played``
 and ``playCount`` are the owner's alone, and both are left out until the count
@@ -110,7 +114,9 @@ SPOONFUL_KEY = "USMC16046324"
 LAST_SCAN = datetime(2026, 11, 29, 3, 44, 31, tzinfo=UTC)
 
 #: The calls an account other than the owner may make of the fake.
-ANY_ACCOUNT = frozenset({"getMusicFolders", "getScanStatus", "startScan", "search3"})
+ANY_ACCOUNT = frozenset(
+    {"getMusicFolders", "getScanStatus", "startScan", "search3", "getPlaylists", "getPlaylist"}
+)
 
 NOT_ADMIN = "User is not authorized for the given operation"
 
@@ -204,6 +210,8 @@ class FakeNavidrome:
             GUEST: Account(GUEST_PASSWORD, False, {1}),
         }
     )
+    #: The library each song is in, where it is not the music library's ``1``.
+    song_libraries: dict[str, int] = field(default_factory=dict[str, int])
     #: Songs written but not yet scanned, by the ``<library id>:<folder>`` they are in.
     unscanned: dict[str, list[JsonObject]] = field(default_factory=dict[str, list["JsonObject"]])
     #: What the running or last scan was, as ``getScanStatus``'s ``scanType`` says.
@@ -300,7 +308,31 @@ class FakeNavidrome:
         song.update(id=song_id, title=title, isrc=[])
         for gone in ("musicBrainzId", "played", "playCount"):
             song.pop(gone, None)
+        folder = target.split(":", 1)[1]
+        song.update(
+            artist="A. Writer",
+            displayArtist="A. Writer",
+            album=folder.rsplit("/", 1)[-1],
+            path=f"{folder}/{title}.opus",
+        )
+        song["artists"] = [{"id": "ar-writer", "name": "A. Writer"}]
         self.unscanned.setdefault(target, []).append(song)
+        self.song_libraries[song_id] = int(target.split(":", 1)[0])
+        return song_id
+
+    def add_part(
+        self, folder: str, title: str, library: int = 2, *, isrc: str | None = None
+    ) -> str:
+        """An audiobook part already scanned into ``library``'s ``folder``.
+
+        ``isrc`` is a ``TSRC`` frame the publisher left in the file, which
+        narrate keeps byte-identical and Navidrome then answers in ``isrc`` (#300).
+        """
+        target = f"{library}:{folder}"
+        song_id = self.place(target, title)
+        self.songs.update((song["id"], song) for song in self.unscanned.pop(target))
+        if isrc is not None:
+            self.songs[song_id]["isrc"] = [isrc]
         return song_id
 
     def add_song(self, isrc: str, title: str, artist: str) -> str:
@@ -371,16 +403,24 @@ class FakeNavidrome:
         return {"subsonic-response": {**_ENVELOPE, **body}}
 
     def _getPlaylists(self, one: dict[str, str], params: dict[str, list[str]]) -> JsonObject:
-        visible = [p for p in self.playlists.values() if p.owner == OWNER or p.public]
+        visible = [p for p in self.playlists.values() if self._sees(p)]
         return {"playlists": {"playlist": [self._summary(p) for p in visible]}}
 
     def _getPlaylist(self, one: dict[str, str], params: dict[str, list[str]]) -> JsonObject:
         stored = self.playlists[one["id"]]
+        if not self._sees(stored):
+            raise KeyError(one["id"])
         return {"playlist": {**self._summary(stored), "entry": self._children(stored.entries)}}
 
     def _search3(self, one: dict[str, str], params: dict[str, list[str]]) -> JsonObject:
         assert one["query"] == ""
         listed = [song_id for song_id in self.songs if song_id not in self.unlisted]
+        if "musicFolderId" in one:
+            library = int(one["musicFolderId"])
+            seen = self.accounts[self._caller].libraries
+            if library not in self.libraries or (seen is not None and library not in seen):
+                raise Refusal(70, f"Library {library} not found or not accessible")
+            listed = [i for i in listed if self.song_libraries.get(i, 1) == library]
         offset = 0 if self.ignores_offset else int(one["songOffset"])
         count = int(one["songCount"])
         return {"searchResult3": {"song": self._children(listed[offset : offset + count])}}
@@ -545,6 +585,10 @@ class FakeNavidrome:
             "rules": None,
         }
 
+    def _sees(self, stored: StoredPlaylist) -> bool:
+        """Whether the calling account is shown ``stored``: its own, or another's public one."""
+        return stored.owner == self._caller or stored.public
+
     def _check_owner(self, stored: StoredPlaylist) -> None:
         if stored.owner != OWNER:
             raise PermissionError("Only the owner can edit this playlist")
@@ -555,11 +599,13 @@ class FakeNavidrome:
             "name": stored.name,
             "comment": stored.comment,
             "owner": stored.owner,
-            "public": stored.public,
             "songCount": len(stored.entries),
             "readonly": stored.owner != OWNER or stored.smart or stored.synced,
             "changed": f"2026-10-06T12:{stored.revision // 60:02d}:{stored.revision % 60:02d}Z",
         }
+        if stored.public:
+            # 0.64.2 leaves the field out when it is false (#36), pinned by the parity suite.
+            summary["public"] = True
         if stored.smart:
             summary["validUntil"] = "2026-10-06T13:00:00Z"
         return summary

@@ -66,6 +66,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from deadwax.snapshot.manifest import Manifest, Track
+    from deadwax.sync.audiobooks import AudiobookLibrary, Parts
     from deadwax.sync.listening import Listening
     from deadwax.sync.repository import Repository
     from deadwax.sync.rows import Library
@@ -104,6 +105,8 @@ class Unmapped:
 
     position: int
     song: Song
+    #: A part of a narrated book, served from the audiobook library (#298).
+    audiobook: bool = False
 
 
 @dataclass(frozen=True)
@@ -142,6 +145,8 @@ class Outcome:
     archived: Path | None = None
     #: Banned identities added to the playlist and kept out of the manifest.
     refused: tuple[str, ...] = ()
+    #: Why no unmapped song could be told to be an audiobook part, if none could.
+    audiobooks_unknown: str | None = None
 
     @property
     def again(self) -> bool:
@@ -199,6 +204,9 @@ class Context:
     One ``getPlaylists``, one reading of every manifest and at most one listing
     of the library per pass, however many manifests it syncs — and the listing
     only once some round trip asks for it, since it is the expensive call.
+    The audiobook library's parts are listed once a pass too, with the library
+    and before any song is identified, so a part is never mapped whatever its
+    file carries (#300).
     The plays heard in the pass are recorded by :meth:`record_plays`, once it
     is over.
     """
@@ -214,8 +222,13 @@ class Context:
         library: Library,
         now: Callable[[], datetime] = lambda: datetime.now(UTC),
         listening: Listening | None = None,
+        audiobooks: AudiobookLibrary | None = None,
     ) -> None:
         self.server = server
+        self._audiobooks = audiobooks
+        self._parts: Parts | None = None
+        #: Whether the parts were found not to be the music library's songs.
+        self._parts_checked = False
         self._manifest_dir = manifest_dir
         self._listening = listening
         self._native = native
@@ -300,12 +313,41 @@ class Context:
         )
         if found is None:
             _check_unmarked(path.stem, previous, self.playlists(), self.server.user)
+            # Rare enough to check every time: never make a playlist the books' name emptied.
+            self._check_parts()
             return _create(trip)
         _note_new_id(path.stem, previous, found)
         outcome = _round_trip(trip, found.id, previous, added_at=self.stamp())
         if outcome.commit is not None:
             self.manifests()[path.name] = manifest.read(path)
+        if outcome.unmapped and (parts := self.audiobook_parts()) is not None:
+            from deadwax.sync.audiobooks import classify
+
+            outcome = classify(outcome, parts)
+        if any(entry.audiobook for entry in outcome.unmapped) or outcome.waiting:
+            self._check_parts()
         return outcome
+
+    def _check_parts(self) -> None:
+        """Raise :class:`~deadwax.sync.audiobooks.WrongLibrary` if the parts are music files.
+
+        Asked before a playlist is made, and once a round names a part or finds
+        a row missing, which is what the music library named for the books looks
+        like and which has already listed every real path, so costs no request.
+        """
+        parts = self._parts
+        if self._parts_checked or self._audiobooks is None or not parts or not parts.ids:
+            return
+        from deadwax.sync.audiobooks import check_named
+
+        check_named(self._audiobooks.name, parts, self.catalogue().named_by_deadwax)
+        self._parts_checked = True
+
+    def audiobook_parts(self) -> Parts | None:
+        """The audiobook library's parts, listed once a pass; ``None`` with no library to ask."""
+        if self._parts is None and self._audiobooks is not None:
+            self._parts = self._audiobooks.parts(self.server)
+        return self._parts
 
     @property
     def library(self) -> Library:
@@ -333,7 +375,12 @@ class Context:
             self._listening.record(listed)
 
     def catalogue(self) -> Catalogue:
-        """The library listing, fetched once. A failed one fails the rest of the pass too."""
+        """The library listing, fetched once. A failed one fails the rest of the pass too.
+
+        So does an audiobook library that could not be listed: which songs are
+        parts cannot be told then, and a part must never be mapped (#300). A
+        library Navidrome does not list holds no parts, and fails nothing.
+        """
         from deadwax.sync.subsonic import NavidromeError
 
         if isinstance(self._catalogue, NavidromeError):
@@ -341,8 +388,15 @@ class Context:
         if self._catalogue is None:
             by_mbid = _by_mbid(list(self.manifests().values()))
             try:
-                songs = self.server.songs()
-                self._catalogue = Catalogue(songs, by_mbid=by_mbid, native=self._native)
+                parts = self.audiobook_parts()
+                if parts is not None and parts.failed:
+                    raise NavidromeError(parts.unknown)
+                self._catalogue = Catalogue(
+                    self.server.songs(),
+                    by_mbid=by_mbid,
+                    native=self._native,
+                    parts=parts.ids if parts is not None else (),
+                )
             except NavidromeError as exc:
                 self._catalogue = exc
                 raise
@@ -359,6 +413,7 @@ def sync_once(
     library: Library,
     now: Callable[[], datetime] = lambda: datetime.now(UTC),
     listening: Listening | None = None,
+    audiobooks: AudiobookLibrary | None = None,
 ) -> Outcome:
     """One manifest's round trip, creating its playlist if there is none."""
     context = Context(
@@ -370,6 +425,7 @@ def sync_once(
         library=library,
         now=now,
         listening=listening,
+        audiobooks=audiobooks,
     )
     try:
         return context.sync(path)

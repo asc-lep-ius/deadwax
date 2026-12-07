@@ -7,6 +7,9 @@ on the public internet with no identity, and an exit node sends YouTube traffic
 out through a VPN exit. These checks read ``tailscale serve status --json``,
 ``tailscale status --json`` and ``tailscale debug prefs``, all of them local
 reads of the node's own state.
+
+In the compose stack only sync and request mount the sidecar's socket; elsewhere
+each check is skipped, naming one of those (#294).
 """
 
 from __future__ import annotations
@@ -15,9 +18,11 @@ import json
 from typing import TYPE_CHECKING, Any, cast
 from urllib.parse import urlsplit
 
+from deadwax import container
 from deadwax.acquire.processes import ToolUnavailableError
 from deadwax.doctor.checks import (
     REQUEST_CONTAINER,
+    SYNC_CONTAINER,
     TAILSCALE,
     TOOL_TIMEOUT_SECONDS,
     Finding,
@@ -52,6 +57,18 @@ class _Unread(Exception):
 
 def serve(probe: Probe) -> list[Finding]:
     """``tailscale serve`` forwards a port to the request server, and Funnel is off for it."""
+    if _no_socket(probe):
+        return [
+            Finding(
+                "phone",
+                name,
+                Level.SKIPPED,
+                f"this container does not mount the tailscale sidecar's socket at "
+                f"{container.TAILSCALE_SOCKET}",
+                f"run where the socket is mounted: {REQUEST_CONTAINER}",
+            )
+            for name in (SERVE, FUNNEL)
+        ]
     try:
         config = _read(probe, SERVE_STATUS)
     except _Unread as unread:
@@ -114,6 +131,16 @@ def exit_node_for(feature: str) -> Check:
 
 
 def _exit_node(probe: Probe, feature: str) -> Finding:
+    if _no_socket(probe):
+        return Finding(
+            feature,
+            EXIT_NODE,
+            Level.SKIPPED,
+            f"this container does not mount the tailscale sidecar's socket at "
+            f"{container.TAILSCALE_SOCKET}, so the guard that YouTube traffic never leaves "
+            "through a VPN exit is not verified here",
+            f"run where the socket is mounted: {SYNC_CONTAINER}",
+        )
     try:
         status = _read(probe, STATUS)
     except _Unread as unread:
@@ -153,6 +180,16 @@ def _exit_node(probe: Probe, feature: str) -> Finding:
             fix,
         )
     return Finding(feature, EXIT_NODE, Level.OK, "no exit node is in use or chosen")
+
+
+def _no_socket(probe: Probe) -> bool:
+    """Whether this is a container with no sidecar socket mounted, never the CLI's answer.
+
+    A mounted socket folder whose socket is gone is a sidecar that is down, which
+    still warns: sync and request must never skip the exit node quietly.
+    """
+    socket = container.TAILSCALE_SOCKET
+    return probe.in_container and not probe.exists(socket) and not probe.mounted(socket.parent)
 
 
 def _nothing_listens(probe: Probe, target: str) -> bool:

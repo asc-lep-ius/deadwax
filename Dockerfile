@@ -20,8 +20,6 @@ FROM ghcr.io/astral-sh/uv:0.12.13 AS uv
 # sidecar's daemon through its socket, mounted into the request container.
 FROM tailscale/tailscale:v1.104.7 AS tailscale
 
-# Named literally in both stages rather than through an ARG, which Dependabot
-# cannot read, so the base image's updates reach the PR queue.
 FROM python:3.12-slim-bookworm AS build
 COPY --from=uv /uv /usr/local/bin/uv
 ENV UV_COMPILE_BYTECODE=1 \

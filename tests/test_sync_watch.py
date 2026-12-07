@@ -40,8 +40,9 @@ from deadwax.cli import build_parser, main
 from deadwax.command import EXIT_FAILURE, EXIT_OK
 from deadwax.library import archive
 from deadwax.snapshot.transport import SpotifyError
+from deadwax.sync import audiobooks, deletion, imports
 from deadwax.sync import cli as sync_cli
-from deadwax.sync import deletion, imports
+from deadwax.sync.audiobooks import AudiobookLibrary
 from deadwax.sync.repository import Repository
 from deadwax.sync.subsonic import Credentials, NativePaths, NavidromeError, Subsonic
 from deadwax.sync.watch import FULL_CHECK_SECONDS, SCAN_CHECK_SECONDS, Watch
@@ -83,7 +84,9 @@ class Watching:
 
 
 def start_watching(
-    sync_run: SyncRun, delete_playlist: str = deletion.DEFAULT_DELETE_PLAYLIST
+    sync_run: SyncRun,
+    delete_playlist: str = deletion.DEFAULT_DELETE_PLAYLIST,
+    audiobooks: AudiobookLibrary | None = None,
 ) -> Watching:
     """A watch over ``sync_run``'s checkout and server, configured as the command does."""
     credentials = Credentials(URL, OWNER, PASSWORD)
@@ -99,6 +102,7 @@ def start_watching(
         never_adopt=sync_cli.DEFAULT_NEVER_ADOPT,
         clock=clock,
         delete_queue=deletion.Queue(delete_playlist, archive.default_root(sync_run.library)),
+        audiobooks=audiobooks,
     )
     return Watching(sync_run, watch, clock)
 
@@ -126,6 +130,48 @@ def test_a_phone_edit_reaches_its_manifest_within_a_minute(watching: Watching) -
     assert keys(run, "jazz") == [SO_WHAT_KEY, BLUE_IN_GREEN_KEY]
     assert run.commits()[0] == "chore(manifests): jazz +1 -0 from navidrome"
     assert keys(run, "chill") == [SMOKESTACK_KEY]
+
+
+# --- An audiobook part in a watched music playlist (#298) ---------------------
+
+
+def test_the_watch_names_audiobook_parts_listing_the_library_once_a_pass(
+    sync_run: SyncRun, caplog: pytest.LogCaptureFixture
+) -> None:
+    watching = start_watching(sync_run, audiobooks=AudiobookLibrary())
+    road = watching.pushed("road-trip", row(SMOKESTACK_KEY))
+    jazz = watching.pushed("jazz", row(SO_WHAT_KEY))
+    watching.round(after=0)
+    first = sync_run.server.add_part("A. Writer/Made Up Book [0001]", "001 - Opening")
+    second = sync_run.server.add_part("A. Writer/Made Up Book [0001]", "002 - Middle")
+    sync_run.server.edit(road, [SMOKESTACK, first])
+    sync_run.server.edit(jazz, [second, SO_WHAT])
+    sync_run.server.calls.clear()
+    before = sync_run.commits()
+
+    watching.round()
+
+    assert sync_run.server.calls.count("getMusicFolders") == 1
+    assert "1. A. Writer - 001 - Opening — an audiobook part, not a song" in caplog.text
+    assert "0. A. Writer - 002 - Middle — an audiobook part, not a song" in caplog.text
+    assert sync_run.commits() == before
+    assert keys(sync_run, "road-trip") == [SMOKESTACK_KEY]
+
+
+def test_a_missing_audiobook_library_is_said_once_while_the_refusal_stands(
+    sync_run: SyncRun, caplog: pytest.LogCaptureFixture
+) -> None:
+    watching = start_watching(sync_run, audiobooks=AudiobookLibrary("Spoken Word"))
+    road = watching.pushed("road-trip", row(SMOKESTACK_KEY))
+    watching.round(after=0)
+    part = sync_run.server.add_part("A. Writer/Made Up Book [0001]", "001 - Opening")
+    sync_run.server.edit(road, [SMOKESTACK, part])
+
+    watching.round()
+    watching.round(after=FULL_CHECK_SECONDS)
+
+    assert caplog.text.count("no library named 'Spoken Word'") == 1
+    assert "1. A. Writer - 001 - Opening — no MusicBrainz ID" in caplog.text
 
 
 def test_a_row_added_to_a_manifest_reaches_its_playlist_on_the_next_round(
@@ -653,8 +699,17 @@ def test_a_stop_lets_the_manifest_in_hand_finish_and_starts_no_other(sync_run: S
     sync_run.server.calls.clear()
     before = signal.getsignal(signal.SIGTERM)
 
-    # The stop arrives as chill's playlist is pulled, in the middle of its round trip.
-    sync_run.server.before["getPlaylist"] = lambda: os.kill(os.getpid(), signal.SIGTERM)
+    # The stop arrives as chill's playlist is pulled, in the middle of its round trip:
+    # the third pull, after the audiobook library's check at start has read both (#299).
+    pulls = iter(range(3))
+
+    def third_pull() -> None:
+        if next(pulls) == 2:
+            os.kill(os.getpid(), signal.SIGTERM)
+        else:
+            sync_run.server.before["getPlaylist"] = third_pull
+
+    sync_run.server.before["getPlaylist"] = third_pull
     assert main(watch_command(sync_run)) == EXIT_OK
 
     assert keys(sync_run, "chill") == [SMOKESTACK_KEY, TOMORROW_KEY]
@@ -714,3 +769,181 @@ def test_the_command_line_is_refused_as_a_usage_error(arguments: tuple[str, ...]
         build_parser().parse_args(["sync", *arguments])
 
     assert raised.value.code == 2
+
+
+# --- Playlists of audiobook parts, and the library named for them (#299) ------
+
+BOOK = "A. Writer/Made Up Book [0001]"
+
+
+def test_a_playlist_of_audiobook_parts_is_fetched_once_until_its_stamp_moves(
+    sync_run: SyncRun, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.INFO)
+    watching = start_watching(sync_run, audiobooks=AudiobookLibrary())
+    first = sync_run.server.add_part(BOOK, "001 - Opening")
+    second = sync_run.server.add_part(BOOK, "002 - Middle")
+    # As Tempus makes one: the owner's, private, with no comment.
+    to_listen = sync_run.server.create("To listen", [first, second])
+    sync_run.server.calls.clear()
+
+    watching.round(after=0)
+    watching.round(after=FULL_CHECK_SECONDS)
+    watching.round(after=FULL_CHECK_SECONDS)
+
+    assert sync_run.server.calls.count("getPlaylist") == 1
+    assert sync_run.server.playlists[to_listen].comment == ""
+    assert list(sync_run.manifests.glob("*.json")) == []
+    assert caplog.text.count("To listen: a playlist of audiobook parts, not synced") == 1
+    assert "could not be mapped" not in caplog.text
+
+    third = sync_run.server.add_part(BOOK, "003 - End")
+    sync_run.server.edit(to_listen, [first, second, third])
+    sync_run.server.calls.clear()
+    watching.round()
+    watching.round(after=FULL_CHECK_SECONDS)
+
+    assert sync_run.server.calls.count("getPlaylist") == 1
+    assert caplog.text.count("a playlist of audiobook parts") == 1
+
+
+def test_a_new_playlist_of_isrc_tagged_parts_is_not_adopted(
+    sync_run: SyncRun, caplog: pytest.LogCaptureFixture
+) -> None:
+    """#300: parts whose files carry an ISRC are still parts, never songs."""
+    caplog.set_level(logging.INFO)
+    watching = start_watching(sync_run, audiobooks=AudiobookLibrary())
+    watching.pushed("road-trip", row(SMOKESTACK_KEY))
+    before = sync_run.commits()
+    first = sync_run.server.add_part(BOOK, "001 - Opening", isrc="DEZ652400001")
+    # The second answers to a music row's ISRC, and is a part all the same.
+    second = sync_run.server.add_part(BOOK, "002 - Middle", isrc=SMOKESTACK_KEY)
+    to_listen = sync_run.server.create("To listen", [first, second])
+
+    watching.round(after=0)
+    watching.round(after=FULL_CHECK_SECONDS)
+
+    assert sorted(path.name for path in sync_run.manifests.glob("*.json")) == ["road-trip.json"]
+    assert sync_run.commits() == before
+    assert sync_run.server.playlists[to_listen].comment == ""
+    assert caplog.text.count("To listen: a playlist of audiobook parts, not synced") == 1
+
+
+def test_a_book_narrated_after_the_watch_started_is_recognised(
+    sync_run: SyncRun, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.INFO)
+    watching = start_watching(sync_run, audiobooks=AudiobookLibrary())
+    watching.pushed("road-trip", row(SMOKESTACK_KEY))
+    watching.round(after=0)
+
+    part = sync_run.server.add_part(BOOK, "001 - Opening")
+    sync_run.server.create("Later", [part])
+    queue = sync_run.server.create("Delete", [part])
+    watching.round()
+
+    assert "Later: a playlist of audiobook parts, not synced" in caplog.text
+    assert deletion.AUDIOBOOK_PART in caplog.text
+    assert sync_run.server.entries(queue) == [part]
+
+
+def test_an_empty_playlist_is_adopted_as_without_an_audiobook_library(
+    sync_run: SyncRun, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.INFO)
+    watching = start_watching(sync_run, audiobooks=AudiobookLibrary())
+    sync_run.server.create("Blank", [])
+
+    watching.round(after=0)
+
+    assert (sync_run.manifests / "blank.json").exists()
+    assert "audiobook parts" not in caplog.text
+
+
+def test_a_mixed_playlist_is_still_refused_and_tried_in_the_full_round(
+    sync_run: SyncRun, caplog: pytest.LogCaptureFixture
+) -> None:
+    watching = start_watching(sync_run, audiobooks=AudiobookLibrary())
+    part = sync_run.server.add_part(BOOK, "001 - Opening")
+    sync_run.server.create("Mixed", [SO_WHAT, part])
+    sync_run.server.calls.clear()
+
+    watching.round(after=0)
+    watching.round(after=FULL_CHECK_SECONDS)
+
+    assert sync_run.server.calls.count("getPlaylist") == 2
+    assert not (sync_run.manifests / "mixed.json").exists()
+    assert "a playlist of audiobook parts" not in caplog.text
+    assert "001 - Opening — an audiobook part, not a song" in caplog.text
+
+
+def _guarded(sync_run: SyncRun, songs: int, parts: int) -> Watching:
+    """A watch over one synced playlist of ``songs`` songs, ``parts`` of them parts."""
+    music = [SMOKESTACK, SO_WHAT, TOMORROW, BLUE_IN_GREEN, LAYLA][: songs - parts]
+    book = [sync_run.server.add_part(BOOK, f"{n:03} - Part") for n in range(parts)]
+    watching = start_watching(sync_run, audiobooks=AudiobookLibrary())
+    road = watching.pushed("road-trip", row(SMOKESTACK_KEY))
+    sync_run.server.edit(road, [*music, *book])
+    return watching
+
+
+def test_a_library_holding_half_the_synced_songs_is_let_through(sync_run: SyncRun) -> None:
+    watching = _guarded(sync_run, songs=4, parts=2)
+
+    watching.round(after=0)
+
+    assert "getPlaylists" in sync_run.server.calls
+
+
+def test_a_library_holding_more_than_half_the_synced_songs_stops_the_watch(
+    sync_run: SyncRun,
+) -> None:
+    watching = _guarded(sync_run, songs=3, parts=2)
+    before = sync_run.commits()
+    manifest = (sync_run.manifests / "road-trip.json").read_bytes()
+
+    with pytest.raises(audiobooks.WrongLibrary, match="DEADWAX_AUDIOBOOK_LIBRARY"):
+        watching.round(after=0)
+
+    assert sync_run.commits() == before
+    assert (sync_run.manifests / "road-trip.json").read_bytes() == manifest
+
+
+def test_the_music_library_named_with_nothing_synced_stops_the_watch(sync_run: SyncRun) -> None:
+    watching = start_watching(sync_run, audiobooks=AudiobookLibrary("Music Library"))
+    sync_run.server.create("Late bus", [SO_WHAT])
+
+    with pytest.raises(audiobooks.WrongLibrary, match="almost certainly the music library"):
+        watching.round(after=0)
+
+    assert list(sync_run.manifests.glob("*.json")) == []
+
+
+def test_a_start_listing_that_fails_syncs_nothing_until_the_check_passes(
+    sync_run: SyncRun, caplog: pytest.LogCaptureFixture
+) -> None:
+    watching = start_watching(sync_run, audiobooks=AudiobookLibrary("Music Library"))
+    sync_run.server.create("Late bus", [SO_WHAT])
+
+    def unreachable() -> None:
+        raise SpotifyError("connection refused")
+
+    sync_run.server.before["getMusicFolders"] = unreachable
+    watching.round(after=0)
+
+    assert list(sync_run.manifests.glob("*.json")) == []
+    assert "could not check that the audiobook library" in caplog.text
+    with pytest.raises(audiobooks.WrongLibrary):
+        watching.round()
+
+
+def test_watch_refuses_to_start_on_the_music_library(
+    sync_run: SyncRun, caplog: pytest.LogCaptureFixture
+) -> None:
+    sync_run.env_file.write_text(
+        sync_run.env_file.read_text() + "DEADWAX_AUDIOBOOK_LIBRARY=Music Library\n"
+    )
+    sync_run.server.create("Late bus", [SO_WHAT])
+
+    assert main(watch_command(sync_run)) == EXIT_FAILURE
+    assert "almost certainly the music library" in caplog.text

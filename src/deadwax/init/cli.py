@@ -189,6 +189,7 @@ def init(
     doctor: Callable[[], None],
     import_export: Callable[[Path], int],
     answers: Answers | None = None,
+    mounted: Callable[[Path], bool] = os.path.ismount,
 ) -> int:
     """Ask, save, import, check; the exit code."""
     from deadwax import features, home
@@ -222,6 +223,7 @@ def init(
         owner_login,
         new_token,
         in_container=in_container,
+        mounted=mounted,
         on=current,
         answers=answers,
     )

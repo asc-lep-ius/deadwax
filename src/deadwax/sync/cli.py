@@ -23,9 +23,10 @@ if TYPE_CHECKING:
     from collections.abc import Generator
     from types import FrameType
 
+    from deadwax.sync.audiobooks import AudiobookLibrary
     from deadwax.sync.deletion import Queue
     from deadwax.sync.listening import Listening
-    from deadwax.sync.runner import Context, Outcome
+    from deadwax.sync.runner import Context, Outcome, Unmapped
 
 #: Seconds between two passes of --watch: a phone edit is in its manifest
 #: within a minute, at one getPlaylists a pass while nothing changes.
@@ -163,6 +164,8 @@ def run(args: argparse.Namespace) -> int:
     except home.MissingSettingError as exc:
         logger.error("%s", exc)
         return EXIT_FAILURE
+    from deadwax.sync.audiobooks import WrongLibrary
+
     if args.watch:
         return _watch(args)
     if args.push_all:
@@ -182,6 +185,7 @@ def run(args: argparse.Namespace) -> int:
             state_dir=args.state_dir,
             library=Library(args.library),
             listening=listening,
+            audiobooks=_audiobooks(args),
         )
     except (
         BannedError,
@@ -190,6 +194,7 @@ def run(args: argparse.Namespace) -> int:
         RefusedError,
         StateError,
         runner.SyncError,
+        WrongLibrary,
         OSError,
     ) as exc:
         logger.error("%s: %s", path, exc)
@@ -300,7 +305,15 @@ def _push_context(args: argparse.Namespace) -> Context | None:
         state_dir=args.state_dir,
         library=Library(args.library),
         listening=listening,
+        audiobooks=_audiobooks(args),
     )
+
+
+def _audiobooks(args: argparse.Namespace) -> AudiobookLibrary:
+    """The audiobook library ``DEADWAX_AUDIOBOOK_LIBRARY`` names, whose parts are named as such."""
+    from deadwax.sync.audiobooks import AudiobookLibrary
+
+    return AudiobookLibrary.named_in(home.settings(args.env_file))
 
 
 def _listening(args: argparse.Namespace) -> Listening:
@@ -314,6 +327,7 @@ def _push_each(context: Context, paths: list[Path]) -> list[str]:
     """Round-trip each manifest, between two of them if stopped. Returns those not put back."""
     from deadwax.library.banned import BannedError
     from deadwax.snapshot.manifest import ManifestError
+    from deadwax.sync.audiobooks import WrongLibrary
     from deadwax.sync.repository import RefusedError
     from deadwax.sync.runner import SyncError
     from deadwax.sync.state import StateError
@@ -339,6 +353,9 @@ def _push_each(context: Context, paths: list[Path]) -> list[str]:
             ) as exc:
                 logger.error("%s: %s", path, exc)
                 code = EXIT_FAILURE
+            except WrongLibrary as exc:
+                logger.error("%s", exc)
+                return [rest.stem for rest in paths[index:]] + failed
             if code != EXIT_OK:
                 failed.append(path.stem)
     return failed
@@ -346,6 +363,7 @@ def _push_each(context: Context, paths: list[Path]) -> list[str]:
 
 def _watch(args: argparse.Namespace) -> int:
     from deadwax.snapshot.transport import UrllibTransport
+    from deadwax.sync.audiobooks import WrongLibrary
     from deadwax.sync.lifecycle import ServerLost
     from deadwax.sync.repository import RefusedError, Repository
     from deadwax.sync.subsonic import NativePaths, NavidromeError, Subsonic, load_credentials
@@ -381,13 +399,14 @@ def _watch(args: argparse.Namespace) -> int:
         never_adopt=(*DEFAULT_NEVER_ADOPT, *args.never_adopt),
         listening=listening,
         delete_queue=queue,
+        audiobooks=_audiobooks(args),
     )
     stop = threading.Event()
     logger.info("watching %s every %gs", args.manifest_dir, args.interval)
     with _stopped_by_signals(stop):
         try:
             watch.run(stop, args.interval)
-        except ServerLost as exc:
+        except (ServerLost, WrongLibrary) as exc:
             logger.error("%s", exc)
             return EXIT_FAILURE
     logger.info("stopped")
@@ -467,12 +486,16 @@ def report(outcome: Outcome) -> int:
             name,
             len(outcome.unmapped),
             outcome.path,
-            "\n".join(
-                f"  {entry.position}. {entry.song.describe()} — no MusicBrainz ID a manifest "
-                "carries, no ISRC, and no deadwax key in its file name"
-                for entry in outcome.unmapped
-            ),
+            "\n".join(_unmapped_line(entry) for entry in outcome.unmapped),
         )
+        if any(entry.audiobook for entry in outcome.unmapped):
+            logger.error(
+                "%s: a music playlist cannot hold a part of an audiobook; take each one out of "
+                "the playlist in the app and the sync continues with the next round",
+                name,
+            )
+        if outcome.audiobooks_unknown is not None:
+            logger.warning("%s: %s", name, outcome.audiobooks_unknown)
         return EXIT_FAILURE
     if outcome.unbuildable:
         logger.error(
@@ -489,6 +512,15 @@ def report(outcome: Outcome) -> int:
     _report_left_library(outcome)
     _report_pending(outcome)
     return EXIT_OK
+
+
+def _unmapped_line(entry: Unmapped) -> str:
+    if entry.audiobook:
+        return f"  {entry.position}. {entry.song.describe()} — an audiobook part, not a song"
+    return (
+        f"  {entry.position}. {entry.song.describe()} — no MusicBrainz ID a manifest "
+        "carries, no ISRC, and no deadwax key in its file name"
+    )
 
 
 def _report_changes(outcome: Outcome) -> None:

@@ -102,6 +102,23 @@ def test_a_title_that_sanitises_to_nothing_is_the_source_file_name(library: Libr
     assert folder.name == f"quiet [{BOOK_ID[:CLASH_ID_LENGTH]}]"
 
 
+def test_an_untitled_book_shared_from_the_phone_is_named_without_its_upload_stamp(
+    library: Library,
+) -> None:
+    """#295: request stamps every shared file; the stamp is when, never what, it is."""
+    shared = "20261206T101500Z-Some Paper.epub"
+    slug = library.extract([2], title=None, name=shared)
+
+    library.narrate(slug)
+
+    book = library.store.read(slug)
+    assert book.source.name == shared
+    assert slug == "some-paper-epub"
+    folder = layout.book_folder(book, library.paths.root)
+    assert folder.name == f"Some Paper [{BOOK_ID[:CLASH_ID_LENGTH]}]"
+    assert {encoded(path)["tags"]["album"] for path in everything(folder)} == {"Some Paper.epub"}
+
+
 def test_two_long_titles_that_agree_on_their_first_120_bytes_get_two_folders(
     library: Library,
 ) -> None:

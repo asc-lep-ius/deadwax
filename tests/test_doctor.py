@@ -109,6 +109,30 @@ def test_radio_on_says_it_builds_no_playlist_yet(world: World) -> None:
     assert "radio- playlist" not in doctor_cli.render(world.findings())
 
 
+@pytest.mark.parametrize(
+    ("value", "level", "said"),
+    [
+        (None, Level.OK, "RADIO_PUBLIC=no: the radio playlists are not public"),
+        ("no", Level.OK, "RADIO_PUBLIC=no: the radio playlists are not public"),
+        ("yes", Level.OK, "RADIO_PUBLIC=yes: the radio playlists are public"),
+        ("true", Level.FAIL, "RADIO_PUBLIC='true' is neither yes nor no"),
+    ],
+)
+def test_doctor_reports_the_radio_public_switch(
+    world: World, value: str | None, level: Level, said: str
+) -> None:
+    """#282's misuse case: a switch left on, or a value read as neither, is reported."""
+    if value is not None:
+        world.env(RADIO_PUBLIC=value)
+
+    finding = world.finding("public")
+
+    assert (finding.feature, finding.level) == ("radio", level)
+    assert said in finding.detail
+    if level is Level.FAIL:
+        assert str(world.env_file) in finding.fix
+
+
 def test_deezer_switched_on_is_listed_on(world: World) -> None:
     world.switch_off("[features]\ndeezer = true\n")
 
@@ -615,6 +639,83 @@ def test_an_archive_inside_the_library_fails(world: World) -> None:
 
     assert found.level == Level.FAIL
     assert "DEADWAX_ARCHIVE_ROOT" in found.fix
+
+
+# The books, where they are mounted ------------------------------------------
+
+BOOK_CHECKS = {"variables", "ocrmypdf", "tesseract", "pandoc", "ebook-convert", "CUDA"}
+BOOK_TOOLS = {"ocrmypdf", "tesseract", "pandoc", "ebook-convert"}
+#: phone, download, books, lyrics and radio: what scenario 1's owner typed into init.
+WITH_BOOKS = "[features]\nspotify-api = false\nversions = false\n"
+
+
+def in_sync(world: World) -> None:
+    """The sync container: the music and the tailscale socket mounted, no books (#294)."""
+    world.in_container = True
+    world.mounts |= {container.MUSIC_MOUNT, container.TAILSCALE_SOCKET.parent}
+    world.present.add(container.TAILSCALE_SOCKET)
+
+
+def books_findings(world: World) -> list[checks.Finding]:
+    return [finding for finding in world.findings() if finding.feature == "books"]
+
+
+def test_the_sync_container_leaves_the_books_checks_to_narrate(
+    world: World, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Scenario 1: books on, no folder variables and no book tools in the sync container."""
+    world.switch_off(WITH_BOOKS)
+    in_sync(world)
+    world.missing_tools |= BOOK_TOOLS
+    world.cuda_failures = None
+    world.install(monkeypatch)
+
+    code = main(["doctor"])
+
+    out = capsys.readouterr().out
+    found = books_findings(world)
+    assert {finding.check for finding in found} == BOOK_CHECKS
+    assert all(finding.level == Level.SKIPPED for finding in found)
+    assert all(checks.NARRATE_CONTAINER in finding.fix for finding in found)
+    assert str(container.BOOKS_MOUNT) in found[0].detail
+    assert f"  books: pandoc: run where the books are mounted: {checks.NARRATE_CONTAINER}" in out
+    assert out.rstrip().endswith("0 fail, 6 skipped")
+    assert code == 0
+    assert not [call for call in world.tools.calls if call[0] == "tesseract"]
+
+
+def test_the_narrate_container_checks_the_books(world: World) -> None:
+    world.switch_off(WITH_BOOKS)
+    world.in_container = True
+    world.mounts.add(container.BOOKS_MOUNT)
+    world.env(DEADWAX_AUDIOBOOK_ROOT="/data/books/audiobooks")
+    world.env(DEADWAX_AUDIOBOOK_INBOX="/data/books/inbox")
+
+    found = books_findings(world)
+
+    assert {finding.check for finding in found} == BOOK_CHECKS
+    assert all(finding.level == Level.OK for finding in found)
+
+
+def test_a_book_tool_missing_where_the_books_are_mounted_still_warns(world: World) -> None:
+    """The pre-mortem's newcomer: narrate without pandoc must not read clean."""
+    world.switch_off(WITH_BOOKS)
+    world.in_container = True
+    world.mounts.add(container.BOOKS_MOUNT)
+    world.missing_tools.add("pandoc")
+
+    found = world.finding("pandoc")
+
+    assert found.level == Level.WARN
+    assert "pandoc is not on PATH" in found.detail
+
+
+def test_on_a_host_the_books_checks_run_without_the_mount(world: World) -> None:
+    world.switch_off(WITH_BOOKS)
+
+    found = {finding.check: finding.level for finding in books_findings(world)}
+
+    assert found == dict.fromkeys(BOOK_CHECKS, Level.OK) | {"variables": Level.FAIL}
 
 
 # The acquire pause -----------------------------------------------------------

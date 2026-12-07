@@ -35,7 +35,9 @@ next look, so a fast run never queues a scan per song and the last song always
 gets one. A failed art, genre, tag or lyrics step is logged and does not hold
 the song back; a refused thumbnail is a refusal like any other (#75). LRCLIB
 refusing rests the lyrics step, never the watch: the refusal kept in the lyrics
-cache, and an hour in memory after five failed requests in a row (#192).
+cache, and an hour in memory after five failed requests in a row (#192). Nor
+does another lyrics run holding LRCLIB's turn hold a landing: the step waits
+for it a bounded time, then lets the song land owed (#279).
 
 *A backlog drains on its own* (#147). A run that reaches ``--limit`` with
 rows never attempted still waiting owes the next run at once, with no new
@@ -85,6 +87,8 @@ from deadwax.acquire import pause
 from deadwax.acquire.genre_step import Genres, GenreStep
 from deadwax.command import EXIT_FAILURE, EXIT_OK
 from deadwax.lyrics.cache import FIRST_REFUSAL_WAIT
+from deadwax.lyrics.lrclib import MIN_REQUEST_INTERVAL_SECONDS
+from deadwax.snapshot.transport import DEFAULT_TIMEOUT_SECONDS
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Collection, Generator, Mapping, Sequence
@@ -118,6 +122,17 @@ LYRICS_REST_SECONDS = FIRST_REFUSAL_WAIT.total_seconds()
 
 #: Failed requests in a row, a refusal apart, before the lyrics step rests.
 LYRICS_FAILURES_TO_REST = 5
+
+#: The longest a running ``deadwax lyrics`` holds LRCLIB's turn for one song: a
+#: lookup and its search, each after the pace's wait and up to the transport's
+#: timeout.
+LYRICS_SONG_TURN_SECONDS = 2 * (MIN_REQUEST_INTERVAL_SECONDS + DEFAULT_TIMEOUT_SECONDS)
+
+#: How long the lyrics step waits for LRCLIB's turn before the song lands owed
+#: (#279): two of a pass's songs, so a pass that is asking -- even one that takes
+#: the turn back once before the step is woken -- never trips it, and only one
+#: that is stopped while it holds the turn does.
+LYRICS_TURN_SECONDS = 2 * LYRICS_SONG_TURN_SECONDS
 
 logger = logging.getLogger(__name__)
 
@@ -396,13 +411,16 @@ class Lyrics:
     The client is built once for the life of the watch and paces on the file
     beside the lyrics cache, so its one request a second holds across songs,
     runs and a ``deadwax lyrics`` asking at the same time (#219); it is apart
-    from the YouTube pacer.
+    from the YouTube pacer. The step waits for that turn at most
+    ``turn_within`` seconds, so a pass stopped while it holds it never holds a
+    landing (#279).
     """
 
     client: Asker
     cache_path: Path
     fingerprint_cache: Path | None = None
     now: Callable[[], datetime] = lambda: datetime.now(UTC)
+    turn_within: float = LYRICS_TURN_SECONDS
 
 
 class _Answered:
@@ -421,8 +439,8 @@ class _Answered:
         self.count += 1
         return answer
 
-    def turn(self) -> AbstractContextManager[Any]:
-        return self._client.turn()
+    def turn(self, within: float | None = None) -> AbstractContextManager[Any]:
+        return self._client.turn(within)
 
 
 class Finish:
@@ -539,6 +557,7 @@ class Finish:
                     client=self._answered,
                     fingerprint_cache=self._lyrics.fingerprint_cache,
                     asking=resting is None,
+                    within=self._lyrics.turn_within,
                     now=self._lyrics.now,
                 )
         except Exception as exc:

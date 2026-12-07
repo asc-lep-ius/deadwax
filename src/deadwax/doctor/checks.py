@@ -72,7 +72,12 @@ RESUME_WINDOW = timedelta(days=7)
 TOOL_TIMEOUT_SECONDS = 30.0
 REQUEST_CONTAINER = "docker compose exec request deadwax doctor"
 #: Where the library's checks run in the stack: a service that mounts the music (#284).
+#: It mounts the tailscale sidecar's socket in every stack, so the exit node is checked
+#: there too (#294).
 SYNC_CONTAINER = "docker compose run --rm sync deadwax doctor"
+BOOKS = "books"
+#: Where the books' checks run in the stack: the one service that mounts the books (#294).
+NARRATE_CONTAINER = "docker compose exec narrate deadwax doctor"
 
 INSTALL = {
     "git": "install git with this machine's package manager",
@@ -110,7 +115,7 @@ class Level(StrEnum):
 
 
 #: A feature whose missing tools hold its work rather than stop it.
-DEGRADES = frozenset({"books"})
+DEGRADES = frozenset({BOOKS})
 #: A missing tool that one feature works on without: acquire identifies songs
 #: without fingerprints, where the version check cannot work at all.
 DEGRADES_WITHOUT = frozenset({("download", "fpcalc")})
@@ -155,6 +160,8 @@ class Probe:
     in_container: bool = False
     #: Whether a path is a mount point: a test says which are, rather than the machine.
     mounted: Callable[[Path], bool] = os.path.ismount
+    #: Whether a path exists, such as the tailscale sidecar's socket (#294).
+    exists: Callable[[Path], bool] = os.path.exists
 
 
 type Check = Callable[[Probe], list[Finding]]
@@ -356,7 +363,7 @@ def cuda(probe: Probe) -> list[Finding]:
     if failures is None:
         return [
             Finding(
-                "books",
+                BOOKS,
                 "CUDA",
                 Level.WARN,
                 "no CUDA wheels are installed, so narration runs on the CPU",
@@ -368,7 +375,7 @@ def cuda(probe: Probe) -> list[Finding]:
         first, reason = next(iter(failures.items()))
         return [
             Finding(
-                "books",
+                BOOKS,
                 "CUDA",
                 Level.WARN,
                 f"{len(failures)} CUDA libraries did not load ({first.name}: {reason}), "
@@ -376,7 +383,7 @@ def cuda(probe: Probe) -> list[Finding]:
                 "check the NVIDIA driver with nvidia-smi; the CPU fallback is slower but works",
             )
         ]
-    return [_ok("books", "CUDA", "the CUDA libraries load")]
+    return [_ok(BOOKS, "CUDA", "the CUDA libraries load")]
 
 
 def navidrome(probe: Probe) -> list[Finding]:
@@ -556,11 +563,13 @@ def plan(switches: features.Features) -> list[Check]:
     levels = _tool_levels(enabled)
     exit_owner = next((f.name for f in enabled if f.name in EXIT_NODE_FEATURES), None)
     for feature in enabled:
+        here = books_here if feature.name == BOOKS else _anywhere
         # A variable the core already checked is not reported twice.
         own = tuple(name for name in feature.variables if name not in CORE_VARIABLES)
-        checks.append(variables_for(feature.name, own, feature.one_of))
+        if own:
+            checks.append(here("variables", variables_for(feature.name, own, feature.one_of)))
         checks.extend(
-            tools.tool_for(feature.name, name, level)
+            here(name, tools.tool_for(feature.name, name, level))
             for name, (owner, level) in levels.items()
             if owner == feature.name
         )
@@ -570,6 +579,33 @@ def plan(switches: features.Features) -> list[Check]:
         if feature.name == exit_owner:
             checks.append(tailscale.exit_node_for(feature.name))
     return checks
+
+
+def books_here(name: str, check: Check) -> Check:
+    """``check``, or ``name`` skipped in a container that mounts no books (#294).
+
+    The image makes the folder in every service, so only a mount point there says
+    this is the books service; only it sets the folders and installs their tools.
+    """
+
+    def guarded(probe: Probe) -> list[Finding]:
+        if probe.in_container and not probe.mounted(container.BOOKS_MOUNT):
+            return [
+                Finding(
+                    BOOKS,
+                    name,
+                    Level.SKIPPED,
+                    f"this container mounts no books at {container.BOOKS_MOUNT}",
+                    f"run where the books are mounted: {NARRATE_CONTAINER} (or narrate-cuda)",
+                )
+            ]
+        return check(probe)
+
+    return guarded
+
+
+def _anywhere(_name: str, check: Check) -> Check:
+    return check
 
 
 def _tool_levels(enabled: list[features.Feature]) -> dict[str, tuple[str, Level]]:
@@ -599,26 +635,57 @@ def radio_state(probe: Probe) -> list[Finding]:
     from deadwax.radio.cli import PLAYS
 
     plays = home.path(PLAYS, probe.environ)
+    return [playlists_state(plays), radio_public_state(probe)]
+
+
+def playlists_state(plays: Path) -> Finding:
+    """What ``radio`` builds, and whether there are plays at ``plays`` for it to read."""
     heard = (
         f"it reads the plays in {plays}"
         if plays.is_file()
         else f"no record of plays at {plays} yet: 'deadwax sync --watch' starts one "
         "once it hears a play"
     )
-    return [
-        _ok(
+    return _ok(
+        "radio",
+        "playlists",
+        "'deadwax radio' prints the vibes and their songs, 'deadwax radio --once' builds "
+        f"their radio- playlists, and nothing runs on its own yet; {heard}",
+    )
+
+
+def radio_public_state(probe: Probe) -> Finding:
+    """``RADIO_PUBLIC`` (#282), said either way so a switch left on is seen; a bad one fails."""
+    from deadwax.radio.cli import PUBLIC_VARIABLE, Refused, radio_public
+
+    try:
+        public = radio_public(probe.values, probe.env_file)
+    except Refused as exc:
+        return _fail(
             "radio",
-            "playlists",
-            "'deadwax radio' prints the vibes and their songs, 'deadwax radio --once' builds "
-            f"their radio- playlists, and nothing runs on its own yet; {heard}",
+            "public",
+            str(exc),
+            f"set {PUBLIC_VARIABLE}=yes or {PUBLIC_VARIABLE}=no in {probe.env_file}",
         )
-    ]
+    if public:
+        return _ok(
+            "radio",
+            "public",
+            f"{PUBLIC_VARIABLE}=yes: the radio playlists are public, named with the Navidrome "
+            "user's login as a suffix, and every account on the server can see and play them",
+        )
+    return _ok(
+        "radio",
+        "public",
+        f"{PUBLIC_VARIABLE}=no: the radio playlists are not public; only the Navidrome user "
+        "who owns them sees them",
+    )
 
 
 #: What a feature needs beyond its variables and tools.
 _FEATURE_CHECKS: dict[str, tuple[Check, ...]] = {
     "download": (acquire_pause,),
-    "books": (cuda,),
+    BOOKS: (books_here("CUDA", cuda),),
     "phone": (request_server,),
     "radio": (radio_state,),
 }

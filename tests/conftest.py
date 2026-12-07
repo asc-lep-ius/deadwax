@@ -1439,6 +1439,14 @@ def video_runtime() -> str | None:
 
 
 @pytest.fixture
+def upload_max() -> int:
+    """The largest book the phone's server takes: the default, unless a test sets a small one."""
+    from deadwax.request.upload import DEFAULT_MAX_BYTES
+
+    return DEFAULT_MAX_BYTES
+
+
+@pytest.fixture
 def phone(
     checkout: Path,
     musicbrainz_api: RecordedMusicBrainz,
@@ -1448,6 +1456,7 @@ def phone(
     running: list[Server],
     owner_capability: str | None,
     video_runtime: str | None,
+    upload_max: int,
     tmp_path: Path,
 ) -> Phone:
     """The owner's phone, a manifest called chill holding one song, and the server it adds to.
@@ -1462,6 +1471,8 @@ def phone(
     from deadwax.sync import imports
 
     record_searches(musicbrainz_api)
+    inbox = tmp_path / "inbox"
+    inbox.mkdir()
     client = MusicBrainzClient(
         TEST_CONTACT, musicbrainz_api, limiter=RateLimiter(sleep=mb_clock.sleep, clock=mb_clock)
     )
@@ -1477,8 +1488,10 @@ def phone(
         imports=imports.directory_in(tmp_path / "cache" / "sync"),
         pairing=checkout / PAIRING,
         js_runtime=video_runtime,
+        inbox=inbox,
+        upload_max=upload_max,
     )
-    found = Phone(checkout, start(server, running), musicbrainz_api, youtube)
+    found = Phone(checkout, start(server, running), musicbrainz_api, youtube, inbox)
     smokestack = Track(
         position=0,
         isrc=SMOKESTACK_ISRC,

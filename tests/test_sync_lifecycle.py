@@ -590,6 +590,22 @@ def test_push_all_puts_every_synced_playlist_back_and_changes_no_manifest(
     assert sync_run.commits() == commits
 
 
+def test_push_all_refuses_the_music_library_named_for_the_books(
+    sync_run: SyncRun, caplog: pytest.LogCaptureFixture
+) -> None:
+    """#300: every song would be a part, never mapped; nothing is put back."""
+    sync_run.commit_manifest("chill", playlist(row(SMOKESTACK_KEY)))
+    assert sync_run("chill") == EXIT_OK
+    with sync_run.env_file.open("a", encoding="utf-8") as env:
+        env.write("DEADWAX_AUDIOBOOK_LIBRARY=Music Library\n")
+    sync_run.server.playlists.clear()
+
+    assert main(push_all_command(sync_run)) == EXIT_FAILURE
+
+    assert "almost certainly the music library" in caplog.text
+    assert sync_run.server.playlists == {}
+
+
 def test_push_all_with_nothing_synced_says_so(
     sync_run: SyncRun, caplog: pytest.LogCaptureFixture
 ) -> None:

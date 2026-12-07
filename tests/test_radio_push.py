@@ -14,7 +14,7 @@ from datetime import date, datetime, timedelta
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from fake_navidrome import OWNER, PASSWORD, URL, FakeNavidrome
+from fake_navidrome import GUEST, GUEST_PASSWORD, OWNER, PASSWORD, URL, FakeNavidrome
 from test_radio_acceptance import FILLER, NEWEST, World, under
 
 from deadwax import home
@@ -26,7 +26,7 @@ from deadwax.radio.picks import MIN_SIZE
 from deadwax.snapshot import transport as transport_module
 from deadwax.sync.identify import Catalogue
 from deadwax.sync.repository import DATA_GITIGNORE
-from deadwax.sync.subsonic import Song
+from deadwax.sync.subsonic import Credentials, Song, Subsonic
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -927,7 +927,8 @@ def test_plays_with_no_named_vibe_change_nothing(
     out = once(capsys)
 
     as_it_was(radio, before)
-    assert radio.server.calls == []
+    # Asked only which playlists it holds, to apply RADIO_PUBLIC to them (#282).
+    assert radio.server.calls == ["getPlaylists"]
     assert out.startswith("No vibe could be named. Of the 12 plays ")
     assert out.endswith(f"\n{LEFT}\n")
 
@@ -945,7 +946,7 @@ def test_no_listening_changes_nothing(
     out = once(capsys)
 
     as_it_was(radio, before)
-    assert radio.server.calls == []
+    assert radio.server.calls == ["getPlaylists"]
     assert out.startswith("No listening to go by: ")
     assert out.endswith(f"\n{LEFT}\n")
 
@@ -1163,3 +1164,189 @@ def test_a_build_that_fails_partway_leaves_its_day_unfinished(
     assert (yesterday["day"], yesterday["finished"]) == (TODAY.isoformat(), True)
     assert (today["day"], today["finished"]) == ((TODAY + timedelta(days=1)).isoformat(), False)
     assert list(cast("dict[str, object]", today["given"])) == ["now"]
+
+
+# --- Scenarios: the owner shares their radio, and stops (#282) ---------------
+
+
+def switch(radio: Radio, value: str) -> None:
+    """``RADIO_PUBLIC=value`` in the owner's ``secrets/.env``, under every other setting."""
+    env_file = radio.world.home / home.ENV_FILE
+    kept = [
+        line for line in env_file.read_text().splitlines() if not line.startswith("RADIO_PUBLIC=")
+    ]
+    env_file.write_text("".join(f"{line}\n" for line in [*kept, f"RADIO_PUBLIC={value}"]))
+
+
+def guest_sees(radio: Radio) -> dict[str, str]:
+    """Each playlist another account's ``getPlaylists`` lists, by ID: its name."""
+    guest = Subsonic(Credentials(URL, GUEST, GUEST_PASSWORD), radio.server)
+    return {playlist.id: playlist.name or "" for playlist in guest.playlists()}
+
+
+def shared(slot: str) -> str:
+    return f"{NAMES[slot]} ({OWNER})"
+
+
+def test_the_owner_shares_their_radio(radio: Radio, capsys: pytest.CaptureFixture[str]) -> None:
+    once(capsys)
+    plain = {slot: radio.server.find(push.marker(slot)).id for slot in NAMES}
+    switch(radio, "yes")
+
+    out = once(capsys)
+
+    seen = guest_sees(radio)
+    for slot, playlist_id in plain.items():
+        stored = radio.server.find(push.marker(slot))
+        assert stored.id == playlist_id
+        assert stored.public
+        assert stored.name == shared(slot)
+        assert seen[playlist_id] == shared(slot)
+        assert stored.comment.startswith(f"{OWNER}'s radio, rebuilt daily by deadwax from ")
+        assert stored.comment.split()[-1] == push.marker(slot)
+        assert f"{shared(slot)}: refilled in Navidrome with" in out
+    guest = Subsonic(Credentials(URL, GUEST, GUEST_PASSWORD), radio.server)
+    assert guest.playlist(plain["rediscover"]).song_ids == radio.server.entries(plain["rediscover"])
+
+
+def test_a_first_build_with_sharing_on_makes_the_lists_public_and_suffixed(
+    radio: Radio, capsys: pytest.CaptureFixture[str]
+) -> None:
+    switch(radio, "yes")
+
+    once(capsys)
+
+    assert sorted(guest_sees(radio).values()) == sorted(shared(slot) for slot in NAMES)
+
+
+def test_the_owner_stops_sharing_and_each_list_gets_its_plain_name_back(
+    radio: Radio, capsys: pytest.CaptureFixture[str]
+) -> None:
+    switch(radio, "yes")
+    once(capsys)
+    switch(radio, "no")
+
+    once(capsys)
+
+    assert guest_sees(radio) == {}
+    for slot, name in NAMES.items():
+        stored = radio.server.find(push.marker(slot))
+        assert (stored.name, stored.public) == (name, False)
+        assert stored.comment.startswith("Rebuilt daily by deadwax radio from your plays")
+
+
+@pytest.mark.parametrize("record", [False, True], ids=["no-record", "no-plays"])
+def test_the_owner_stops_sharing_on_a_day_with_nothing_to_go_by(
+    radio: Radio, capsys: pytest.CaptureFixture[str], record: bool
+) -> None:
+    switch(radio, "yes")
+    once(capsys)
+    songs = {p.id: list(p.entries) for p in radio.server.playlists.values()}
+    kept = state_of(radio)
+    dated = {p.id: p.comment.split(" plays up to ")[1] for p in radio.server.playlists.values()}
+    if record:
+        radio.world.played()
+    else:
+        radio.world.plays.unlink()
+    switch(radio, "no")
+    radio.server.calls.clear()
+
+    out = once(capsys)
+
+    assert radio.server.calls == ["getPlaylists", *["updatePlaylist"] * len(NAMES)]
+    assert guest_sees(radio) == {}
+    for slot, name in NAMES.items():
+        stored = radio.server.find(push.marker(slot))
+        assert (stored.name, stored.public) == (name, False)
+        assert stored.entries == songs[stored.id]
+        assert (
+            stored.comment
+            == "Rebuilt daily by deadwax radio from your plays up to " + (dated[stored.id])
+        )
+        assert f"  {shared(slot)}: made not public, named {name}." in out
+    assert state_of(radio) == kept
+
+
+def test_sharing_turned_on_with_nothing_to_go_by_makes_the_kept_lists_public(
+    radio: Radio, capsys: pytest.CaptureFixture[str]
+) -> None:
+    once(capsys)
+    radio.world.played()
+    switch(radio, "yes")
+
+    once(capsys)
+
+    assert sorted(guest_sees(radio).values()) == sorted(shared(slot) for slot in NAMES)
+
+
+def test_nothing_to_go_by_with_the_lists_as_the_switch_wants_writes_nothing(
+    radio: Radio, capsys: pytest.CaptureFixture[str]
+) -> None:
+    switch(radio, "yes")
+    before = built_before(radio, capsys)
+    radio.world.played()
+
+    out = once(capsys)
+
+    as_it_was(radio, before)
+    assert out.endswith(f"\n{LEFT}\n")
+
+
+def test_a_public_duplicate_left_untouched_says_it_is_public(
+    radio: Radio, capsys: pytest.CaptureFixture[str], caplog: pytest.LogCaptureFixture
+) -> None:
+    """The pre-mortem: a duplicate stays public under RADIO_PUBLIC=no, and the log says so."""
+    first, second = two_marked(radio)
+    name_in_state(radio, "now", first)
+    radio.server.playlists[second].public = True
+    radio.server.playlists[second].name = f"radio-now-old ({OWNER})"
+    switch(radio, "no")
+
+    with caplog.at_level(logging.INFO):
+        once(capsys)
+
+    assert radio.server.playlists[second].public
+    (logged,) = [r.getMessage() for r in caplog.records if second in r.getMessage()]
+    assert f"radio-now-old ({OWNER}) ({second}) also carries deadwax-radio:now" in logged
+    assert "left untouched, public, so every account on the server sees it" in logged
+    (said,) = [r.getMessage() for r in caplog.records if "RADIO_PUBLIC=no" in r.getMessage()]
+    assert "the radio playlists a build keeps are made not public" in said
+
+
+def test_a_public_playlist_of_a_slot_come_up_empty_is_deleted(
+    world: World, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    three = served(world, monkeypatch, THREE_VIBES)
+    stale = three.server.add_playlist(
+        f"radio-ddd ({OWNER})",
+        [three.song_ids[FILLER_KEY]],
+        comment=push.comment_for("vibe-3", date(2026, 1, 1), OWNER),
+        public=True,
+    )
+    name_in_state(three, "vibe-3", stale)
+    switch(three, "no")
+
+    once(capsys)
+
+    assert stale not in three.server.playlists
+    assert all(not p.public for p in three.server.playlists.values())
+
+
+@pytest.mark.parametrize("value", ["true", "1", "Yes", "ye", "off"])
+def test_a_radio_public_neither_yes_nor_no_is_refused_by_name(
+    radio: Radio, capsys: pytest.CaptureFixture[str], caplog: pytest.LogCaptureFixture, value: str
+) -> None:
+    switch(radio, value)
+
+    with caplog.at_level(logging.ERROR):
+        once(capsys, EXIT_FAILURE)
+
+    assert f"RADIO_PUBLIC={value!r} is neither yes nor no: set it to yes or no" in caplog.text
+    assert str(radio.world.home / home.ENV_FILE) in caplog.text
+    assert radio.server.calls == []
+
+
+@pytest.mark.parametrize(("raw", "public"), [("", False), ("no", False), (" yes ", True)])
+def test_radio_public_is_yes_or_no_and_off_unset(raw: str, public: bool) -> None:
+    assert radio_cli.radio_public({"RADIO_PUBLIC": raw}) is public
+    assert radio_cli.radio_public({}) is False

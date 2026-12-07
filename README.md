@@ -76,9 +76,9 @@ table.
 
 ### 1. Your playlists in Navidrome
 
-> **Server:** 1.6 GB of disk for the images, plus 1.3 GB of build cache that
-> `docker builder prune -a` gives back; the build takes a minute or two. About
-> 130 MB of memory once Navidrome holds songs, almost no CPU. A Spotify import
+> **Server:** 1.6 GB of disk for the images, which the first start downloads in
+> about two minutes on a 100 Mbit/s line. About 130 MB of memory once Navidrome
+> holds songs, almost no CPU. A Spotify import
 > is looked up at one song a second: 1,000 songs take about 17 minutes.
 
 **Get deadwax and fill in its settings.**
@@ -106,8 +106,8 @@ mkdir -p data/home data/music/library data/navidrome data/tailscale \
 docker compose up -d tailscale navidrome sync
 ```
 
-The first start builds the deadwax image, which takes a few minutes. The
-`sync` service runs `deadwax sync --watch`, which keeps your playlists and
+The first start downloads the deadwax image this release published, signed by
+its release workflow, which takes a minute or two. The `sync` service runs `deadwax sync --watch`, which keeps your playlists and
 Navidrome in step from now on.
 
 The server now shows up in the Tailscale admin console's **Machines** page as
@@ -260,10 +260,11 @@ in Tempus before it has enough to go on; to see what it would build today, run
 
 ### 5. Books read aloud
 
-> **Server:** the books image is 6.6 GB more disk (7.7 GB in all, the same with
-> or without an NVIDIA card), but **the build needs about 20 GB free** while it
-> runs: it leaves about 13 GB of cache, and `docker builder prune -a` then gives
-> back about 12 GB. The build takes about ten minutes. The English voice is
+> **Server:** the books image is 7.5 GB more disk, the same with or without an
+> NVIDIA card, and the first start downloads it in about ten minutes on a
+> 100 Mbit/s line. The books images are published for x86 (amd64) only: on an
+> ARM server the first start builds the image instead, which takes about ten
+> minutes and **needs about 20 GB free** while it runs. The English voice is
 > 384 MB, about 520 MB with the German one. While a book is read it uses 1.6 GB of
 > memory and four CPU threads fully, or the graphics card; 200 MB while it
 > waits. On four threads of a recent desktop CPU a book is read about 9 times

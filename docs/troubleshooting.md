@@ -22,8 +22,17 @@ docker compose exec request deadwax doctor    # the phone's checks
 docker compose exec narrate deadwax doctor    # the books' checks, or narrate-cuda
 ```
 
-Those two services cannot see your music, so they show `library root` as
-`skipped`. The `sync` run above checks it.
+Each service shows as `skipped` what it cannot see, and says where it is
+checked instead:
+
+- `request` and `narrate` cannot see your music, so `library root` is
+  skipped there. The `sync` run above checks it.
+- Only `narrate` (or `narrate-cuda`) can see your books, so everywhere else the
+  books' folders, their tools and CUDA are skipped.
+- Only `sync` and `request` can reach Tailscale. Everywhere else
+  `tailscale serve` and `tailscale funnel` are skipped, naming `request`, and
+  `tailscale exit node` is skipped, naming `sync`. That last check makes sure
+  YouTube traffic never leaves through a VPN, so `sync` must run it.
 
 ## Common problems {#common}
 

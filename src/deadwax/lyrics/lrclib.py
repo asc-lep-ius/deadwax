@@ -36,6 +36,7 @@ from __future__ import annotations
 import logging
 import re
 import threading
+from contextlib import contextmanager
 from dataclasses import dataclass
 from enum import StrEnum
 from typing import TYPE_CHECKING, Any, Protocol, cast
@@ -50,7 +51,7 @@ from deadwax.snapshot.transport import SpotifyHTTPError as TransportHTTPError
 from deadwax.snapshot.transport import UrllibTransport
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Generator, Mapping
     from contextlib import AbstractContextManager
     from pathlib import Path
 
@@ -166,8 +167,11 @@ def client(cache: Path, opener: Opener | None = None) -> LrclibClient:
 class Pacer(Protocol):
     """Whose turn it is to ask, and when the next request may start."""
 
-    def turn(self) -> AbstractContextManager[Any]:
-        """Hold the turn: nobody else sends while it is held. Reentrant for its holder."""
+    def turn(self, within: float | None = None) -> AbstractContextManager[Any]:
+        """Hold the turn: nobody else sends while it is held. Reentrant for its holder.
+
+        Waited for at most ``within`` seconds, else :class:`~deadwax.lyrics.pace.TurnTimeout`.
+        """
         ...
 
     def wait(self) -> None:
@@ -182,8 +186,14 @@ class LocalPacer:
         self._limiter = limiter
         self._lock = threading.RLock()
 
-    def turn(self) -> AbstractContextManager[Any]:
-        return self._lock
+    @contextmanager
+    def turn(self, within: float | None = None) -> Generator[None]:
+        if not self._lock.acquire(timeout=-1 if within is None else within):
+            raise pace.TurnTimeout(f"another thread held LRCLIB's turn past {within:g} s")
+        try:
+            yield
+        finally:
+            self._lock.release()
 
     def wait(self) -> None:
         self._limiter.wait()
@@ -204,9 +214,12 @@ class LrclibClient:
         self._pacer = pacer or LocalPacer(limiter or RateLimiter(MIN_REQUEST_INTERVAL_SECONDS))
         self._api_root = api_root.rstrip("/")
 
-    def turn(self) -> AbstractContextManager[Any]:
-        """Hold the turn across more than one request, and what is read and kept between."""
-        return self._pacer.turn()
+    def turn(self, within: float | None = None) -> AbstractContextManager[Any]:
+        """Hold the turn across more than one request, and what is read and kept between.
+
+        ``within`` bounds the wait for it (#279): see :meth:`Pacer.turn`.
+        """
+        return self._pacer.turn(within)
 
     def get(self, song: Song) -> Answer:
         """The exact lookup, then one search on its 404. Raises :class:`LrclibError`.

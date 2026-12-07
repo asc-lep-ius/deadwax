@@ -6,14 +6,17 @@ fake runner in ``tests/doctor_world.py``; nothing here asks a real ``tailscale``
 
 from __future__ import annotations
 
+import re
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
 from doctor_world import free_port
+from test_compose import service
 
+from deadwax import container
 from deadwax.cli import main
-from deadwax.doctor import tailscale
+from deadwax.doctor import checks, tailscale
 from deadwax.doctor.checks import Level
 
 if TYPE_CHECKING:
@@ -151,3 +154,76 @@ def test_no_tailscaled_behind_the_socket_warns_naming_the_mount(world: World) ->
     assert len(findings) == 3
     assert all(f.level == Level.WARN for f in findings)
     assert all("mounts the tailscale sidecar's socket" in f.fix for f in findings)
+
+
+# Where the sidecar's socket is mounted (#294) ----------------------------------
+
+
+def tailscale_findings(world: World) -> dict[str, checks.Finding]:
+    return {f.check: f for f in world.findings() if f.check.startswith("tailscale")}
+
+
+def test_a_container_without_the_socket_names_where_each_check_runs(world: World) -> None:
+    """Scenario 2: narrate, books mounted, no tailscale socket."""
+    world.in_container = True
+    world.mounts.add(container.BOOKS_MOUNT)
+
+    found = tailscale_findings(world)
+
+    assert set(found) == {tailscale.SERVE, tailscale.FUNNEL, tailscale.EXIT_NODE}
+    assert all(f.level == Level.SKIPPED for f in found.values())
+    assert all(str(container.TAILSCALE_SOCKET) in f.detail for f in found.values())
+    assert found[tailscale.SERVE].fix.endswith(checks.REQUEST_CONTAINER)
+    assert found[tailscale.FUNNEL].fix.endswith(checks.REQUEST_CONTAINER)
+    exit_node = found[tailscale.EXIT_NODE]
+    assert exit_node.fix.endswith(checks.SYNC_CONTAINER)
+    assert "VPN exit is not verified here" in exit_node.detail
+    assert not [call for call in world.tools.calls if call[0] == "tailscale"]
+
+
+def test_the_exit_node_under_download_alone_names_sync(world: World) -> None:
+    world.switch_off("[features]\nphone = false\nbooks = false\nspotify-api = false\n")
+    world.in_container = True
+
+    found = tailscale_findings(world)
+
+    assert list(found) == [tailscale.EXIT_NODE]
+    assert (found[tailscale.EXIT_NODE].feature, found[tailscale.EXIT_NODE].level) == (
+        "download",
+        Level.SKIPPED,
+    )
+    assert found[tailscale.EXIT_NODE].fix.endswith(checks.SYNC_CONTAINER)
+
+
+@pytest.mark.parametrize(("prefs", "level"), [("plain", Level.OK), ("exit-node", Level.FAIL)])
+def test_the_exit_node_still_runs_where_the_socket_is_mounted(
+    world: World, prefs: str, level: Level
+) -> None:
+    """Scenario 3: sync mounts the sidecar's socket, so the guard is checked there."""
+    world.in_container = True
+    world.mounts.add(container.TAILSCALE_SOCKET.parent)
+    world.present.add(container.TAILSCALE_SOCKET)
+    world.tools.tailscale["prefs"] = prefs
+
+    assert world.finding(tailscale.EXIT_NODE).level == level
+
+
+def test_a_mounted_socket_folder_with_the_sidecar_down_still_warns(world: World) -> None:
+    """The socket's folder is mounted, so this is sync or request: never a quiet skip."""
+    world.in_container = True
+    world.mounts.add(container.TAILSCALE_SOCKET.parent)
+    world.tools.tailscaled_down = True
+
+    found = tailscale_findings(world)
+
+    assert all(f.level == Level.WARN for f in found.values())
+
+
+@pytest.mark.parametrize("name", ["sync", "request"])
+def test_sync_and_request_mount_the_socket_where_doctor_looks(name: str) -> None:
+    """A drifted mount would turn the exit-node guard into a quiet skip there."""
+    mounts = re.findall(r"^\s+- tailscale-socket:(\S+?)(?::ro)?$", service(name), re.MULTILINE)
+    socket = re.search(r"^\s+TS_SOCKET: (\S+)$", service("tailscale"), re.MULTILINE)
+
+    assert mounts == [str(container.TAILSCALE_SOCKET.parent)]
+    assert socket and socket.group(1) == str(container.TAILSCALE_SOCKET)

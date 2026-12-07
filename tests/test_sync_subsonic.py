@@ -213,6 +213,36 @@ def test_the_library_is_listed_a_page_at_a_time(monkeypatch: pytest.MonkeyPatch)
     assert server.calls == ["search3", "search3", "search3"]
 
 
+def test_one_librarys_songs_are_listed_page_after_page_and_no_others(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A long book runs past one page; the music beside it is never one of its parts."""
+    from deadwax.sync import subsonic
+
+    monkeypatch.setattr(subsonic, "SONG_PAGE_SIZE", 2)
+    server = FakeNavidrome()
+    parts = {
+        server.add_part("A. Writer/Long Book [0001]", f"{n:03d} - Part {n}") for n in (1, 2, 3)
+    }
+    heard: list[str] = []
+    client = Subsonic(CREDENTIALS, server, heard=lambda song: heard.append(song.id))
+
+    assert client.library_song_ids("2") == parts
+    assert server.calls == ["search3", "search3"]
+    assert client.library_song_ids("1") == set(server.songs) - parts
+    assert heard == []
+
+
+def test_a_library_the_account_cannot_see_is_refused_with_the_servers_code() -> None:
+    with pytest.raises(Refused) as refused:
+        Subsonic(CREDENTIALS, FakeNavidrome()).library_song_ids("99")
+
+    assert (refused.value.code, refused.value.reason) == (
+        70,
+        "Library 99 not found or not accessible",
+    )
+
+
 def test_a_listing_that_ignores_its_offset_is_refused_rather_than_read_forever(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

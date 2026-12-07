@@ -44,7 +44,9 @@ call out.
 | #103 | a `startScan` sent during a scan is answered and not queued: no second scan runs after the first |
 | #45 | a song nobody played carries neither `played` nor `playCount` (left out, not zero) |
 | #45 | a submitted play moves both, in `search3` and in `getPlaylist`, for the account that played alone; "now playing" moves neither; a play submitted late counts and leaves `played` at the latest |
+| #298 | `search3` scoped by `musicFolderId` lists that library's songs alone, page after page past the first, and none of the music library's; a library id the server lacks, or one the account was not given, is refused with 70 and the server's words |
 | #34 | a playlist's `changed` moves on `createPlaylist` with its id (a save in Tempus) and on `updatePlaylist`, and not on a read |
+| #282, #267 | `updatePlaylist` with `public=true` lists the playlist, under the `name` it sets, in another account's `getPlaylists` and opens it to their `getPlaylist`; `public=false` takes it out of both, `getPlaylist` refusing with 70; `getPlaylists` leaves `public` out when it is false (#36) |
 
 ## What it does not pin
 
@@ -53,6 +55,7 @@ call out.
 | #33 | `search3` with an empty query and its paging, beyond listing a small library; `/api/song` paging and any page-size cap; the real-path shape; whether `getPlaylist` leaves out an entry whose file is missing |
 | #34 | that a reorder through Navidrome's native API leaves `changed` where it is |
 | #36 | a playlist's flags (`readonly`, `validUntil`, smart and file-synced ones, another account's), and what create, rename and delete do beyond what the cases above use |
-| #36 | seen while building this suite and not yet held: 0.64.2's `getPlaylists` leaves out `comment` when it is empty and `public` when it is false, where the fake sends `""` and `false` |
+| #36 | seen while building this suite and not yet held: 0.64.2's `getPlaylists` leaves out `comment` when it is empty, where the fake sends `""` |
+| #267 | whether `createPlaylist` makes a new playlist public: the throwaway server keeps Navidrome's default, and the fake the owner's server's (`new_playlists_public`) |
 | #111 | what a scan of an author's folder finds in the book folders under it (#116's clean-up rests on it); the fake finds a placed part only by a scan of its own folder or a whole one |
 | — | the native API (`/auth/login`, `/api/playlist`, `/api/song`) beyond starting the server; every other double in `tests/` (Spotify, MusicBrainz, spotDL, yt-dlp and the rest stay recordings, see `.claude/gates.sh`) |

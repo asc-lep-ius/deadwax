@@ -241,11 +241,30 @@ REQUEST_OWNER_CAPABILITY = "example.com/cap/deadwax-request"
 ```
 
 The empty login means "set nothing": a login `secrets/.env` already holds is
-kept, and none is suggested. It is the only setting that may be an empty
-string. The capability is shaped like `example.com/cap/<name>`, and must be the
-same name as in your tailnet grant and in the `AcceptAppCaps` list of
-`docker/serve.json`. A file that gives the phone neither still writes, and the
-`doctor` report at the end says what is missing.
+kept, and none is suggested. The capability is shaped like
+`example.com/cap/<name>`, and must be the same name as in your tailnet grant and
+in the `AcceptAppCaps` list of `docker/serve.json`. A file that gives the phone
+neither still writes, and the `doctor` report at the end says what is missing.
+
+**Books in the compose setup.** The books service sets its own audiobook
+folders, so tick `books` and leave both folders empty, as pressing enter does
+when `init` asks. With the rest of the answers above:
+
+```toml
+features = ["phone", "download", "lyrics", "radio", "books"]
+DEADWAX_AUDIOBOOK_ROOT = ""
+DEADWAX_AUDIOBOOK_INBOX = ""
+```
+
+The empty folders are for the compose setup only. Outside it, nothing sets
+them for you, so give both folders: left empty, no book is narrated, and the
+`doctor` report at the end names both as missing. As with the login, an empty
+folder keeps one `secrets/.env` already holds. In the compose setup, a folder
+under `/data/books` is refused: `init` runs in the `sync` container, which
+cannot see those folders.
+
+These three, the login and the two book folders, are the only settings that may
+be an empty string. Leaving a book folder out of the file still fails the run.
 
 ## The switches {#switches}
 

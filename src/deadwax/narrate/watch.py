@@ -79,6 +79,7 @@ from deadwax.command import EXIT_FAILURE, EXIT_OK
 from deadwax.narrate.intake import IntakeError
 from deadwax.narrate.manifest import MANIFEST_SUFFIX, BookManifestError
 from deadwax.narrate.queue import Turn, Waiting, begun, next_turn
+from deadwax.sync import audiobooks
 
 if TYPE_CHECKING:
     import argparse
@@ -96,8 +97,8 @@ if TYPE_CHECKING:
 
     TagReader = Callable[[Path], str | None]
 
-LIBRARY_VARIABLE = "DEADWAX_AUDIOBOOK_LIBRARY"
-DEFAULT_LIBRARY = "Audiobooks"
+LIBRARY_VARIABLE = audiobooks.LIBRARY_VARIABLE
+DEFAULT_LIBRARY = audiobooks.DEFAULT_LIBRARY
 #: When each book folder was last scanned at the watch's asking; NVMe, gitignored.
 #: Relative to the checkout holding the book manifests, as the caches are.
 SCAN_LEDGER = home.SCAN_LEDGER

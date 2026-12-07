@@ -21,6 +21,16 @@ file beside the lyrics cache both read, ``cache/lyrics.pace``:
 A turn is reentrant within a holder, so the pass and the watch hold it across
 one song -- the kept refusal read, the exact lookup, its search, a refusal
 recorded -- and nobody else sends a request between a refusal and its keeping.
+
+*A bounded wait* (#279). A holder that stops without dying -- a pass stopped
+with Ctrl-Z -- keeps the lock for as long as it is stopped, so an asker that
+must not wait that long (the watch's step, whose landing waits behind it) asks
+for its turn ``within`` some seconds and is refused with :class:`TurnTimeout`
+past them. The wait is the same blocking ``flock``, made in a thread of its
+own, so it is woken in its turn as any waiter is. Given up on, that thread lets
+the lock go the moment it gets it, and stays the asker's one waiter: the
+asker's next bounded turn finds it still waiting, the holder still stopped,
+and gives up at once rather than spend the whole bound again.
 """
 
 from __future__ import annotations
@@ -48,6 +58,10 @@ class PaceError(Exception):
     """The pace file cannot be opened, locked, read or written."""
 
 
+class TurnTimeout(PaceError):
+    """The turn was not granted within the bound asked: another asker holds it."""
+
+
 def beside(cache: Path) -> Path:
     """The pace file of the askers sharing the lyrics cache at ``cache``."""
     return cache.with_suffix(SUFFIX)
@@ -71,13 +85,22 @@ class SharedPacer:
         self._threads = threading.RLock()
         self._depth = 0
         self._handle: int | None = None
+        #: The bounded wait last given up on, while it may still be waiting.
+        self._waiter: _Waiter | None = None
 
     @contextmanager
-    def turn(self) -> Generator[None]:
-        """Hold the deployment's turn; taken again by its holder, it is the same turn."""
-        with self._threads:
+    def turn(self, within: float | None = None) -> Generator[None]:
+        """Hold the deployment's turn; taken again by its holder, it is the same turn.
+
+        ``within`` bounds the wait for it in seconds, past which
+        :class:`TurnTimeout` is raised and nothing is held; ``None`` waits as
+        long as the holder holds it. A turn already held is never waited for.
+        """
+        if not self._threads.acquire(timeout=-1 if within is None else within):
+            raise TurnTimeout(f"another thread held LRCLIB's turn past {within:g} s")
+        try:
             if self._depth == 0:
-                self._handle = self._lock()
+                self._handle = self._lock() if within is None else self._lock_within(within)
             self._depth += 1
             try:
                 yield
@@ -87,6 +110,8 @@ class SharedPacer:
                     handle, self._handle = self._handle, None
                     if handle is not None:
                         os.close(handle)
+        finally:
+            self._threads.release()
 
     def wait(self) -> None:
         """Sleep until the next request may start, then stamp its start. Takes the turn."""
@@ -99,12 +124,35 @@ class SharedPacer:
                 self._sleep(remaining)
             self._write(handle, self._clock())
 
-    def _lock(self) -> int:
+    def _open(self) -> int:
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            handle = os.open(self.path, os.O_RDWR | os.O_CREAT, 0o600)
+            return os.open(self.path, os.O_RDWR | os.O_CREAT, 0o600)
         except OSError as exc:
             raise PaceError(f"cannot open LRCLIB's pace file at {self.path}: {exc}") from exc
+
+    def _lock_within(self, within: float) -> int:
+        """The lock, waited for at most ``within`` seconds; at once, if the last wait goes on."""
+        waiter = self._waiter
+        if waiter is not None and waiter.keep():
+            # The holder this asker last gave up on has not let go since.
+            gave_up = "has held LRCLIB's turn since this asker last gave up waiting for it"
+            within = 0.0
+        else:
+            waiter = _Waiter(self._open())
+            gave_up = f"held LRCLIB's turn past {within:g} s"
+        self._waiter = None
+        try:
+            handle = waiter.take(within)
+        except OSError as exc:
+            raise PaceError(f"cannot lock LRCLIB's pace file at {self.path}: {exc}") from exc
+        if handle is None:
+            self._waiter = waiter
+            raise TurnTimeout(f"another lyrics run {gave_up}")
+        return handle
+
+    def _lock(self) -> int:
+        handle = self._open()
         try:
             fcntl.flock(handle, fcntl.LOCK_EX)
         except OSError as exc:
@@ -143,3 +191,58 @@ class SharedPacer:
             os.pwrite(handle, f"{started!r}\n".encode("ascii"), 0)
         except OSError as exc:
             raise PaceError(f"cannot write LRCLIB's pace file at {self.path}: {exc}") from exc
+
+
+class _Waiter:
+    """A blocking ``flock`` on a descriptor of its own, in a thread, that can be given up on.
+
+    The thread cannot be woken but by the lock, so a waiter given up on keeps
+    waiting; once it has the lock it lets it go at once, unless it was kept
+    for another turn meanwhile.
+    """
+
+    def __init__(self, handle: int) -> None:
+        self._handle = handle
+        self._guard = threading.Lock()
+        self._locked = threading.Event()
+        self._given_up = False
+        self._spent = False
+        self._error: OSError | None = None
+        threading.Thread(target=self._wait, name="lyrics-pace-waiter", daemon=True).start()
+
+    def _wait(self) -> None:
+        try:
+            fcntl.flock(self._handle, fcntl.LOCK_EX)
+        except OSError as exc:
+            self._error = exc
+        with self._guard:
+            self._locked.set()
+            if self._given_up:
+                self._close()
+
+    def keep(self) -> bool:
+        """Take this waiter back for another turn; ``False`` once it has let the lock go."""
+        with self._guard:
+            if self._spent:
+                return False
+            self._given_up = False
+            return True
+
+    def take(self, within: float) -> int | None:
+        """The locked descriptor, or ``None`` with the wait given up after ``within`` seconds."""
+        if not self._locked.wait(within):
+            with self._guard:
+                if not self._locked.is_set():
+                    self._given_up = True
+                    return None
+        if self._error is not None:
+            with self._guard:
+                self._close()
+            raise self._error
+        self._spent = True
+        return self._handle
+
+    def _close(self) -> None:
+        if not self._spent:
+            self._spent = True
+            os.close(self._handle)

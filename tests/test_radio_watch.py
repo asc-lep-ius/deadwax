@@ -13,14 +13,15 @@ import subprocess
 import threading
 import time
 from contextlib import ExitStack
+from copy import deepcopy
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import TYPE_CHECKING
 
 import pytest
-from fake_navidrome import OWNER, PASSWORD, URL
+from fake_navidrome import OWNER, PASSWORD, URL, StoredPlaylist
 from test_radio_acceptance import World
-from test_radio_push import VIBES, Radio, once, served
+from test_radio_push import VIBES, Radio, once, served, switch
 
 from deadwax import home
 from deadwax.cli import main
@@ -645,3 +646,69 @@ def test_three_radio_days_leave_every_manifest_byte_identical_and_commit_nothing
 
 def stopped_at_once(stop: threading.Event, seconds: float) -> bool:
     return True
+
+
+# --- RADIO_PUBLIC, read afresh at each build (#282) -----------------------------
+
+
+def test_a_radio_public_changed_between_two_builds_is_read_at_the_second(
+    radio: Radio, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    radio.now = TODAY.replace(hour=9)
+    seen: list[list[tuple[str, bool]]] = []
+
+    def after(waits: int) -> None:
+        seen.append(sorted((p.name, p.public) for p in radio.server.playlists.values()))
+        if waits == 1:
+            switch(radio, "yes")
+
+    with caplog.at_level(logging.INFO, logger="deadwax"):
+        watched(radio, monkeypatch, waits=2, after_wait=after)
+
+    assert all(not public and "(" not in name for name, public in seen[0])
+    assert seen[1]  # rediscover comes up empty on the second day, its songs rotated out
+    assert all(public and name.endswith(f" ({OWNER})") for name, public in seen[1])
+    said = [m for m in caplog.messages if m.startswith("RADIO_PUBLIC=")]
+    # At start, then at each of the two builds.
+    assert [m.split(":")[0] for m in said] == ["RADIO_PUBLIC=no"] * 2 + ["RADIO_PUBLIC=yes"]
+
+
+def test_a_bad_radio_public_under_a_running_watch_refuses_that_build_by_name(
+    radio: Radio, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    """The pre-mortem: a saved "Yes" neither keeps the last good value nor goes unsaid."""
+    switch(radio, "yes")
+    radio.now = TODAY.replace(hour=9)
+    before: list[dict[str, StoredPlaylist]] = []
+
+    def after(waits: int) -> None:
+        if waits == 1:
+            before.append(deepcopy(radio.server.playlists))
+            switch(radio, "Yes")
+            radio.server.calls.clear()
+
+    with caplog.at_level(logging.INFO, logger="deadwax"):
+        seen = watched(radio, monkeypatch, waits=2, after_wait=after)
+
+    assert radio.server.calls == []
+    assert radio.server.playlists == before[0]
+    refused = [m for m in caplog.messages if "RADIO_PUBLIC='Yes'" in m]
+    assert len(refused) == 1
+    assert "is neither yes nor no: set it to yes or no" in refused[0]
+    assert str(radio.world.home / home.ENV_FILE) in refused[0]
+    # Not counted as built, so tried again in half an hour.
+    assert seen.waited[1][1] == watch.RETRY_SECONDS
+    assert not any(day.day == (TODAY + timedelta(days=1)).date() for day in days(radio))
+
+
+def test_a_watch_with_a_bad_radio_public_refuses_at_start(
+    radio: Radio, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    switch(radio, "true")
+    monkeypatch.setattr(watch, "waited", stopped_at_once)
+
+    with caplog.at_level(logging.ERROR):
+        assert main(["radio", "--watch"]) == EXIT_FAILURE
+
+    assert "RADIO_PUBLIC='true' is neither yes nor no: set it to yes or no" in caplog.text
+    assert radio.server.calls == []

@@ -40,8 +40,8 @@ song is in two radio playlists at once.
   else.
 - **A playlist needs at least 20 songs.** A style without enough songs gets no
   playlist, so some mornings you have fewer than five.
-- **Radio playlists are private**, even where Navidrome makes new playlists
-  public, so a guest never sees your listening.
+- **Radio playlists are private** unless you [share them](#share), even where
+  Navidrome makes new playlists public, so a guest never sees your listening.
 - **Edits are overwritten.** Each morning's build replaces the songs. To keep a
   song, add it to one of your own playlists.
 
@@ -131,6 +131,22 @@ The radio service starts with a plain `docker compose up -d` when `radio` is in
   `Europe/Berlin`. Left at `UTC`, radio is rebuilt at 05:00 UTC. The hour
   follows daylight-saving changes on the clock.
 
+## Share your radio {#share}
+
+Set `RADIO_PUBLIC=yes` in `data/home/secrets/.env`. From the next build,
+every radio playlist is public, so every account on your Navidrome can see and
+play it, and each is named with your login after it, such as
+`radio-rediscover (alice)`, so a guest tells yours from their own.
+
+Set it back to `no`, or remove the line, and the next build makes them private
+again with their plain names, even on a morning with nothing new to build. The
+watch reads the setting before each build, so no restart is needed; to see it
+at once, run `docker compose run --rm sync deadwax radio --once`.
+
+Only `yes` and `no` are accepted: anything else, `true` or `Yes` included, is
+refused, naming the value. The watch's log and `deadwax doctor` say which it
+is.
+
 ## The sync leaves radio playlists alone {#the-sync}
 
 A radio playlist is a view of your listening, not a playlist you made, so
@@ -146,12 +162,20 @@ playlist it leaves out for its name, once.
 ## When something goes wrong {#trouble}
 
 - **Nothing to build.** When there are no plays, no genres or no style to
-  name, `--once` and the watch change nothing on the server: yesterday's radio
-  playlists stay as they were, and the log says so. When some plays are of
+  name, `--once` and the watch change no songs on the server: yesterday's radio
+  playlists stay as they were, and the log says so. Only `RADIO_PUBLIC` is
+  still applied to them, so a playlist you stopped sharing does not stay
+  public. When some plays are of
   songs with no genre, it counts them and names `deadwax resolve --genres`.
 - **A setting is wrong.** A missing `NAVIDROME_URL`, `NAVIDROME_USER` or
-  `NAVIDROME_PASSWORD`, or a `RADIO_HOUR` that is not a whole hour from 0 to
-  23, is refused before anything is asked, naming what is wrong.
+  `NAVIDROME_PASSWORD`, a `RADIO_HOUR` that is not a whole hour from 0 to
+  23, or a `RADIO_PUBLIC` that is neither `yes` nor `no`, is refused before
+  anything is asked, naming what is wrong. One saved while the watch runs
+  fails that morning's build, which is tried again every 30 minutes until the
+  value is fixed.
+- **Two playlists with one slot's marker.** A copy of a radio playlist, such as
+  one carried over by a restore, is left untouched, public or not; the log
+  names it and says whether it is public. Delete it in Navidrome.
 - **"A build is running".** Only one build runs at a time. A second
   `--once` says so, changes nothing and exits with an error.
 - **A leftover `radio-` playlist.** A build that stopped between creating a

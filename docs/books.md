@@ -30,7 +30,7 @@ service is `narrate-cuda`, so write `narrate-cuda` in place of the first
     docker compose up -d narrate         # or narrate-cuda with an NVIDIA card
     ```
 
-The first start builds the books image, which is large: see
+The first start downloads the books image, which is large: see
 [what it costs the server](features/index.md#resources). Each voice is
 downloaded with the first book that needs it: 384 MB for English, about 520 MB
 with the German one too. To download both now instead, run
@@ -38,10 +38,24 @@ with the German one too. To download both now instead, run
 
 ## Add a book
 
-Copy the file into `data/books/inbox` on the server, with `scp` if it is on
-another computer. That is all. The service looks at the inbox every ten
+Share the file to the **Narrate** shortcut on your phone (see
+[The Narrate shortcut](phone/shortcut.md#narrate)). Or copy it into
+`data/books/inbox` on the server, with `scp` if it is on another computer.
+That is all. The service looks at the inbox every ten
 seconds, waits until the file has stopped growing, and takes books in oldest
 first.
+
+A file shared from the phone may be up to 2 GB. A larger one is refused before
+it is sent, and the phone says how large a file the server takes. To change
+the limit, set `REQUEST_UPLOAD_MAX_BYTES` in `secrets/.env`, for example to
+`4GB`, and restart the phone service. An upload that breaks off leaves nothing
+in the inbox, so share the file again.
+
+A file whose first bytes are not the type its name says, such as a photo
+named `book.epub`, is refused as it is shared, and the phone says what the
+file should have been. A text format (`.txt`, `.md`, `.html`, `.htm`) is
+refused if it holds binary bytes, which a text saved as UTF-16 does: save it
+as UTF-8 first. Any 8-bit encoding is fine.
 
 What it does with the file depends on what it is:
 
@@ -59,7 +73,7 @@ What it does with the file depends on what it is:
 A file you already added once is moved to `done/` in the inbox and not read
 again.
 
-Copy into the inbox only books you trust, and give nobody else write access to
+Share or copy into the inbox only books you trust, and give nobody else write access to
 it: the programs that open a book are large, and
 [Security](security.md#books) says why that matters.
 
@@ -218,6 +232,7 @@ of the kept originals has less than 5 GB free. Its log says which.
 | `NAVIDROME_URL`, `NAVIDROME_USER`, `NAVIDROME_PASSWORD` | an admin account, to ask for each scan |
 | `DEADWAX_AUDIOBOOK_LIBRARY` | the Navidrome library's name, `Audiobooks` unless set |
 | `NARRATE_VOICE_EN`, `NARRATE_VOICE_DE` | the voice for new books, `af_bella` and `0` unless set |
+| `REQUEST_UPLOAD_MAX_BYTES` | the largest file the phone may share, `2GB` unless set; a number of bytes, or one with a unit such as `500MB` or `1.5GiB` |
 
 **Without Docker.** The books image carries ffmpeg, OCRmyPDF with Tesseract's
 English and German data, pandoc and Calibre. Outside it, install those

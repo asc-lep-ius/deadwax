@@ -35,6 +35,10 @@ finishes it without a second commit.
 **A song deadwax cannot identify stays in Delete**, and the log says so once.
 So does a song whose file is not in the library.
 
+**A part of an audiobook stays in Delete too.** Books cannot be deleted this
+way: nothing is banned, archived or cleared, and the log says once that it is an
+audiobook part. Take it out of Delete yourself.
+
 **More than 20 songs at once** is as likely an album or a playlist added by
 mistake as a decision. Nothing is deleted then until the next round, about half
 a minute later, finds the very same songs in Delete. The `sync` log lists them.

@@ -36,6 +36,10 @@ class ParityClient(Subsonic):
     def start_full_scan(self) -> JsonObject:
         return read_object(self._call("startScan", [("fullScan", "true")]), "scanStatus")
 
+    def raw(self, method: str) -> JsonObject:
+        """``method``'s answer as the server sent it, for a field the client reads past."""
+        return self._call(method)
+
     def raw_scan_status(self) -> JsonObject:
         return read_object(self._call("getScanStatus"), "scanStatus")
 

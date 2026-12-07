@@ -24,6 +24,7 @@ if TYPE_CHECKING:
     from collections.abc import Generator
     from types import FrameType
 
+    from deadwax.features import Features
     from deadwax.request.server import Server
 
 #: Where ``tailscale serve`` is pointed. Any free port; this one is unremarkable.
@@ -39,6 +40,8 @@ CAPABILITY_PATTERN = re.compile(r"[a-z0-9-]+(\.[a-z0-9-]+)+/\S+")
 CONTACT_VARIABLE = "MUSICBRAINZ_CONTACT"
 #: The most videos a YouTube playlist pasted on the phone may hold to be imported.
 PLAYLIST_MAX_VARIABLE = "REQUEST_PLAYLIST_MAX"
+#: The largest book shared from the phone the server takes, as a size: ``2GB``.
+UPLOAD_MAX_VARIABLE = "REQUEST_UPLOAD_MAX_BYTES"
 #: The install's own secret, which every request must also carry (#128).
 TOKEN_VARIABLE = "REQUEST_TOKEN"
 #: What ``--new-token`` writes: 32 random bytes, URL-safe base64, 43 characters.
@@ -97,7 +100,8 @@ def configure(parser: argparse.ArgumentParser) -> None:
         default=home.env_file(),
         metavar="FILE",
         help=f"where {OWNER_VARIABLE}, {CAPABILITY_VARIABLE}, {TOKEN_VARIABLE}, "
-        f"{CONTACT_VARIABLE}, {PLAYLIST_MAX_VARIABLE} and {PUBLIC_URL_VARIABLE} are read from "
+        f"{CONTACT_VARIABLE}, {PLAYLIST_MAX_VARIABLE}, {UPLOAD_MAX_VARIABLE} and "
+        f"{PUBLIC_URL_VARIABLE} are read from "
         "(default: %(default)s)",
     )
     parser.add_argument(
@@ -200,9 +204,16 @@ def _server(args: argparse.Namespace) -> Server | None:
             DEFAULT_PLAYLIST_MAX,
         )
         return None
-    deezer_on = _deezer_on()
-    if deezer_on is None:
+    upload_max = _upload_max(values)
+    if upload_max is None:
         return None
+    switches = _switches()
+    if switches is None:
+        return None
+    deezer_on = _deezer_on(switches)
+    inbox, no_inbox = _inbox(switches, values, args.env_file)
+    if inbox is not None:
+        _sweep(inbox)
     try:
         # First, so an empty home is a repo with manifests/ before it is looked for.
         repository = Repository.for_home(home.home(), args.manifest_dir)
@@ -240,6 +251,9 @@ def _server(args: argparse.Namespace) -> Server | None:
             imports=imports.directory_in(args.state_dir),
             pairing=home.path(home.PAIRING),
             js_runtime=_video_runtime(),
+            inbox=inbox,
+            no_inbox=no_inbox,
+            upload_max=upload_max,
         )
         server = Server(app, args.port)
     except (MusicBrainzError, RefusedError, OSError) as exc:
@@ -252,15 +266,80 @@ def _server(args: argparse.Namespace) -> Server | None:
     return server
 
 
-def _deezer_on() -> bool | None:
-    """Whether search asks Deezer first, or ``None`` having logged why it cannot be told."""
+def _switches() -> Features | None:
+    """The ``deadwax.toml`` switches, or ``None`` having logged why they cannot be read."""
     from deadwax import features
 
     try:
-        switches = features.load(features.config_path())
+        return features.load(features.config_path())
     except features.FeatureError as exc:
         logger.error("%s", exc)
         return None
+
+
+def _inbox(switches: Features, values: dict[str, str], env_file: Path) -> tuple[Path | None, str]:
+    """Narrate's inbox for ``/upload``, or ``None`` and what to set for one.
+
+    Never a reason not to start: without books, the song routes still serve.
+    """
+    from deadwax.narrate.paths import INBOX_VARIABLE
+    from deadwax.request.server import NO_INBOX
+
+    if not switches.enabled("books"):
+        why = f"books are off: set books = true in {switches.path} to share books from the phone"
+    else:
+        inbox = home.setting_path(INBOX_VARIABLE, values)
+        if inbox is not None:
+            logger.info("a book shared from the phone goes into %s", inbox)
+            return inbox, NO_INBOX
+        why = (
+            f"{INBOX_VARIABLE} is not set in {env_file}: set it to narrate's inbox to share "
+            "books from the phone"
+        )
+    logger.info("%s; the song routes serve as ever", why)
+    return None, f"{why}, then restart request --serve"
+
+
+def _upload_max(values: dict[str, str]) -> int | None:
+    """The largest upload, from the env file, or ``None`` having logged why it is not a size."""
+    from deadwax.request import upload
+
+    raw = values.get(UPLOAD_MAX_VARIABLE, "").strip()
+    if not raw:
+        return upload.DEFAULT_MAX_BYTES
+    size = upload.parse_size(raw)
+    if size is None:
+        logger.error(
+            "%s=%s is not a size: write %s, or leave it empty for %s",
+            UPLOAD_MAX_VARIABLE,
+            raw,
+            upload.SIZE_FORMS,
+            upload.shown(upload.DEFAULT_MAX_BYTES),
+        )
+        return None
+    return size
+
+
+def _sweep(inbox: Path) -> None:
+    """Remove the staged uploads a crash left in the inbox, saying which.
+
+    Never a reason not to start: an inbox that cannot be listed is the upload's to say.
+    """
+    from datetime import UTC, datetime
+
+    from deadwax.request import upload
+
+    try:
+        removed = upload.sweep(inbox, datetime.now(UTC))
+    except OSError as exc:
+        logger.warning("could not look for stale uploads in %s: %s", inbox, exc)
+        return
+    for name in removed:
+        logger.info("removed %s from %s, an upload a crash left a day or more ago", name, inbox)
+
+
+def _deezer_on(switches: Features) -> bool:
+    """Whether search asks Deezer first."""
     if switches.enabled("deezer"):
         logger.info("search asks Deezer for ISRCs first: deezer = true in %s", switches.path)
         return True

@@ -192,7 +192,7 @@ def adopt(
     check_listed(pulled, catalogue)
     keys, unmapped = map_pulled(pulled.songs, (), catalogue)
     if unmapped:
-        return Outcome(path, unmapped=tuple(unmapped))
+        return Outcome(path, unmapped=tuple(unmapped), song_ids=tuple(pulled.song_ids))
     banned_keys = context.bans().keys
     refused = tuple(sorted(key for key in keys if key in banned_keys))
     listed_keys, keys = keys, [key for key in keys if key not in banned_keys]

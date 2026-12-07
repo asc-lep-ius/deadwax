@@ -126,6 +126,8 @@ class World:
     #: Whether doctor runs in a container, and which paths are mounted there (#284).
     in_container: bool = False
     mounts: set[Path] = field(default_factory=set[Path])
+    #: Which of the container's paths exist, such as the tailscale socket (#294).
+    present: set[Path] = field(default_factory=set[Path])
 
     @property
     def spotdl_deno(self) -> Path:
@@ -175,6 +177,7 @@ class World:
             deno_candidates=(self.spotdl_deno,),
             in_container=self.in_container,
             mounted=lambda path: path in self.mounts,
+            exists=lambda path: path in self.present,
         )
 
     def install(self, monkeypatch: pytest.MonkeyPatch) -> None:

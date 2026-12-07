@@ -127,10 +127,11 @@ class Library:
         blocks: Mapping[int, tuple[Block, ...]] | None = None,
         book_id: str = BOOK_ID,
         upload: bytes = b"the uploaded bytes",
+        name: str = "quiet.epub",
     ) -> str:
         kept = self.paths.sources / f"{book_id}.epub"
         kept.write_bytes(upload)
-        source = Source(name="quiet.epub", format="epub", bytes=len(upload), kept_as=kept.name)
+        source = Source(name=name, format="epub", bytes=len(upload), kept_as=kept.name)
         return lifecycle.extract(
             self.store,
             self.cache,

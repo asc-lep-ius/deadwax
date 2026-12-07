@@ -648,6 +648,244 @@ def test_a_song_nothing_can_identify_is_reported_and_nothing_is_written(
     assert sync_run.server.entries(playlist_id) == [SMOKESTACK, VOICE_MEMO]
 
 
+# --- Scenario: an audiobook part in a synced music playlist (#298) ------------
+
+BOOK = "A. Writer/Made Up Book [0001]"
+
+
+def road_trip(run: SyncRun) -> str:
+    """A synced "Road Trip". Returns the playlist's ID."""
+    run.commit_manifest(
+        "road-trip", playlist(row(SMOKESTACK_KEY), row(TOMORROW_KEY), name="Road Trip")
+    )
+    assert run("road-trip") == EXIT_OK
+    return run.server.find("deadwax:road-trip").id
+
+
+def test_an_audiobook_part_in_a_music_playlist_is_named_as_one_and_nothing_moves(
+    sync_run: SyncRun, caplog: pytest.LogCaptureFixture
+) -> None:
+    playlist_id = road_trip(sync_run)
+    path = sync_run.manifests / "road-trip.json"
+    before, commits = path.read_bytes(), sync_run.commits()
+    part = sync_run.server.add_part(BOOK, "003 - The Third Chapter")
+    writes = len(sync_run.server.writes)
+
+    # Signed in to Tempus as the owner, add a chapter of a book to the playlist.
+    sync_run.server.edit(playlist_id, [SMOKESTACK, part, TOMORROW])
+    assert sync_run("road-trip") == EXIT_FAILURE
+
+    assert path.read_bytes() == before
+    assert sync_run.commits() == commits
+    assert sync_run.server.entries(playlist_id) == [SMOKESTACK, part, TOMORROW]
+    assert len(sync_run.server.writes) == writes  # nothing pushed
+    assert "1. A. Writer - 003 - The Third Chapter — an audiobook part, not a song" in caplog.text
+    assert "take each one out of the playlist in the app and the sync continues" in caplog.text
+    assert "no MusicBrainz ID" not in caplog.text
+
+
+def test_a_part_beside_a_song_nothing_identifies_keeps_the_songs_own_words(
+    sync_run: SyncRun, caplog: pytest.LogCaptureFixture
+) -> None:
+    playlist_id = road_trip(sync_run)
+    part = sync_run.server.add_part(BOOK, "001 - Opening")
+
+    sync_run.server.edit(playlist_id, [SMOKESTACK, VOICE_MEMO, part])
+    assert sync_run("road-trip") == EXIT_FAILURE
+
+    assert "1. unknown artist - voice memo — no MusicBrainz ID" in caplog.text
+    assert "2. A. Writer - 001 - Opening — an audiobook part, not a song" in caplog.text
+
+
+def test_taking_the_part_out_again_lets_the_next_round_commit_a_reorder(
+    sync_run: SyncRun,
+) -> None:
+    playlist_id = road_trip(sync_run)
+    part = sync_run.server.add_part(BOOK, "003 - The Third Chapter")
+    sync_run.server.edit(playlist_id, [SMOKESTACK, part, TOMORROW])
+    assert sync_run("road-trip") == EXIT_FAILURE
+    commits = sync_run.commits()
+
+    sync_run.server.edit(playlist_id, [TOMORROW, SMOKESTACK])
+    assert sync_run("road-trip") == EXIT_OK
+
+    assert keys(sync_run, "road-trip") == [TOMORROW_KEY, SMOKESTACK_KEY]
+    assert sync_run.commits() == ["chore(manifests): road-trip +0 -0 from navidrome", *commits]
+
+
+def test_the_audiobook_library_is_listed_once_and_music_songs_sync_beside_it(
+    sync_run: SyncRun,
+) -> None:
+    """Listed before anything is identified (#300), and an ISRC in the music library syncs."""
+    playlist_id = road_trip(sync_run)
+    sync_run.server.add_part(BOOK, "003 - The Third Chapter", isrc=BOOK_ISRC)
+    sync_run.server.edit(playlist_id, [TOMORROW, SMOKESTACK])
+    sync_run.server.calls.clear()
+
+    assert sync_run("road-trip") == EXIT_OK
+
+    assert sync_run.server.calls.count("getMusicFolders") == 1
+    assert keys(sync_run, "road-trip") == [TOMORROW_KEY, SMOKESTACK_KEY]
+
+
+# --- Scenario: an ISRC-tagged part in a synced music playlist (#300) ----------
+
+#: A ``TSRC`` frame a publisher left in an audiobook file.
+BOOK_ISRC = "DEZ652400017"
+
+
+def test_an_isrc_tagged_part_in_a_music_playlist_is_refused_and_nothing_moves(
+    sync_run: SyncRun, caplog: pytest.LogCaptureFixture
+) -> None:
+    playlist_id = road_trip(sync_run)
+    path = sync_run.manifests / "road-trip.json"
+    before, commits = path.read_bytes(), sync_run.commits()
+    part = sync_run.server.add_part(BOOK, "003 - The Third Chapter", isrc=BOOK_ISRC)
+    writes = len(sync_run.server.writes)
+
+    # Signed in to Tempus as the owner, add a tagged chapter of a book to the playlist.
+    sync_run.server.edit(playlist_id, [SMOKESTACK, part, TOMORROW])
+    assert sync_run("road-trip") == EXIT_FAILURE
+
+    assert path.read_bytes() == before
+    assert sync_run.commits() == commits
+    assert sync_run.server.entries(playlist_id) == [SMOKESTACK, part, TOMORROW]
+    assert len(sync_run.server.writes) == writes
+    assert "1. A. Writer - 003 - The Third Chapter — an audiobook part, not a song" in caplog.text
+    assert "take each one out of the playlist in the app and the sync continues" in caplog.text
+
+
+def test_every_tagged_part_in_a_refused_playlist_is_named(
+    sync_run: SyncRun, caplog: pytest.LogCaptureFixture
+) -> None:
+    playlist_id = road_trip(sync_run)
+    parts = [
+        sync_run.server.add_part(BOOK, f"{n:03} - Chapter", isrc=f"DEZ65240{n:04}")
+        for n in range(1, 4)
+    ]
+
+    sync_run.server.edit(playlist_id, [SMOKESTACK, *parts])
+    assert sync_run("road-trip") == EXIT_FAILURE
+
+    for position, n in enumerate(range(1, 4), start=1):
+        assert f"{position}. A. Writer - {n:03} - Chapter — an audiobook part" in caplog.text
+
+
+def test_a_part_sharing_a_rows_isrc_is_not_taken_for_that_row(
+    sync_run: SyncRun, caplog: pytest.LogCaptureFixture
+) -> None:
+    """The part answers to "Tomorrow"'s ISRC; it is not "Tomorrow" all the same."""
+    playlist_id = road_trip(sync_run)
+    path = sync_run.manifests / "road-trip.json"
+    before, commits = path.read_bytes(), sync_run.commits()
+    part = sync_run.server.add_part(BOOK, "003 - The Third Chapter", isrc=TOMORROW_KEY)
+
+    sync_run.server.edit(playlist_id, [SMOKESTACK, part])
+    assert sync_run("road-trip") == EXIT_FAILURE
+
+    assert "1. A. Writer - 003 - The Third Chapter — an audiobook part" in caplog.text
+    assert path.read_bytes() == before
+    assert sync_run.commits() == commits
+    assert sync_run.server.entries(playlist_id) == [SMOKESTACK, part]
+
+
+def test_a_part_whose_file_name_holds_a_key_is_refused_too(
+    sync_run: SyncRun, caplog: pytest.LogCaptureFixture
+) -> None:
+    """No ISRC, but a bracketed key in its name: the derived tier is guarded as well."""
+    playlist_id = road_trip(sync_run)
+    path = sync_run.manifests / "road-trip.json"
+    before = path.read_bytes()
+    part = sync_run.server.add_part(BOOK, f"Opening [{BOSSA_KEY}]")
+    for n in range(2, 4):  # the rest of the book, named as narrate names a part
+        sync_run.server.add_part(BOOK, f"{n:03} - Chapter")
+
+    sync_run.server.edit(playlist_id, [SMOKESTACK, part])
+    assert sync_run("road-trip") == EXIT_FAILURE
+
+    assert f"Opening [{BOSSA_KEY}] — an audiobook part" in caplog.text
+    assert path.read_bytes() == before
+
+
+def test_an_audiobook_library_that_cannot_be_listed_fails_the_round_loudly(
+    sync_run: SyncRun, caplog: pytest.LogCaptureFixture
+) -> None:
+    """Which songs are parts cannot be told, so none is mapped: nothing moves."""
+    playlist_id = road_trip(sync_run)
+    path = sync_run.manifests / "road-trip.json"
+    before, commits = path.read_bytes(), sync_run.commits()
+    part = sync_run.server.add_part(BOOK, "003 - The Third Chapter", isrc=BOOK_ISRC)
+    sync_run.server.edit(playlist_id, [SMOKESTACK, part, TOMORROW])
+
+    def unreachable() -> None:
+        raise SpotifyError("connection refused")
+
+    sync_run.server.before["getMusicFolders"] = unreachable
+    assert sync_run("road-trip") == EXIT_FAILURE
+
+    assert "the audiobook library 'Audiobooks' could not be listed" in caplog.text
+    assert path.read_bytes() == before
+    assert sync_run.commits() == commits
+    assert sync_run.server.entries(playlist_id) == [SMOKESTACK, part, TOMORROW]
+
+
+def test_a_missing_audiobook_library_is_said_in_the_report_and_the_music_words_stay(
+    sync_run: SyncRun, caplog: pytest.LogCaptureFixture
+) -> None:
+    with sync_run.env_file.open("a", encoding="utf-8") as env:
+        env.write("DEADWAX_AUDIOBOOK_LIBRARY=Spoken Word\n")
+    playlist_id = road_trip(sync_run)
+    part = sync_run.server.add_part(BOOK, "003 - The Third Chapter")
+
+    sync_run.server.edit(playlist_id, [SMOKESTACK, part])
+    assert sync_run("road-trip") == EXIT_FAILURE
+
+    assert "1. A. Writer - 003 - The Third Chapter — no MusicBrainz ID" in caplog.text
+    assert "road-trip: Navidrome lists no library named 'Spoken Word'" in caplog.text
+    assert "set DEADWAX_AUDIOBOOK_LIBRARY" in caplog.text
+    assert caplog.text.count("no library named") == 1
+
+
+def name_the_music_library_for_the_books(run: SyncRun) -> None:
+    with run.env_file.open("a", encoding="utf-8") as env:
+        env.write("DEADWAX_AUDIOBOOK_LIBRARY=Music Library\n")
+
+
+def test_the_music_library_named_for_the_books_refuses_once_before_making_a_playlist(
+    sync_run: SyncRun, caplog: pytest.LogCaptureFixture
+) -> None:
+    """A part is never mapped (#300), so this name would make every song one: refused."""
+    name_the_music_library_for_the_books(sync_run)
+    path = sync_run.commit_manifest(
+        "road-trip", playlist(row(SMOKESTACK_KEY), row(TOMORROW_KEY), name="Road Trip")
+    )
+    before, commits = path.read_bytes(), sync_run.commits()
+
+    assert sync_run("road-trip") == EXIT_FAILURE
+
+    assert "'Music Library' is almost certainly the music library" in caplog.text
+    assert "Set DEADWAX_AUDIOBOOK_LIBRARY" in caplog.text
+    assert "audiobook part" not in caplog.text
+    assert sync_run.server.writes == []
+    assert path.read_bytes() == before
+    assert sync_run.commits() == commits
+
+
+def test_the_music_library_named_for_the_books_refuses_a_synced_round(
+    sync_run: SyncRun, caplog: pytest.LogCaptureFixture
+) -> None:
+    playlist_id = road_trip(sync_run)
+    sync_run.server.edit(playlist_id, [TOMORROW, SMOKESTACK])
+    commits = sync_run.commits()
+    name_the_music_library_for_the_books(sync_run)
+
+    assert sync_run("road-trip") == EXIT_FAILURE
+
+    assert "almost certainly the music library: 7 of its 8 song(s) have a key" in caplog.text
+    assert "audiobook part" not in caplog.text
+    assert sync_run.commits() == commits
+
+
 def test_an_mbid_names_a_song_through_the_manifest_that_carries_it(sync_run: SyncRun) -> None:
     playlist_id = pushed_chill(sync_run, row(LAYLA_KEY), row(SMOKESTACK_KEY))
 

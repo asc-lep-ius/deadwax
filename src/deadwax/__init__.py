@@ -6,4 +6,4 @@ MBIDs), not a list of file paths or stream URLs. Everything else — audio files
 that manifest.
 """
 
-__version__ = "0.1.0rc1"
+__version__ = "0.1.0rc2"

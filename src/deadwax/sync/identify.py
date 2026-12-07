@@ -16,6 +16,11 @@ file keeps however it was tagged.
 The chain is indexed both ways. A song is filed under *every* identity it
 answers to, so a manifest row finds its song whichever tier it names; and it is
 read back as the *first*, which is the answer for a song nobody pushed.
+
+A song served from the audiobook library answers to nothing (#300), whatever
+its file carries: a publisher's audiobook can hold an ISRC, and narrate keeps
+it byte-identical. Its tags are kept aside, only for telling the music library
+named as the audiobook one (:func:`deadwax.sync.audiobooks.check_not_music`).
 """
 
 from __future__ import annotations
@@ -75,12 +80,20 @@ class Catalogue:
         *,
         by_mbid: Mapping[str, str],
         native: Callable[[], Mapping[str, str]] | None = None,
+        parts: Collection[str] = (),
     ) -> None:
         self._native = native
         self._candidates: dict[str, list[str]] = {}
+        #: What each audiobook part's tags and name carry: never an identity.
+        self._withheld: dict[str, list[str]] = {}
+        #: Songs whose file name holds a key, as deadwax names every music file.
+        self._named: set[str] = set()
         for song in songs:
-            self._candidates.setdefault(song.id, []).extend(identities_of(song, by_mbid))
+            into = self._withheld if song.id in parts else self._candidates
+            self._candidates.setdefault(song.id, [])
+            into.setdefault(song.id, []).extend(identities_of(song, by_mbid))
             if song.path is not None and key_in_path(song.path) is not None:
+                self._named.add(song.id)
                 self._native = None
         self._index = self._build_index()
 
@@ -105,6 +118,16 @@ class Catalogue:
         """
         self._complete()
         return tuple(self._candidates.get(song_id, ()))
+
+    def carries_identity(self, song_id: str) -> bool:
+        """Whether a song's tags or name carry an identity, an audiobook part's included."""
+        self._complete()
+        return bool(self._candidates.get(song_id) or self._withheld.get(song_id))
+
+    def named_by_deadwax(self, song_id: str) -> bool:
+        """Whether a song's file name holds a key: a music file, never a narrated part."""
+        self._complete()
+        return song_id in self._named
 
     def known(self, song_id: str) -> str | None:
         """The identity a song is read back as, from what is already listed: no request."""
@@ -134,8 +157,11 @@ class Catalogue:
         added = False
         for song_id, path in native().items():
             key = key_in_path(path)
-            candidates = self._candidates.get(song_id)
-            if key is None or candidates is None or key in candidates:
+            candidates = self._withheld.get(song_id, self._candidates.get(song_id))
+            if key is None or candidates is None:
+                continue
+            self._named.add(song_id)
+            if key in candidates:
                 continue
             candidates.append(key)
             added = True

@@ -9,11 +9,14 @@ Spotify, or ``"api"`` for the Spotify Web API.
 An answer the file leaves out is kept from ``secrets/.env`` where that holds
 it, or taken from init's suggestion where it has one (a new ``REQUEST_TOKEN``,
 the Tailscale login); otherwise it is missing. An empty string is refused, but
-for ``REQUEST_OWNER_LOGIN`` alone, where it means set nothing: a tagged phone has
-no login, and its ``REQUEST_OWNER_CAPABILITY``, which interactive init does not
-ask, comes from this file (#287). Every missing or refused answer
-is collected and named together, and then nothing is written: the wizard only
-ever changes the env file in memory, and init saves nothing after a failure.
+for three keys, where it means set nothing, as enter does. One is
+``REQUEST_OWNER_LOGIN``, since a tagged phone has no login; its
+``REQUEST_OWNER_CAPABILITY``, which interactive init does not ask, comes from
+this file (#287). The other two are the audiobook folders, which the compose
+stack's books service sets itself (#293). Every
+missing or refused answer is collected and named together, and then nothing is
+written: the wizard only ever changes the env file in memory, and init saves
+nothing after a failure.
 
 The file may hold the Navidrome password, so it belongs beside
 ``secrets/.env``, mode 600. A copy that others can read is warned about.

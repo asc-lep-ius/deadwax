@@ -16,6 +16,7 @@ import stat
 import subprocess
 import zipfile
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 import pytest
@@ -25,17 +26,19 @@ from fake_navidrome import OWNER, PASSWORD, URL, FakeNavidrome
 from request_phone import OWNER_LOGIN, TOKEN
 from test_exportify_parsing import export, row
 
-from deadwax import features, home
+from deadwax import container, features, home
 from deadwax.acquire.processes import Result
 from deadwax.command import EXIT_FAILURE, EXIT_OK
 from deadwax.doctor import checks
 from deadwax.doctor import cli as doctor_cli
 from deadwax.init import cli as init_cli
 from deadwax.init.answers import Answers
+from deadwax.init.envfile import EnvFile
 from deadwax.init.questions import (
     CONTAINER_LIBRARY,
     CONTAINER_NAVIDROME,
     Console,
+    Wizard,
     tailscale_login,
 )
 from deadwax.request.cli import (
@@ -47,7 +50,6 @@ from deadwax.request.cli import (
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
-    from pathlib import Path
 
 CONTACT = "owner@example.org"
 WRONG = "not the password"
@@ -112,6 +114,7 @@ class Setup:
         owner: str | None = OWNER_LOGIN,
         in_container: bool = False,
         answers: Answers | None = None,
+        mounts: frozenset[Path] = frozenset(),
     ) -> int:
         def doctor() -> None:
             self.doctor_runs += 1
@@ -139,6 +142,7 @@ class Setup:
             doctor=doctor,
             import_export=import_export,
             answers=answers,
+            mounted=lambda path: path in mounts,
         )
 
 
@@ -940,6 +944,174 @@ def test_an_empty_answer_is_still_refused_for_every_other_key(
     assert setup.run(script, answers=_answers(setup, "\n".join([*kept, line]))) == EXIT_FAILURE
 
     assert f"  {refusal}" in script.said
+    assert list(setup.root.iterdir()) == []
+
+
+AUDIOBOOK_FOLDERS = ("DEADWAX_AUDIOBOOK_ROOT", "DEADWAX_AUDIOBOOK_INBOX")
+#: Books on, its two folders left to the compose stack's books service (#293).
+BOOKS = (
+    ANSWERS.replace('"radio"]', '"radio", "books"]')
+    + 'DEADWAX_AUDIOBOOK_ROOT = ""\nDEADWAX_AUDIOBOOK_INBOX = ""\n'
+)
+UNHELD_BOOKS = "/data/books is not mounted in this container: the books service sets"
+
+
+def _books_variables(script: Script) -> str:
+    return next(line for line in script.transcript.splitlines() if "books       variables" in line)
+
+
+@pytest.mark.parametrize("in_container", [False, True])
+def test_an_answers_file_turns_books_on_and_leaves_its_folders_unset(
+    setup: Setup, in_container: bool
+) -> None:
+    script = Script([])
+
+    assert setup.run(script, answers=_answers(setup, BOOKS), in_container=in_container) == EXIT_OK
+
+    assert features.load(setup.root / features.CONFIG).enabled("books")
+    values = home.read_env_file(setup.env_file)
+    assert not set(AUDIOBOOK_FOLDERS) & set(values)
+    assert not any(UNHELD_BOOKS in line for line in script.said)
+
+
+def test_books_on_a_host_with_its_folders_unset_is_named_by_doctor(setup: Setup) -> None:
+    # Outside the stack no books service sets them, so doctor's report says they are unset.
+    script = Script([])
+
+    assert setup.run(script, answers=_answers(setup, BOOKS)) == EXIT_OK
+
+    line = _books_variables(script)
+    assert line.startswith("fail ")
+    assert "DEADWAX_AUDIOBOOK_ROOT missing" in line
+    assert "DEADWAX_AUDIOBOOK_INBOX missing" in line
+
+
+def test_an_empty_book_folder_answer_keeps_the_folder_already_set(setup: Setup) -> None:
+    kept = setup.root.parent / "audiobooks"
+    setup.env_file.parent.mkdir()
+    setup.env_file.write_text(f"DEADWAX_AUDIOBOOK_ROOT={kept}\n")
+    setup.env_file.chmod(0o600)
+    script = Script([])
+
+    assert setup.run(script, answers=_answers(setup, BOOKS)) == EXIT_OK
+
+    values = home.read_env_file(setup.env_file)
+    assert values["DEADWAX_AUDIOBOOK_ROOT"] == str(kept)
+    assert "DEADWAX_AUDIOBOOK_INBOX" not in values
+
+
+def test_a_book_folder_the_container_cannot_hold_is_refused_before_anything_is_written(
+    setup: Setup,
+) -> None:
+    text = BOOKS.replace(
+        'DEADWAX_AUDIOBOOK_ROOT = ""', 'DEADWAX_AUDIOBOOK_ROOT = "/data/books/audiobooks"'
+    )
+    script = Script([])
+
+    assert setup.run(script, answers=_answers(setup, text), in_container=True) == EXIT_FAILURE
+
+    refusal = next(line for line in script.said if UNHELD_BOOKS in line)
+    assert refusal.startswith("  DEADWAX_AUDIOBOOK_ROOT: ")
+    assert 'leave it unset ("" in an answers file' in refusal
+    assert "Nothing was written." in script.said
+    # Refused before Repository.for_home: the home is not even a repo.
+    assert list(setup.root.iterdir()) == []
+
+
+def test_a_relative_book_folder_under_the_unmounted_books_folder_is_refused(
+    setup: Setup,
+) -> None:
+    # Climbing past the filesystem's root stops at it, wherever the test's home is.
+    climb = "../" * len(setup.root.parts) + "data/books/audiobooks"
+    text = BOOKS.replace('DEADWAX_AUDIOBOOK_ROOT = ""', f'DEADWAX_AUDIOBOOK_ROOT = "{climb}"')
+    script = Script([])
+
+    assert setup.run(script, answers=_answers(setup, text), in_container=True) == EXIT_FAILURE
+
+    assert any(line.startswith("  DEADWAX_AUDIOBOOK_ROOT: ") for line in script.said)
+    assert list(setup.root.iterdir()) == []
+
+
+def test_a_kept_book_folder_the_container_cannot_hold_is_not_made(setup: Setup) -> None:
+    setup.env_file.parent.mkdir()
+    setup.env_file.write_text("DEADWAX_AUDIOBOOK_ROOT=/data/books/audiobooks\n")
+    setup.env_file.chmod(0o600)
+    script = Script([])
+
+    # Made, it would fail on the container's read-only root after the home became a repo.
+    assert setup.run(script, answers=_answers(setup, BOOKS), in_container=True) == EXIT_OK
+
+    assert any(line.startswith("Not making /data/books/audiobooks") for line in script.said)
+    values = home.read_env_file(setup.env_file)
+    assert values["DEADWAX_AUDIOBOOK_ROOT"] == "/data/books/audiobooks"
+
+
+@pytest.mark.parametrize(
+    ("in_container", "mounts", "folder", "refused"),
+    [
+        (True, frozenset[Path](), "/data/books/audiobooks", True),
+        (True, frozenset[Path](), "/data/books", True),
+        (False, frozenset[Path](), "/data/books/audiobooks", False),
+        (True, frozenset({container.BOOKS_MOUNT}), "/data/books/audiobooks", False),
+        (True, frozenset[Path](), "/data/booksX/audiobooks", False),
+    ],
+)
+def test_only_a_container_without_the_books_mount_refuses_a_folder_under_it(
+    tmp_path: Path, in_container: bool, mounts: frozenset[Path], folder: str, refused: bool
+) -> None:
+    wizard = Wizard(
+        Script([]).console,
+        EnvFile.read(tmp_path / home.ENV_FILE),
+        tmp_path,
+        FakeNavidrome(),
+        lambda: None,
+        lambda: TOKEN,
+        in_container=in_container,
+        mounted=lambda path: path in mounts,
+    )
+
+    problem = wizard._unheld_book_folder("DEADWAX_AUDIOBOOK_ROOT", folder)  # pyright: ignore[reportPrivateUsage]
+
+    assert (problem is not None) is refused
+
+
+def test_a_typed_book_folder_the_container_cannot_hold_is_asked_again(setup: Setup) -> None:
+    answers = [
+        "phone,download,lyrics,radio,books",
+        str(setup.library),
+        "",
+        URL,
+        OWNER,
+        PASSWORD,
+        CONTACT,
+        NO_SPOTIFY,
+        "",
+        "",
+        "",
+        "/data/books/audiobooks",
+        "",
+        "",
+    ]
+    script = Script(answers)
+
+    assert setup.run(script, in_container=True) == EXIT_OK
+
+    assert script.answers == []
+    assert script.transcript.count(UNHELD_BOOKS) == 1
+    assert sum(p.startswith("Audiobook library folder") for p in script.prompts) == 2
+    assert not set(AUDIOBOOK_FOLDERS) & set(home.read_env_file(setup.env_file))
+
+
+def test_an_answers_file_lacking_the_book_folders_says_what_to_write(setup: Setup) -> None:
+    text = "\n".join(line for line in BOOKS.splitlines() if not line.startswith("DEADWAX_AUDIO"))
+    script = Script([])
+
+    assert setup.run(script, answers=_answers(setup, text), in_container=True) == EXIT_FAILURE
+
+    for variable in AUDIOBOOK_FOLDERS:
+        line = next(line for line in script.said if line.startswith(f"  missing: {variable}"))
+        assert '"" where the compose stack\'s books service sets it' in line
+    assert "Nothing was written." in script.said
     assert list(setup.root.iterdir()) == []
 
 

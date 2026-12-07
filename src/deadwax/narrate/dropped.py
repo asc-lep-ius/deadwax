@@ -34,6 +34,7 @@ from deadwax.narrate.layout import (
     LayoutError,
     book_folder,
     segment,
+    unstamped,
 )
 from deadwax.narrate.manifest import CLASH_ID_LENGTH
 from deadwax.narrate.paths import OutsideRootError, inside
@@ -47,7 +48,6 @@ AUDIO_FORMATS = ("m4b", "mp3", "opus", "ogg", "m4a", "flac")
 TAG_CHARACTERS = 200
 #: ``Author - Title`` in a file name with no tags.
 NAME_SEPARATOR = " - "
-
 logger = logging.getLogger(__name__)
 
 
@@ -117,7 +117,7 @@ def _first(tags: dict[str, list[str]], *keys: str) -> str | None:
 
 
 def _from_name(name: str) -> tuple[str | None, str | None]:
-    stem = name.rsplit(".", 1)[0]
+    stem = unstamped(name).rsplit(".", 1)[0]
     author, separator, title = stem.partition(NAME_SEPARATOR)
     if separator and _clean(author) and _clean(title):
         return _clean(author), _clean(title)
@@ -153,7 +153,7 @@ def destination(book: Book, root: Path) -> Path:
         folder = book_folder(book, root)
         # The extension is kept whole outside the cut: Navidrome finds audio by it.
         suffix = f".{book.source.format}"
-        stem = book.source.name.rsplit(".", 1)[0]
+        stem = unstamped(book.source.name).rsplit(".", 1)[0]
         room = SEGMENT_BYTES - len(suffix.encode("utf-8"))
         return inside(folder, (segment(stem, room) or book.id[:CLASH_ID_LENGTH]) + suffix)
     except (LayoutError, OutsideRootError) as exc:

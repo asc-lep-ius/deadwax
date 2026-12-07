@@ -18,7 +18,8 @@ by the next one without a second commit:
    deadwax identity. One that maps to none is left in the queue and reported,
    never guessed at. So is one whose file is under no name in ``--library``:
    a ban with nothing to archive would be a ban nobody could undo by moving
-   the file back.
+   the file back. A part of a narrated book stays too (#299), and the report
+   names it as one: an audiobook cannot be deleted this way.
 2. *Ban it and take it out of every playlist*, as one commit: a row in
    ``banned.csv`` (:mod:`deadwax.library.banned`) and the removal of every live
    manifest row with that identity, written and committed under the checkout's
@@ -73,6 +74,11 @@ MASS_DELETE = 20
 UNIDENTIFIED = (
     "no MusicBrainz ID a manifest carries, no ISRC, and no deadwax key in its file name, so "
     "nothing says which recording it is"
+)
+
+AUDIOBOOK_PART = (
+    "an audiobook part, from the audiobook library: audiobooks cannot be deleted through this "
+    "playlist, so it stays here. Take it out of the playlist"
 )
 
 logger = logging.getLogger(__name__)
@@ -192,7 +198,8 @@ class _Deleting:
             return Left(song, "it is missing from Navidrome's song listing; tried again next round")
         keys = catalogue.identities(song.id)
         if not keys:
-            return Left(song, UNIDENTIFIED)
+            parts = self._context.audiobook_parts()
+            return Left(song, AUDIOBOOK_PART if parts and song.id in parts.ids else UNIDENTIFIED)
         # Every identity the song answers to is the song: banning one would leave
         # a manifest row under another whose file had just been archived, which
         # acquire would fetch again. An identity already banned is a round that

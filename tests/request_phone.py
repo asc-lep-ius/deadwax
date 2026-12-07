@@ -13,11 +13,13 @@ import json
 import subprocess
 import threading
 import time
+import urllib.parse
 from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING
 
 from deadwax.acquire.processes import Result
 from deadwax.request.server import AUTHORIZATION_HEADER, LOGIN_HEADER, App, Server
+from deadwax.request.upload import DEFAULT_MAX_BYTES, FILENAME_HEADER
 from deadwax.snapshot import manifest
 from deadwax.snapshot.manifest import Manifest
 from deadwax.sync.repository import Repository
@@ -84,6 +86,8 @@ class Phone:
     api: RecordedMusicBrainz
     #: The one video read each pasted link costs (#54).
     youtube: RecordedVideos = field(default_factory=RecordedVideos)
+    #: Narrate's inbox, which a shared book lands in (#295).
+    inbox: Path | None = None
 
     @property
     def manifests(self) -> Path:
@@ -112,6 +116,25 @@ class Phone:
         return self.call(
             "POST", target, login=login, token=token, body=json.dumps(body).encode(), headers=sent
         )
+
+    def share(
+        self,
+        name: str | None,
+        data: bytes,
+        *,
+        login: str | None = OWNER_LOGIN,
+        token: str | None = TOKEN,
+        headers: Mapping[str, str] | None = None,
+    ) -> Answer:
+        """A file shared to the Narrate shortcut: the bytes, their length, the name encoded."""
+        named = {} if name is None else {FILENAME_HEADER: urllib.parse.quote(name, safe="")}
+        sent = {"Content-Type": "application/octet-stream", **named, **(headers or {})}
+        return self.call("POST", "/upload", login=login, token=token, body=data, headers=sent)
+
+    def queued(self) -> dict[str, bytes]:
+        """What the inbox holds, by name, the dot-files a watch skips included."""
+        assert self.inbox is not None
+        return {path.name: path.read_bytes() for path in self.inbox.iterdir() if path.is_file()}
 
     def call(
         self,
@@ -175,6 +198,8 @@ def serving(
     imports: Path | None = None,
     pairing: Path | None = None,
     js_runtime: str | None = None,
+    inbox: Path | None = None,
+    upload_max: int = DEFAULT_MAX_BYTES,
 ) -> Server:
     """A server for ``root``'s manifests, on an ephemeral loopback port.
 
@@ -193,6 +218,8 @@ def serving(
         imports=imports,
         pairing=pairing,
         js_runtime=js_runtime,
+        inbox=inbox,
+        upload_max=upload_max,
     )
     return Server(app, 0)
 

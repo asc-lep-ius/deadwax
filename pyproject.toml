@@ -1,6 +1,6 @@
 [project]
 name = "deadwax-playlists"
-version = "0.1.0rc1"
+version = "0.1.0rc2"
 description = "A playlist archive and manifest layer: playlists kept as ordered recording identities that outlive the player"
 readme = "README.md"
 license = "GPL-3.0-or-later"

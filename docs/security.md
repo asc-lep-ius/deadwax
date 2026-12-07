@@ -79,7 +79,9 @@ request that a web page open in the phone's browser sends behind your back. So
 the service refuses any request that carries an `Origin` header, or a
 `Sec-Fetch-Site` header other than `none`: only a browser sends those. It also
 takes an add only as `application/json`, which a web page cannot send to
-another site without asking first.
+another site without asking first. An upload must name its file in an
+`X-Filename` header, which a web page cannot send to another site without
+asking first either; the service never says yes to that question.
 
 ## Keep the data repository private {#data-repo}
 
@@ -98,5 +100,31 @@ it. An `init --answers` file holds the password too: keep it the same way.
 To read a book's text, deadwax opens it with Calibre, pandoc or OCRmyPDF. These
 are large programs, reading file formats with a long history of bugs in the
 code that reads them.
-So treat the inbox as yours alone: copy into it only books you trust, and give
-nobody else write access to it.
+So treat the inbox as yours alone: share or copy into it only books you trust,
+and give nobody else write access to it. The Narrate shortcut writes into it
+from your phone, through the phone service: it is gated like an add, so only
+your phone with the token gets a book in. The server checks only the file's
+type, by its extension and its first few bytes, and its size, and never opens
+it further; a name it is sent is cut to a plain file name, so it cannot write
+outside the inbox. The first-bytes check turns away a photo or a video named
+like a book, but it is not a defence against a well-formed malicious one.
+
+## Check an image before you run it {#images}
+
+`compose.yaml` runs the images a release published to
+`ghcr.io/asc-lep-ius/deadwax`, and the release workflow signs each one with
+[cosign](https://docs.sigstore.dev/cosign/), with no key to keep: the
+signature says which workflow, on which tag, built the image, and is recorded
+in Sigstore's public log. To check the core image of release 0.1.0 with cosign
+3 or newer (cosign 2 finds no signature on these images):
+
+```bash
+cosign verify \
+  --certificate-identity "https://github.com/asc-lep-ius/deadwax/.github/workflows/release.yml@refs/tags/v0.1.0" \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  ghcr.io/asc-lep-ius/deadwax:0.1.0
+```
+
+Put `0.1.0-books` or `0.1.0-books-cuda` in place of the last `0.1.0` for the
+books images. An image `docker compose` built from the clone, where none is
+published for the machine, carries no signature.

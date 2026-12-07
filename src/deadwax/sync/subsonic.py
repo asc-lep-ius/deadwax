@@ -254,6 +254,21 @@ class Subsonic:
 
     def songs(self) -> Iterator[Song]:
         """Every song in the library, a page at a time, each once."""
+        for page in self._search_pages(()):
+            self._hear(page)
+            yield from page
+
+    def library_song_ids(self, folder_id: str) -> frozenset[str]:
+        """The ids of every song in one library: ``search3`` scoped by ``musicFolderId``.
+
+        Its songs are not heard: a listing of one library is no reading of plays.
+        """
+        return frozenset(
+            song.id for page in self._search_pages([("musicFolderId", folder_id)]) for song in page
+        )
+
+    def _search_pages(self, scope: Sequence[tuple[str, str]]) -> Iterator[list[Song]]:
+        """``search3``'s songs a page at a time, each song once."""
         seen: set[str] = set()
         offset = 0
         while True:
@@ -263,6 +278,7 @@ class Subsonic:
                 ("songOffset", str(offset)),
                 ("artistCount", "0"),
                 ("albumCount", "0"),
+                *scope,
             ]
             page = read_objects(read_object(self._call("search3", fields), "searchResult3"), "song")
             songs = [song for child in page if (song := song_from(child)) is not None]
@@ -270,8 +286,7 @@ class Subsonic:
             if len(page) == SONG_PAGE_SIZE and not fresh:
                 raise NavidromeError(_not_paging("search3", offset))
             seen.update(song.id for song in fresh)
-            self._hear(fresh)
-            yield from fresh
+            yield fresh
             if len(page) < SONG_PAGE_SIZE:
                 return
             offset += SONG_PAGE_SIZE

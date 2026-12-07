@@ -13,9 +13,10 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from contextlib import contextmanager
 from email.message import Message
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import pytest
 from lrclib_double import FakeLrclib, candidate, fixture, spaced
@@ -24,6 +25,9 @@ from deadwax.lyrics import lrclib, pace
 from deadwax.lyrics.lrclib import Answer, Kind, LrclibClient, LrclibError, Refused, Song
 from deadwax.resolve.musicbrainz import RateLimiter
 from deadwax.snapshot.transport import USER_AGENT, SpotifyHTTPError
+
+if TYPE_CHECKING:
+    from collections.abc import Generator
 
 SONG = Song("Paper Lanterns", "The Quiet Engines", "Harbour Lights", 201)
 
@@ -628,6 +632,120 @@ def test_a_holder_killed_mid_turn_stalls_the_next_asker_no_longer_than_a_second(
     [(arrived, _)] = fake.arrivals
     # What was left of the dead holder's second, and no more.
     assert arrived - killed < 1.0
+
+
+# --- A bounded turn: a stopped holder never holds a landing (#279) -------------
+
+
+@contextmanager
+def held_elsewhere(path: Path) -> Generator[subprocess.Popen[str]]:
+    """Another process holding the turn on ``path``, as a pass stopped with Ctrl-Z does."""
+    holder = subprocess.Popen(
+        [sys.executable, "-c", HOLDER_PROCESS, str(path)], stdout=subprocess.PIPE, text=True
+    )
+    try:
+        assert holder.stdout is not None
+        assert holder.stdout.readline() == "held\n"
+        yield holder
+    finally:
+        holder.kill()
+        holder.wait()
+
+
+def refused_turn(pacer: pace.SharedPacer, within: float) -> tuple[str, float]:
+    """Why a bounded turn was refused, and how long asking for it took."""
+    started = time.monotonic()
+    with pytest.raises(pace.TurnTimeout) as refused, pacer.turn(within=within):
+        pytest.fail("the turn was granted while another process held it")
+    return str(refused.value), time.monotonic() - started
+
+
+def test_a_bounded_turn_a_stopped_holder_keeps_is_refused_once_its_bound_is_spent(
+    tmp_path: Path,
+) -> None:
+    path = pace.beside(tmp_path / "lyrics.sqlite")
+
+    with held_elsewhere(path):
+        said, waited = refused_turn(pace.SharedPacer(path, 1.0), 0.3)
+
+    assert said == "another lyrics run held LRCLIB's turn past 0.3 s"
+    assert 0.3 <= waited < 1.5
+
+
+def test_the_next_bounded_turn_gives_up_at_once_while_the_same_holder_holds(
+    tmp_path: Path,
+) -> None:
+    path = pace.beside(tmp_path / "lyrics.sqlite")
+    pacer = pace.SharedPacer(path, 1.0)
+
+    with held_elsewhere(path):
+        refused_turn(pacer, 0.3)
+        said, waited = refused_turn(pacer, 30.0)
+
+    assert "since this asker last gave up" in said
+    # The bound is not spent again on a holder that has not let go since.
+    assert waited < 0.5
+
+
+def test_a_wait_given_up_lets_the_turn_go_as_soon_as_it_has_it(tmp_path: Path) -> None:
+    path = pace.beside(tmp_path / "lyrics.sqlite")
+    given_up = pace.SharedPacer(path, 1.0)
+
+    with held_elsewhere(path), pytest.raises(pace.TurnTimeout), given_up.turn(within=0.2):
+        pass
+    # The holder is gone; the waiter left behind took the lock and let it go.
+    other = threading.Thread(target=pace.SharedPacer(path, 0.0).wait)
+    other.start()
+    other.join(timeout=2)
+
+    assert not other.is_alive()
+    # And the asker that gave up has its turn again, at once.
+    with given_up.turn(within=2.0):
+        pass
+
+
+def test_a_bounded_turn_waits_out_a_holder_that_lets_go_within_it(tmp_path: Path) -> None:
+    path = pace.beside(tmp_path / "lyrics.sqlite")
+    holder, asker = pace.SharedPacer(path, 0.0), pace.SharedPacer(path, 0.0)
+    holding, granted = threading.Event(), list[float]()
+
+    def hold() -> None:
+        with holder.turn():
+            holding.set()
+            time.sleep(0.3)
+
+    thread = threading.Thread(target=hold)
+    thread.start()
+    holding.wait()
+    started = time.monotonic()
+    with asker.turn(within=5.0):
+        granted.append(time.monotonic() - started)
+    thread.join()
+
+    [waited] = granted
+    assert 0.1 < waited < 5.0
+
+
+def test_a_bounded_turn_of_a_client_paced_alone_is_refused_while_another_thread_holds_it() -> None:
+    asker = client(FakeLrclib())
+    holding, done = threading.Event(), threading.Event()
+
+    def hold() -> None:
+        with asker.turn():
+            holding.set()
+            done.wait()
+
+    thread = threading.Thread(target=hold)
+    thread.start()
+    holding.wait()
+    try:
+        with pytest.raises(pace.TurnTimeout), asker.turn(within=0.05):
+            pass
+    finally:
+        done.set()
+        thread.join()
+    with asker.turn(within=0.05):
+        pass
 
 
 @pytest.mark.parametrize("stamp", ["1e12\n", "not a time\n", "nan\n", "inf\n"])

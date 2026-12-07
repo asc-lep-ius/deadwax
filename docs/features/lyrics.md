@@ -29,6 +29,12 @@ at most once a second, apart from its pace towards YouTube.
   you run `deadwax lyrics`.
 - If the lyrics step fails, the log says so in one line naming the file, and
   the song is still added to its playlist.
+- If a `deadwax lyrics` run is stopped (Ctrl-Z) while it is LRCLIB's turn,
+  the song waits for it about two minutes, then is added to its playlist
+  without lyrics. The log says another lyrics run holds the turn and that the
+  song is owed. Songs landing after it, while that run stays stopped, do not
+  wait again. Once the run is resumed or ended, `deadwax lyrics --write`
+  catches them up.
 - A song that lands already carrying a lyric keeps it.
 - `deadwax acquire --download`, run by hand, asks for no lyrics. Run
   `deadwax lyrics --write` afterwards.
@@ -62,7 +68,8 @@ Without `--write`, it only fills its own cache and tells you how many files
 **Good to know:**
 
 - Asking can run while `acquire` is downloading. The two take turns, so
-  LRCLIB still gets one request a second.
+  LRCLIB still gets one request a second. Do not leave it stopped with Ctrl-Z:
+  songs that land meanwhile get no lyrics until the next `--write`.
 - Writing cannot. While `acquire` is in a download run (up to 50 songs, back
   to back while a backlog drains), `--write` writes nothing and says a download
   is running. What it asked is kept: run `--write` again once the downloads

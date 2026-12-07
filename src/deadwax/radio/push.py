@@ -16,11 +16,12 @@ comment. Nothing else is ever refilled, renamed or emptied.
 *A build, slot by slot.* Each list's keys are mapped to the server's songs
 through :class:`~deadwax.sync.identify.Catalogue`, and a key the server lists
 no song for is left out and counted. A slot's marked playlist is named,
-described, made not public and refilled, so an edit the owner made in it lasts
-until the next build (#256); a slot with none gets one created empty, its ID
-noted in the state, then marked and made not public, and only then filled:
-the server makes a new playlist public, and a list of the owner's listening
-must never show to a guest. A slot no vibe fills, or whose list is left with
+described, made public or not as ``RADIO_PUBLIC`` says and refilled, so an
+edit the owner made in it lasts until the next build (#256); a slot with none
+gets one created empty, its ID noted in the state, then marked and made public
+or not, and only then filled: the server makes a new playlist public, and a
+list of the owner's listening must show to a guest only when the owner chose
+to share it. A slot no vibe fills, or whose list is left with
 fewer than :data:`~deadwax.radio.picks.MIN_SIZE` songs the server lists, is
 empty: the slot is forgotten in the state, and its marked playlist deleted.
 Only a marked one is ever deleted (#270): the unmarked leftover the state
@@ -38,6 +39,15 @@ an earlier build of the day left, and notes in it the keys each slot's
 playlist was given, the ones the server listed, as it notes the playlist; a
 build that ends notes the day finished.
 
+*Public or not* (#282). ``RADIO_PUBLIC`` says whether the playlists a build
+keeps are public: then each is named with the owner's login as a suffix, as
+``radio-rediscover (listener)``, and its comment names the owner; otherwise it
+is not public and has its plain name. The suffix is presentation, never used to
+find anything. A build with nothing to go by still applies the switch to the
+marked playlists the state names, and to nothing else, so a switch turned off
+never leaves the lists public; a duplicate is left untouched as ever, and its
+log line says whether it is public.
+
 *When a build refuses* (#257). Before anything on the server is changed, with
 every playlist left as it was: when the server lists no songs at all, as it
 does mid-restore, or lists a song for fewer than half of all the keys the
@@ -49,8 +59,10 @@ refused before the server is asked, by the command.
 from __future__ import annotations
 
 import logging
+import re
 import unicodedata
 from dataclasses import dataclass
+from datetime import date
 from typing import TYPE_CHECKING, Literal
 
 from deadwax.radio import state
@@ -59,8 +71,7 @@ from deadwax.radio.vibes import NOW, PREFIX
 from deadwax.sync.runner import RADIO_MARKER_PREFIX
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Sequence
-    from datetime import date
+    from collections.abc import Iterable, Mapping, Sequence
     from pathlib import Path
     from threading import Event
 
@@ -73,6 +84,9 @@ NAME_LIMIT = 60
 
 #: The characters taken out of a genre name besides control characters.
 SLASHES = "/\\"
+
+#: The date :func:`comment_for` writes, read back to rewrite a comment with no build.
+NEWEST = re.compile(r"plays up to (\d{4}-\d{2}-\d{2});")
 
 logger = logging.getLogger(__name__)
 
@@ -132,6 +146,20 @@ def playlist_name(slot: str, vibe: str) -> str:
     return f"{PREFIX}{NOW}-{name}" if slot == NOW else f"{PREFIX}{name}"
 
 
+def shown_name(plain: str, owner: str, *, public: bool) -> str:
+    """The name a playlist is given: ``plain``, or while public with the owner's login after it.
+
+    So a guest whose own radio has the same names tells the owner's apart (#282),
+    in a player that shows names alone.
+    """
+    return f"{plain} ({owner})" if public else plain
+
+
+def plain_name(name: str, owner: str) -> str:
+    """``name`` without the suffix :func:`shown_name` gives a public playlist."""
+    return name.removesuffix(f" ({owner})")
+
+
 def marker(slot: str) -> str:
     return f"{RADIO_MARKER_PREFIX}{slot}"
 
@@ -141,15 +169,22 @@ def carries(playlist: PlaylistSummary, slot: str) -> bool:
     return marker(slot) in (playlist.comment or "").split()
 
 
-def comment_for(slot: str, newest: date) -> str:
+def comment_for(slot: str, newest: date, owner: str | None = None) -> str:
     """The comment a build writes, whole: one sentence, then the slot's marker.
 
     The sentence dates the newest play the list was made from, so a playlist
     rebuilt from a record that stopped growing says how old its listening is.
-    No word of it begins ``deadwax:``, which the sync reads as its own marker.
+    ``owner``, given while the playlist is public, is named as whose plays they
+    are, since a guest reads it too. No word of it begins ``deadwax:``, which
+    the sync reads as its own marker.
     """
+    whose = (
+        f"{owner}'s radio, rebuilt daily by deadwax from {owner}'s"
+        if owner
+        else "Rebuilt daily by deadwax radio from your"
+    )
     return (
-        f"Rebuilt daily by deadwax radio from your plays up to {newest.isoformat()}; "
+        f"{whose} plays up to {newest.isoformat()}; "
         f"changes made here are overwritten at the next build. {marker(slot)}"
     )
 
@@ -222,10 +257,11 @@ def slot_playlist(
         return unmarked_leftover(playlists, owner, named)
     for other in others:
         logger.warning(
-            "%s (%s) also carries %s and was left untouched: %s (%s) is the slot's",
+            "%s (%s) also carries %s and was left untouched, %s: %s (%s) is the slot's",
             other.name,
             other.id,
             marker(slot),
+            "public, so every account on the server sees it" if other.public else "not public",
             found.name,
             found.id,
         )
@@ -241,8 +277,11 @@ def build(
     day: date,
     state_path: Path,
     stop: Event | None = None,
+    public: bool = False,
 ) -> list[Pushed]:
     """Push every list in ``wanted`` to its slot's playlist, noting each in ``day``'s entry.
+
+    ``public``: ``RADIO_PUBLIC``, which each kept playlist is made, with its name to match.
 
     :raises Refused: the server lists too little; nothing was changed.
     :raises Stopped: ``stop`` was set; the slots before it are done, the day unfinished.
@@ -273,21 +312,22 @@ def build(
             kept, emptied_slot = emptied(server, want, found, kept, state_path, dropped)
             pushed.append(emptied_slot)
             continue
-        comment = comment_for(want.slot, newest)
+        name = shown_name(want.name, server.user, public=public)
+        comment = comment_for(want.slot, newest, server.user if public else None)
         if found is None:
-            playlist_id = server.create_playlist(want.name, [])
+            playlist_id = server.create_playlist(name, [])
             kept = kept.seen(want.slot, playlist_id)
             state.save(state_path, kept)
         else:
             playlist_id = found.id
         taken.add(playlist_id)
-        server.describe_playlist(playlist_id, name=want.name, comment=comment, public=False)
+        server.describe_playlist(playlist_id, name=name, comment=comment, public=public)
         server.replace_songs(playlist_id, song_ids)
         keys = tuple(key for key, _ in listed)
         kept = kept.seen(want.slot, playlist_id).gave(want.slot, keys)
         state.save(state_path, kept)
         done: Done = "created" if found is None else "refilled"
-        pushed.append(Pushed(want.slot, want.name, playlist_id, len(song_ids), dropped, done, keys))
+        pushed.append(Pushed(want.slot, name, playlist_id, len(song_ids), dropped, done, keys))
     state.save(state_path, kept.finished())
     return pushed
 
@@ -333,3 +373,52 @@ def emptied(
     if found is None:
         return kept, Pushed(want.slot, want.name, None, 0, dropped, done)
     return kept, Pushed(want.slot, found.name or want.name, found.id, 0, dropped, done)
+
+
+@dataclass(frozen=True)
+class Switched:
+    """A kept playlist a build with nothing to go by made public or not, and renamed to match."""
+
+    slot: str
+    #: Its name before, and after.
+    was: str
+    name: str
+    public: bool
+
+
+def switched(server: Subsonic, kept: Mapping[str, str], *, public: bool) -> list[Switched]:
+    """Apply ``RADIO_PUBLIC`` to the marked playlist of each slot ``kept`` names; nothing else.
+
+    For a build with nothing to go by, which changes no songs: without it a switch
+    turned off would leave the lists public until a vibe is named again. A
+    playlist already as the switch wants it is not written to, and with no slot
+    kept the server is never asked.
+    """
+    if not kept:
+        return []
+    playlists = server.playlists()
+    owner = server.user
+    done: list[Switched] = []
+    for slot, named in kept.items():
+        found = slot_playlist(playlists, owner, slot, named)
+        if found is None or not carries(found, slot):
+            continue
+        was = found.name or ""
+        name = shown_name(plain_name(was, owner), owner, public=public)
+        comment = rewritten(found.comment or "", slot, owner if public else None)
+        if bool(found.public) == public and name == was and comment == found.comment:
+            continue
+        server.describe_playlist(found.id, name=name, comment=comment, public=public)
+        done.append(Switched(slot, was, name, public))
+    return done
+
+
+def rewritten(comment: str, slot: str, owner: str | None) -> str:
+    """``comment`` as :func:`comment_for` writes it for ``owner``, dated as it was.
+
+    A comment carrying no date a build wrote is kept as it is.
+    """
+    found = NEWEST.search(comment)
+    if found is None:
+        return comment
+    return comment_for(slot, date.fromisoformat(found[1]), owner)

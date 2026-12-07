@@ -41,18 +41,17 @@ works.
 
 | Feature | Disk | Memory | CPU and time |
 |---|---|---|---|
-| Core: Navidrome, Tailscale, `sync` | 1.6 GB of images, and 1.3 GB of build cache until `docker builder prune -a`; a few MB per 100 playlists | about 130 MB once Navidrome holds songs, 80 MB of it Navidrome's with 14,000 | almost none; a Spotify import is looked up at one song a second |
+| Core: Navidrome, Tailscale, `sync` | 1.6 GB of images; a few MB per 100 playlists | about 130 MB once Navidrome holds songs, 80 MB of it Navidrome's with 14,000 | almost none; a Spotify import is looked up at one song a second |
 | Download (`acquire`) | 300 MB of tools, then about 4.5 MB per song | about 60 MB; up to 350 MB per song | most of one core for a moment per song; at most about 150 songs an hour |
 | Phone (`request`) | nothing | about 25 MB | almost none |
 | Lyrics | a few KB per song, inside the file | none of its own | one song a second |
 | Radio (`radio`) | under 1 MB | about 20 MB | about 15 seconds each morning |
-| Books (`narrate`) | 6.6 GB more for the books image (about 20 GB free while it builds), 384 MB for the English voice and about 520 MB with German, about 29 MB per hour of narration | about 200 MB; 1.6 GB while a book is read | four CPU threads, or the graphics card, fully while a book is read |
+| Books (`narrate`) | 7.5 GB more for the books image, 384 MB for the English voice and about 520 MB with German, about 29 MB per hour of narration | about 200 MB; 1.6 GB while a book is read | four CPU threads, or the graphics card, fully while a book is read |
 | Version checks | about 15 MB of cache | none of its own | one fingerprint per file, read once |
 
 A library of 1,000 songs is about 4.5 GB, and 14,000 songs about 60 GB. Every
-feature together, after `docker builder prune -a`, is about 9 GB before the
-music. On the virtual machine's CPU a book was read about 9 times faster than it
-plays (85 minutes of stories in under 10 minutes); a GTX 1070 reads one 10 to
+feature together is about 10 GB before the music. On the virtual machine's CPU a
+book was read about 9 times faster than it plays (85 minutes of stories in under 10 minutes); a GTX 1070 reads one 10 to
 30 times faster.
 
 ## Playlists {#playlists}
@@ -217,8 +216,9 @@ sound alike, and adds
 - It needs a few days of listening before it has enough to go on.
 - Only plays on the account deadwax signs in to Navidrome with count.
 - It only picks songs your playlists name and your library has.
-- Radio playlists are private, and they are never saved as playlists of your
-  own: each morning's build replaces them.
+- Radio playlists are private unless you [share them](radio.md#share), and
+  they are never saved as playlists of your own: each morning's build replaces
+  them.
 - A song's style comes from its genres, which each song gets as it is
   downloaded.
 
@@ -232,10 +232,12 @@ Full page: [Radio](radio.md).
 
 **Switch `books`, service `narrate` (or `narrate-cuda` with an NVIDIA card).**
 
-**On the server:** the books image is 7.7 GB, about 6.6 GB more than the core
-image, the same with or without an NVIDIA card. Building it takes about ten
-minutes and needs about 20 GB free: it leaves about 13 GB of cache, and
-`docker builder prune -a` then gives back about 12 GB. The English voice is
+**On the server:** the books image is 7.7 GB, about 7.5 GB more than the core
+image, the same with or without an NVIDIA card. The first start downloads it,
+which takes about ten minutes on a 100 Mbit/s line. It is published for x86
+(amd64) only: on an ARM server the first start builds it instead, which takes
+about ten minutes and needs about 20 GB free, and `docker builder prune -a` then
+gives back about 12 GB. The English voice is
 384 MB and the German one brings the two to about 520 MB, downloaded with the
 first book that needs each. An hour of narration is about 29 MB. While a book is
 read, narration uses 1.6 GB of memory and four CPU threads fully, or the

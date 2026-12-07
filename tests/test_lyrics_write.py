@@ -22,13 +22,14 @@ from conftest import SILENT_M4A, SILENT_OPUS
 from fake_navidrome import OWNER, PASSWORD, URL, FakeNavidrome
 from lrclib_double import fixture
 from test_lyrics_acceptance import SILENT_LENGTH, SONGS, Library, wire_shell
+from test_lyrics_lrclib import held_elsewhere
 
 from deadwax.acquire import pacing
 from deadwax.cli import main
 from deadwax.command import EXIT_FAILURE, EXIT_OK
 from deadwax.features import NAVIDROME
 from deadwax.library import fingerprint_index, tagging
-from deadwax.lyrics import writer
+from deadwax.lyrics import lrclib, pace, runner, writer
 from deadwax.lyrics.cache import Kept, LyricsCache
 from deadwax.lyrics.lrclib import Answer, Kind
 from deadwax.snapshot import transport as transport_module
@@ -711,3 +712,32 @@ def test_a_lock_that_cannot_be_taken_writes_nothing_and_says_why(
     assert "no file was written; the answers asked are kept: cannot take" in caplog.text
     assert "a download is running" not in caplog.text
     assert world.snapshot() == before
+
+
+def test_a_song_landed_while_another_run_held_the_turn_is_caught_up_and_scanned(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, navidrome: FakeNavidrome
+) -> None:
+    """#279: the watch's step gave up on the turn; the next ``--write`` writes it and scans."""
+    world = twelve(tmp_path, monkeypatch)
+    key, (title, artists, album, _) = next(iter(TWELVE.items()))
+    asked = cast("FakeLrclib", lrclib.transport())
+    with held_elsewhere(pace.beside(world.cache_path)), LyricsCache.open(world.cache_path) as cache:
+        said = runner.land(
+            world.paths[key],
+            key,
+            Library.track(0, key, title, artists, album),
+            cache=cache,
+            client=lrclib.client(world.cache_path),
+            within=0.2,
+        )
+
+    assert "another lyrics run held LRCLIB's turn past 0.2 s; owed" in said
+    assert asked.asked == []
+    assert world.kept(key) is None
+    assert comment(world.paths[key], "lyrics") is None
+    assert navidrome.scans_started == 0
+
+    assert main(["lyrics", "--write"]) == EXIT_OK
+
+    assert comment(world.paths[key], "lyrics") is not None
+    assert navidrome.scans_started == 1

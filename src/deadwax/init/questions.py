@@ -30,6 +30,7 @@ from the file, and one it lacks is recorded there rather than asked.
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
@@ -72,6 +73,12 @@ CONTACT_VARIABLE = "MUSICBRAINZ_CONTACT"
 DEFAULT_CAPABILITY = "example.com/cap/deadwax-request"
 AUDIOBOOK_ROOT = "DEADWAX_AUDIOBOOK_ROOT"
 AUDIOBOOK_INBOX = "DEADWAX_AUDIOBOOK_INBOX"
+#: The keys an answers file may give as "", which sets nothing, as enter does: a tagged
+#: phone has no login (#287), and the compose stack's books service sets its own folders
+#: (#293). Every other key's "" is refused.
+EMPTY_SETS_NOTHING = frozenset({OWNER_VARIABLE, AUDIOBOOK_ROOT, AUDIOBOOK_INBOX})
+#: Said where an answers file lacks a book folder: what to write when the stack sets it.
+LEFT_TO_THE_BOOKS_SERVICE = '"" where the compose stack\'s books service sets it'
 #: What a variable's name says about it being a secret, read with getpass.
 SECRET_SUFFIXES = ("_PASSWORD", "_SECRET", "_TOKEN", "_KEY")
 #: Variables a question here never asks: written by another command.
@@ -129,6 +136,8 @@ class Wizard:
     owner_login: Callable[[], str | None]
     new_token: Callable[[], str]
     in_container: bool = False
+    #: Whether a path is a mount point: a test says which are, rather than the machine.
+    mounted: Callable[[Path], bool] = os.path.ismount
     #: The switches turned on; the caller writes them to deadwax.toml.
     on: frozenset[str] = RECOMMENDED
     #: Directories the user agreed to have made.
@@ -249,8 +258,7 @@ class Wizard:
             elif variable == TOKEN_VARIABLE:
                 self._token()
             elif variable in (AUDIOBOOK_ROOT, AUDIOBOOK_INBOX):
-                label = "Audiobook library" if variable == AUDIOBOOK_ROOT else "Audiobook inbox"
-                self._directory(variable, f"{label} folder", None)
+                self._book_folder(variable)
             else:
                 self._ask(
                     variable,
@@ -319,14 +327,51 @@ class Wizard:
             ),
         )
 
-    def _directory(self, key: str, label: str, container_default: str | None) -> None:
+    def _book_folder(self, key: str) -> None:
+        label = "Audiobook library" if key == AUDIOBOOK_ROOT else "Audiobook inbox"
+        label = f"{label} folder"
+        if self.answers is not None:
+            # Named only where the file lacks the key: a newcomer is told what to write.
+            label = f"{label}, or {LEFT_TO_THE_BOOKS_SERVICE}"
+        self._directory(key, label, None, check=lambda value: self._unheld_book_folder(key, value))
+
+    def _unheld_book_folder(self, key: str, value: str) -> str | None:
+        """Why this container cannot hold the book folder ``value``, or None if it can.
+
+        In the compose stack only the books services mount ``/data/books``; init runs in
+        the sync container, where a folder under it could never be made (#293).
+        """
+        typed = Path(value)
+        where = Path(os.path.normpath(typed if typed.is_absolute() else self.home / typed))
+        if not self.in_container or not where.is_relative_to(container.BOOKS_MOUNT):
+            return None
+        if self.mounted(container.BOOKS_MOUNT):
+            return None
+        return (
+            f"{container.BOOKS_MOUNT} is not mounted in this container: the books service "
+            f'sets {key} itself, so leave it unset ("" in an answers file)'
+        )
+
+    def _directory(
+        self,
+        key: str,
+        label: str,
+        container_default: str | None,
+        *,
+        check: Callable[[str], str | None] | None = None,
+    ) -> None:
         self.asked.add(key)
         suggestion = container_default if self.in_container else None
-        value = self._ask(key, label, suggestion=suggestion)
+        value = self._ask(key, label, suggestion=suggestion, check=check)
         if value is None:
             return
         typed = Path(value)
         where = typed if typed.is_absolute() else self.home / typed
+        problem = check(value) if check else None
+        if problem is not None:
+            # Kept from secrets/.env, which no check reads; a typed or named one was refused.
+            self.console.say(f"Not making {where}, which {self.env.path} sets: {problem}")
+            return
         if where.is_dir() or where in self.make:
             return
         if self.answers is not None:
@@ -479,9 +524,8 @@ class Wizard:
         """``key``'s answer from the file, else what is kept or suggested; None if neither."""
         assert self.answers is not None
         value = self.answers.get(key)
-        if value == "" and key == OWNER_VARIABLE:
-            # A tagged phone has no login: "" is enter on a re-run, keeping what is
-            # set and taking no suggestion (#287).
+        if value == "" and key in EMPTY_SETS_NOTHING:
+            # "" is enter on a re-run, keeping what is set and taking no suggestion.
             return self.env.get(key) or None
         if value is None:
             if otherwise is None:

@@ -233,7 +233,8 @@ jobs:
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       # GHCR takes lower-case paths only, and an owner's name may not be.
-      # The bare tag is base's latest and books's `books`, as compose.yaml names them.
+      # compose.yaml names the exact ${VERSION}${SUFFIX} tag; the moving tags
+      # (latest, books, rc) are for whoever pulls by hand.
       - id: tags
         run: |
           image="ghcr.io/${OWNER,,}/deadwax"

@@ -523,7 +523,7 @@ def _within(ratio: float) -> bool:
 def _tags(book: Book, planned: PlannedPart, total: int, digest: str) -> dict[str, str]:
     author = book.author or layout.UNKNOWN_AUTHOR
     return {
-        "album": book.title or book.source.name,
+        "album": book.title or layout.unstamped(book.source.name),
         "album_artist": author,
         "artist": author,
         "title": planned.title or f"Part {planned.n}",

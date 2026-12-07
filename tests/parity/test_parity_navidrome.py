@@ -22,10 +22,13 @@ from fake_navidrome import GUEST, NOT_ADMIN, OWNER
 from sides import AUDIOBOOKS, Backend, FakeSide, ParityClient, RealSide, idle
 from throwaway_navidrome import SONGS, ThrowawayNavidrome
 
+from deadwax.snapshot.jsonread import read_object, read_objects
 from deadwax.sync.subsonic import Refused, Song, epoch_seconds
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
+
+    from deadwax.snapshot.jsonread import JsonObject
 
 #: A time a play is submitted at, in milliseconds: 2026-11-01T09:30:00.250Z.
 PLAYED_AT_MS = 1_793_525_400_250
@@ -76,6 +79,51 @@ def test_every_library_is_listed_to_an_admin_by_name_with_its_number(side: Backe
 
 def test_a_new_account_is_listed_only_the_library_new_accounts_are_given(side: Backend) -> None:
     assert side.client(GUEST).music_folders() == {"Music Library": "1"}
+
+
+# --- search3 scoped by musicFolderId (#298) -----------------------------------
+
+
+def test_a_librarys_listing_pages_through_its_parts_and_holds_no_music(
+    side: Backend, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from deadwax.sync import subsonic
+
+    client = side.client()
+    idle(client)
+    folder = f"Paged Author {side.name}/Long Book [0003]"
+    titles = [f"{n:03d} - Long Part {n}" for n in (1, 2, 3)]
+    for title in titles:
+        side.place(folder, title)
+    client.start_scan([f"{AUDIOBOOKS}:{folder}"])
+    idle(client)
+    by_title = {song.title: song.id for song in client.songs()}
+    monkeypatch.setattr(subsonic, "SONG_PAGE_SIZE", 2)
+
+    parts = client.library_song_ids(AUDIOBOOKS)
+
+    assert {by_title[title] for title in titles} <= parts
+    assert {by_title[title] for title, _ in SONGS}.isdisjoint(parts)
+    assert parts.isdisjoint(client.library_song_ids("1"))
+
+
+@pytest.mark.parametrize(
+    ("account", "library"),
+    [
+        pytest.param(OWNER, "99", id="no-such-library"),
+        pytest.param(GUEST, AUDIOBOOKS, id="not-given-to-the-account"),
+    ],
+)
+def test_a_listing_of_a_library_the_account_cannot_see_is_refused(
+    side: Backend, account: str, library: str
+) -> None:
+    with pytest.raises(Refused) as refused:
+        side.client(account).library_song_ids(library)
+
+    assert (refused.value.code, refused.value.reason) == (
+        70,
+        f"Library {library} not found or not accessible",
+    )
 
 
 # --- startScan with a target ---------------------------------------------------
@@ -249,6 +297,51 @@ def test_changed_moves_on_each_subsonic_write_and_on_nothing_else(side: Backend)
         described = changed()
 
         assert len({created, reordered, described}) == 3
+    finally:
+        owner.delete_playlist(playlist)
+
+
+# --- a playlist made public, and not public again (#282, #267) -----------------
+
+
+def raw_listed(client: ParityClient, playlist_id: str) -> JsonObject | None:
+    """``playlist_id``'s entry in ``getPlaylists`` as the server sent it, or None if absent."""
+    body = read_object(client.raw("getPlaylists"), "playlists")
+    return next(
+        (entry for entry in read_objects(body, "playlist") if entry.get("id") == playlist_id), None
+    )
+
+
+def test_a_playlist_made_public_is_listed_to_another_account_until_made_not_public(
+    side: Backend,
+) -> None:
+    owner, guest = side.client(), side.client(GUEST)
+    song = made_up(owner, PLAYED).id
+    plain = f"radio-parity {side.name}"
+    playlist = owner.create_playlist(plain, [song])
+    try:
+        owner.describe_playlist(playlist, comment="private", public=False)
+        listed = raw_listed(owner, playlist)
+        assert listed is not None and "public" not in listed, "false is left out, not sent"
+        assert not next(p for p in owner.playlists() if p.id == playlist).public
+        assert playlist not in {p.id for p in guest.playlists()}
+        with pytest.raises(Refused) as refused:
+            guest.playlist(playlist)
+        assert refused.value.code == 70
+
+        shared = f"{plain} ({OWNER})"
+        owner.describe_playlist(playlist, comment="shared", public=True, name=shared)
+
+        (seen,) = [p for p in guest.playlists() if p.id == playlist]
+        assert (seen.name, seen.owner, seen.public, seen.comment) == (shared, OWNER, True, "shared")
+        assert guest.playlist(playlist).song_ids == [song]
+
+        owner.describe_playlist(playlist, comment="private again", public=False, name=plain)
+
+        assert playlist not in {p.id for p in guest.playlists()}
+        with pytest.raises(Refused):
+            guest.playlist(playlist)
+        assert next(p.name for p in owner.playlists() if p.id == playlist) == plain
     finally:
         owner.delete_playlist(playlist)
 

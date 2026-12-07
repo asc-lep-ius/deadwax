@@ -36,6 +36,7 @@ from deadwax.command import EXIT_FAILURE
 from deadwax.library import archive, banned
 from deadwax.sync import cli as sync_cli
 from deadwax.sync import deletion
+from deadwax.sync.audiobooks import AudiobookLibrary
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -336,6 +337,37 @@ def test_a_song_that_cannot_be_identified_is_left_in_delete(
     assert not archive_root(run).exists()
     assert run.server.entries(queue) == [VOICE_MEMO]
     assert caplog.text.count("voice memo — no MusicBrainz ID a manifest carries") == 1
+
+
+@pytest.mark.parametrize(
+    "isrc",
+    [None, TOMORROW_KEY],
+    ids=["untagged", "tagged with a manifest row's ISRC (#300)"],
+)
+def test_an_audiobook_part_in_delete_stays_and_is_named_as_one(
+    sync_run: SyncRun, caplog: pytest.LogCaptureFixture, isrc: str | None
+) -> None:
+    """#299: books cannot be deleted this way, and the report says so, once."""
+    watching = start_watching(sync_run, audiobooks=AudiobookLibrary())
+    run = watching.run
+    watching.pushed("a", row(TOMORROW_KEY))
+    watching.round(after=0)
+    before = run.commits()
+    on_disk = sorted(path for path in run.library.rglob("*") if path.is_file())
+
+    part = run.server.add_part("A. Writer/Made Up Book [0001]", "001 - Opening", isrc=isrc)
+    queue = run.server.create("Delete", [part])
+    watching.round()
+    watching.round(after=600)
+
+    assert run.commits() == before
+    assert not (run.root / banned.BANNED_NAME).exists()
+    assert sorted(path for path in run.library.rglob("*") if path.is_file()) == on_disk
+    assert not archive_root(run).exists()
+    assert run.server.entries(queue) == [part]
+    assert caplog.text.count(f"001 - Opening — {deletion.AUDIOBOOK_PART}") == 1
+    assert "audiobooks cannot be deleted through this playlist" in deletion.AUDIOBOOK_PART
+    assert deletion.UNIDENTIFIED not in caplog.text
 
 
 def test_one_unidentifiable_song_does_not_hold_up_the_others(watching: Watching) -> None:

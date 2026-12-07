@@ -37,6 +37,9 @@ SEGMENT_BYTES = 120
 _SEPARATORS = frozenset("/\\")
 #: Leading dots and the whitespace between them, so ". .x" cannot hide behind a space.
 _LEADING = re.compile(r"^[.\s]+")
+#: The UTC stamp ``request``'s ``/upload`` puts in front of a shared file's name
+#: (#295), and nothing else: it is when the file arrived, never part of a title.
+REQUEST_STAMP = re.compile(r"\A[0-9]{8}T[0-9]{6}Z-")
 
 
 class LayoutError(Exception):
@@ -59,12 +62,21 @@ def segment(text: str | None, room: int = SEGMENT_BYTES) -> str:
     return _cut(_LEADING.sub("", kept).rstrip(), room)
 
 
+def unstamped(name: str) -> str:
+    """An uploaded file's name without the stamp request put in front of it, if any.
+
+    What a book with no title of its own is named by. The manifest keeps the
+    stamped name as its source: that is the file's real name in the inbox.
+    """
+    return REQUEST_STAMP.sub("", name, count=1)
+
+
 def book_folder(book: Book, root: Path) -> Path:
     """The book's own folder, refused unless it resolves inside ``root``."""
     author = segment(book.author) or UNKNOWN_AUTHOR
     suffix = f" [{book.id[:CLASH_ID_LENGTH]}]"
     room = SEGMENT_BYTES - _size(suffix)
-    stem = book.source.name.rsplit(".", 1)[0]
+    stem = unstamped(book.source.name).rsplit(".", 1)[0]
     title = segment(book.title, room) or segment(stem, room) or book.id[:CLASH_ID_LENGTH]
     return _inside(root, f"{author}/{title}{suffix}")
 

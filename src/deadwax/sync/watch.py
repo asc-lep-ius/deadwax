@@ -41,6 +41,14 @@ stops the watch when the server is missing more than half of them at once. A
 round adopts after it has synced, so a playlist it adopts is watched from the
 next round.
 
+*A playlist of audiobook parts* (#299), such as a "to listen" list made in
+Tempus, is never adopted: it is named once at info level and not fetched again
+until its ``changed`` stamp moves, full rounds included. An empty playlist is
+not one. The audiobook library is listed afresh each pass that needs it, so a
+book narrated while the watch runs is recognised. Before its first pass does
+anything, the watch checks that library is not the music library, and stops
+if it is: see :func:`deadwax.sync.audiobooks.check_not_music`.
+
 *The delete queue* is emptied first, before any manifest is visited, so the
 round trips that follow push a deleted song out of every playlist that held
 it: see :mod:`deadwax.sync.deletion`. It is never adopted.
@@ -68,7 +76,7 @@ from typing import TYPE_CHECKING
 from deadwax.library.banned import BannedError
 from deadwax.snapshot import manifest
 from deadwax.snapshot.manifest import MANIFEST_SUFFIX, ManifestError
-from deadwax.sync import deletion, imports, lifecycle, runner, state
+from deadwax.sync import audiobooks, deletion, imports, lifecycle, runner, state
 from deadwax.sync.repository import RefusedError
 from deadwax.sync.rows import Library
 from deadwax.sync.runner import SyncError
@@ -80,6 +88,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Mapping, Sequence
     from pathlib import Path
 
+    from deadwax.sync.audiobooks import AudiobookLibrary, Parts
     from deadwax.sync.listening import Listening
     from deadwax.sync.repository import Repository
     from deadwax.sync.runner import Outcome
@@ -116,6 +125,9 @@ QUEUE = "delete queue"
 
 #: What a failure to read the scan status is logged under.
 SCAN = "scan status"
+
+#: What a failure to check the audiobook library at start is logged under.
+AUDIOBOOKS = "audiobook library"
 
 logger = logging.getLogger(__name__)
 
@@ -158,8 +170,14 @@ class Watch:
         scan_check: float = SCAN_CHECK_SECONDS,
         listening: Listening | None = None,
         delete_queue: deletion.Queue | None = None,
+        audiobooks: AudiobookLibrary | None = None,
     ) -> None:
         self._manifest_dir = manifest_dir
+        self._audiobooks = audiobooks
+        #: Whether the audiobook library has been checked not to be the music library.
+        self._library_checked = audiobooks is None
+        #: Playlists of audiobook parts, by ID: the ``changed`` stamp they were read at.
+        self._audiobook_playlists: dict[str, str | None] = {}
         self._queue = delete_queue
         #: What the last report on the queue said that lasts.
         self._queue_standing: tuple[str, ...] = ()
@@ -209,6 +227,7 @@ class Watch:
             state_dir=self._state_dir,
             library=Library(self._library_root),
             listening=self._listening,
+            audiobooks=self._audiobooks,
         )
         try:
             self._pass(context, stop)
@@ -226,6 +245,8 @@ class Watch:
         self._recover("", "Navidrome answers again")
         paths = sorted(self._manifest_dir.glob(f"*{MANIFEST_SUFFIX}"))
         lifecycle.check_not_lost(paths, playlists, self._server.user, self._state_dir)
+        if not self._check_library(context, paths):
+            return
         self._empty_queue(context)
         full = self._full_round()
         if full:
@@ -252,6 +273,51 @@ class Watch:
                 len(paths) - watched,
                 self._manifest_dir,
             )
+
+    def _check_library(self, context: runner.Context, paths: Sequence[Path]) -> bool:
+        """Whether the audiobook library has passed its check; raises if it is the music one.
+
+        Tried each pass until a listing answers, and nothing else is done
+        meanwhile: a check that passed on no listing would let the music
+        library's songs all read as parts once a later listing worked.
+        """
+        if self._library_checked or self._audiobooks is None:
+            return True
+        parts = context.audiobook_parts()
+        try:
+            if parts is None or parts.failed:
+                raise NavidromeError(parts.unknown if parts is not None else "not listed")
+            synced = self._synced_song_ids(context, paths)
+            measured = audiobooks.check_not_music(
+                self._audiobooks.name,
+                parts,
+                synced,
+                lambda song_id: context.catalogue().carries_identity(song_id),
+            )
+        except NavidromeError as exc:
+            self._fail(
+                AUDIOBOOKS,
+                f"could not check that the audiobook library {self._audiobooks.name!r} is not "
+                f"the music library: {exc}. Nothing is synced until it can be; trying every "
+                "round.",
+            )
+            return False
+        self._recover(AUDIOBOOKS, "the audiobook library is listed again")
+        logger.info("%s", measured)
+        self._library_checked = True
+        return True
+
+    def _synced_song_ids(self, context: runner.Context, paths: Sequence[Path]) -> set[str]:
+        """Every song in the playlists carrying a manifest's marker: one ``getPlaylist`` each."""
+        found: set[str] = set()
+        for path in paths:
+            try:
+                marked = context.marked(path.stem)
+            except SyncError:
+                continue
+            if marked is not None:
+                found.update(context.server.playlist(marked.id).song_ids)
+        return found
 
     def _empty_queue(self, context: runner.Context) -> None:
         """Delete every song in the delete queue, and say so when anything changed."""
@@ -525,6 +591,9 @@ class Watch:
         ]
         ids = {playlist.id for playlist in candidates}
         self._unadopted = {key: tried for key, tried in self._unadopted.items() if key in ids}
+        self._audiobook_playlists = {
+            key: changed for key, changed in self._audiobook_playlists.items() if key in ids
+        }
         if not candidates:
             return
         claimed = {
@@ -537,6 +606,9 @@ class Watch:
                 return
             last = self._unadopted.get(playlist.id)
             if playlist.id in claimed or (last and last[0] == playlist.changed and not full):
+                continue
+            known = self._audiobook_playlists
+            if playlist.id in known and known[playlist.id] == playlist.changed:
                 continue
             standing = self._adopt_one(playlist, context, last[1] if last else None)
             if standing is None:
@@ -567,9 +639,11 @@ class Watch:
     def _adopt_one(
         self, playlist: PlaylistSummary, context: runner.Context, reported: tuple[str, ...] | None
     ) -> tuple[str, ...] | None:
-        """Try to adopt one playlist. Returns ``None`` if it was, or what stands in its way.
+        """Try to adopt one playlist. Returns what stands in its way, or ``None``.
 
-        What stands is reported when it differs from ``reported``, last time's.
+        ``None`` when it was adopted, or is a playlist of audiobook parts, which
+        is never adopted and is remembered until its stamp moves. What stands is
+        reported when it differs from ``reported``, last time's.
         """
         about = f"adopting {playlist.id}"
         try:
@@ -584,6 +658,14 @@ class Watch:
             self._fail(about, str(exc))
             return ()
         self._failing.pop(about, None)
+        if outcome.unmapped and (parts := context.audiobook_parts()) is not None:
+            outcome = audiobooks.classify(outcome, parts)
+            if _all_parts(outcome, parts):
+                if playlist.id not in self._audiobook_playlists:
+                    logger.info("%s: a playlist of audiobook parts, not synced", playlist.name)
+                self._audiobook_playlists[playlist.id] = playlist.changed
+                return None
+        self._audiobook_playlists.pop(playlist.id, None)
         standing = None if outcome.adopted else _standing(outcome)
         if standing is not None and standing == reported:
             logger.debug("%r: still not adopted", playlist.name)
@@ -611,6 +693,11 @@ def _report_filling(slug: str, outcome: Outcome, rows: int) -> None:
         outcome.pushed,
         rows,
     )
+
+
+def _all_parts(outcome: Outcome, parts: Parts) -> bool:
+    """Whether a playlist that could not be adopted holds audiobook parts and nothing else."""
+    return bool(outcome.song_ids) and parts.ids.issuperset(outcome.song_ids or ())
 
 
 def _scan_change(last: ScanStatus | None, status: ScanStatus) -> str:
@@ -643,8 +730,12 @@ def _standing(outcome: Outcome) -> tuple[str, ...]:
     """What a round trip reports that can stay true round after round."""
     return (
         *(f"pending {reason}: {track.describe()}" for track, reason in outcome.pending),
-        *(f"unmapped {entry.position}: {entry.song.id}" for entry in outcome.unmapped),
+        *(
+            f"unmapped {entry.position}: {entry.song.id}{' (audiobook)' if entry.audiobook else ''}"
+            for entry in outcome.unmapped
+        ),
         *(f"unbuildable {entry.key}: {entry.reason}" for entry in outcome.unbuildable),
+        *(() if outcome.audiobooks_unknown is None else (outcome.audiobooks_unknown,)),
     )
 
 

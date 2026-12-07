@@ -26,7 +26,7 @@ import os
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from deadwax.narrate import checks, locks, manifest, textcache
+from deadwax.narrate import checks, layout, locks, manifest, textcache
 from deadwax.narrate.manifest import (
     CLASH_ID_LENGTH,
     OWNER,
@@ -186,7 +186,9 @@ def extract(
         voice=voice_for(extraction.language, environ),
         sections=sections,
     )
-    slug = manifest.choose_slug(store.directory, extraction.title or source.name, book_id)
+    slug = manifest.choose_slug(
+        store.directory, extraction.title or layout.unstamped(source.name), book_id
+    )
     body = f"{len(sections)} sections from {source.name}"
     if held is not None:
         body += f"; held: {held[0]}"
@@ -232,7 +234,7 @@ def dropped(
         versions=manifest.Versions(extractor=NOT_EXTRACTED, normaliser=NOT_EXTRACTED, engine=None),
         voice=None,
     )
-    slug = manifest.choose_slug(store.directory, title or source.name, book_id)
+    slug = manifest.choose_slug(store.directory, title or layout.unstamped(source.name), book_id)
 
     def new_book(current: Book | None) -> Book:
         if current is not None:

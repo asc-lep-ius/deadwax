@@ -61,6 +61,7 @@ from deadwax.lyrics.lrclib import (
     Song,
     askable,
 )
+from deadwax.lyrics.pace import TurnTimeout
 from deadwax.snapshot import manifest
 from deadwax.snapshot.manifest import ManifestError
 
@@ -86,8 +87,12 @@ class Asker(Protocol):
 
     def get(self, song: Song) -> Answer: ...
 
-    def turn(self) -> AbstractContextManager[Any]:
-        """The deployment's turn to ask LRCLIB, held across one song (#219)."""
+    def turn(self, within: float | None = None) -> AbstractContextManager[Any]:
+        """The deployment's turn to ask LRCLIB, held across one song (#219).
+
+        Waited for at most ``within`` seconds, else
+        :class:`~deadwax.lyrics.pace.TurnTimeout` (#279).
+        """
         ...
 
 
@@ -187,15 +192,18 @@ def land(
     client: Asker,
     fingerprint_cache: Path | None = None,
     asking: bool = True,
+    within: float | None = None,
     length_of: Callable[[Path], float | None] = file_length,
     now: Callable[[], datetime] = lambda: datetime.now(UTC),
 ) -> str:
     """Ask about one landed file and write it, as a pass would; what became of it, for the log.
 
     The song is asked with the row that landed it, at the file's own length,
-    unless the cache answers it freshly, a kept refusal says not yet or the
-    caller is resting (``asking`` false); what is kept is written either way,
-    as ``--write`` writes during a refusal.
+    unless the cache answers it freshly, a kept refusal says not yet, the
+    caller is resting (``asking`` false) or the deployment's turn is not
+    granted ``within`` seconds (#279); what is kept is written either way,
+    as ``--write`` writes during a refusal. A song not asked is kept as
+    nothing new, so it stays owed and the next pass asks it.
     Called by ``acquire --watch`` inside its download run, which already holds
     the library's YouTube lock that :func:`_write` takes, so it does not take
     it again. Raises :class:`LrclibError` when LRCLIB brought no answer, a
@@ -204,18 +212,18 @@ def land(
     song = _song(_Named(key, path, track), length_of)
     if song is None:
         return "not asked: its row or its length cannot be read"
-    kept, resting = cache.get(key), None
+    kept, unasked = cache.get(key), None
     if _owed(kept, song, now()):
         if not askable(song.duration):
             kept = _settle(_Named(key, path, track), song, cache, now)
         elif asking:
-            kept, resting = _ask_landed(key, song, cache, client, now)
+            kept, unasked = _ask_landed(key, song, cache, client, now, within)
     planned = writer.plan([(path, song.duration, kept)])
     writer.log_left(planned)
     written, _ = writer.write(planned.owed, fingerprint_cache)
     said = "nothing kept" if kept is None else f"LRCLIB's answer: {kept.answer.kind.value}"
-    if resting is not None:
-        said = f"{said}; not asked: LRCLIB refused a request and is not asked before {resting}"
+    if unasked is not None:
+        said = f"{said}; not asked: {unasked}"
     return f"{'lyrics written' if written.total() else 'no lyrics written'}; {said}"
 
 
@@ -253,26 +261,45 @@ def _settle(
 
 
 def _ask_landed(
-    key: str, song: Song, cache: LyricsCache, client: Asker, now: Callable[[], datetime]
+    key: str,
+    song: Song,
+    cache: LyricsCache,
+    client: Asker,
+    now: Callable[[], datetime],
+    within: float | None,
 ) -> tuple[Kept | None, str | None]:
-    """Ask about one song unless a kept refusal says not yet: what is kept, and until when not.
+    """Ask about one song unless a kept refusal or a held turn says not now: what is kept, why not.
 
     The refusal is read and recorded inside the deployment's turn, so a pass
     refused a moment ago has kept its refusal before this step may send (#219).
+    A turn another asker holds past ``within`` seconds sends and keeps nothing
+    (#279): the song stays owed. Only taking the turn waits; inside it, the
+    client's own turns are the same one, taken again without a wait.
     """
-    with client.turn():
-        refusal = cache.refusal()
-        if refusal is not None and now() < refusal.until:
-            return cache.get(key), when(refusal.until)
-        try:
-            answer = client.get(song)
-        except Refused as exc:
-            until = cache.refuse(now(), exc.retry_after).until
-            raise LrclibError(f"{exc}; LRCLIB is not asked before {when(until)}") from exc
-        if refusal is not None:
-            cache.clear_refusal(refusal)
-        cache.put(key, answer, song.duration, now())
-    return cache.get(key), None
+    try:
+        with client.turn(within):
+            unasked = _ask_in_turn(key, song, cache, client, now)
+    except TurnTimeout as exc:
+        unasked = f"{exc}; owed, and the next `deadwax lyrics --write` asks it and writes its lyric"
+    return cache.get(key), unasked
+
+
+def _ask_in_turn(
+    key: str, song: Song, cache: LyricsCache, client: Asker, now: Callable[[], datetime]
+) -> str | None:
+    """Ask about one song, the caller holding the turn; why it was not asked, or ``None``."""
+    refusal = cache.refusal()
+    if refusal is not None and now() < refusal.until:
+        return f"LRCLIB refused a request and is not asked before {when(refusal.until)}"
+    try:
+        answer = client.get(song)
+    except Refused as exc:
+        until = cache.refuse(now(), exc.retry_after).until
+        raise LrclibError(f"{exc}; LRCLIB is not asked before {when(until)}") from exc
+    if refusal is not None:
+        cache.clear_refusal(refusal)
+    cache.put(key, answer, song.duration, now())
+    return None
 
 
 def _ask(

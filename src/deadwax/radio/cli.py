@@ -48,6 +48,11 @@ LEFT_AS_THEY_WERE = "Nothing was changed on the server: every radio playlist was
 HOUR_VARIABLE = "RADIO_HOUR"
 DEFAULT_HOUR = 5
 
+#: Whether the owner's radio playlists are public, each named with the owner's
+#: login as a suffix (#282): ``yes`` or ``no``, and nothing else; unset is ``no``.
+PUBLIC_VARIABLE = "RADIO_PUBLIC"
+PUBLIC_VALUES = {"yes": True, "no": False}
+
 logger = logging.getLogger(__name__)
 
 
@@ -133,6 +138,42 @@ def radio_hour(values: dict[str, str]) -> int:
     return int(raw)
 
 
+def radio_public(values: Mapping[str, str], env_file: Path | None = None) -> bool:
+    """``RADIO_PUBLIC``: ``yes`` or ``no``, exactly; empty or unset is ``no``.
+
+    :raises Refused: it is anything else, such as ``true``, ``1`` or ``Yes``,
+        which would otherwise be read as one or the other by a guess.
+    """
+    raw = values.get(PUBLIC_VARIABLE, "").strip()
+    if not raw:
+        return False
+    if raw not in PUBLIC_VALUES:
+        raise Refused(
+            f"{PUBLIC_VARIABLE}={raw!r} is neither yes nor no: set it to yes or no, "
+            f"in lower case, in {env_file or home.env_file()} or the environment"
+        )
+    return PUBLIC_VALUES[raw]
+
+
+def said_public(public: bool, owner: str) -> str:
+    """What a build applies to the radio playlists it keeps, logged at start and at each build.
+
+    Of the kept lists only: a duplicate a build leaves untouched is named on its own.
+    """
+    from deadwax.radio.push import shown_name
+
+    if public:
+        return (
+            f"{PUBLIC_VARIABLE}=yes: the radio playlists a build keeps are made public, each "
+            f"named like {shown_name('radio-rediscover', owner, public=True)!r}, so every "
+            f"account on the server can see and play them. Set {PUBLIC_VARIABLE}=no to stop."
+        )
+    return (
+        f"{PUBLIC_VARIABLE}=no: the radio playlists a build keeps are made not public, "
+        f"with their plain names, so only {owner} sees them."
+    )
+
+
 def radio_day(moment: datetime, hour: int) -> date:
     """The radio day ``moment`` belongs to: its date, less ``hour`` hours.
 
@@ -155,6 +196,7 @@ def checked() -> Credentials:
 
     env_file = home.env_file()
     radio_hour(home.settings(env_file))
+    radio_public(home.settings(env_file))
     try:
         return load_credentials(env_file)
     except NavidromeError as exc:
@@ -172,13 +214,16 @@ def run(args: argparse.Namespace) -> int:
         return worked_out(args, library, None)
     try:
         credentials = checked()
-        hour = radio_hour(home.settings(home.env_file()))
+        settings = home.settings(home.env_file())
+        hour = radio_hour(settings)
+        public = radio_public(settings)
     except Refused as exc:
         logger.error("%s. Nothing was asked or built.", exc)
         return EXIT_FAILURE
     if args.watch:
         from deadwax.radio import watch
 
+        logger.info("%s", said_public(public, credentials.user))
         return watch.watch(
             lambda stop: once(args, library, credentials, hour, watched=True, stop=stop),
             args.state,
@@ -206,11 +251,20 @@ def once(
     from deadwax.radio import state
 
     try:
+        # Read afresh at each build, so a watch takes a change without a restart.
+        public = radio_public(home.settings(home.env_file()))
+    except Refused as exc:
+        logger.error("%s. This build asked nothing and built nothing. %s", exc, LEFT_AS_THEY_WERE)
+        return EXIT_FAILURE
+    logger.info("%s", said_public(public, credentials.user))
+    try:
         with state.building(args.state):
             # One reading of the clock dates the push and the settle alike: two,
             # either side of the hour, would settle a day the push never wrote.
             today = radio_day(clock(), hour)
-            code = worked_out(args, library, credentials, today, watched=watched, stop=stop)
+            code = worked_out(
+                args, library, credentials, today, watched=watched, stop=stop, public=public
+            )
             if watched and code == EXIT_OK and not (stop is not None and stop.is_set()):
                 return settled(args.state, today)
             return code
@@ -247,11 +301,13 @@ def worked_out(
     *,
     watched: bool = False,
     stop: threading.Event | None = None,
+    public: bool = False,
 ) -> int:
     """Work out the vibes and their lists, print them, and build them under ``--once``.
 
     ``today`` is the radio day a build is dated by; the dry run reads ``RADIO_HOUR`` here.
     A ``watched`` build prints no list: its songs' titles and artists stay out of the log.
+    ``public`` is ``RADIO_PUBLIC``, applied even by a build with nothing to go by.
     """
     from deadwax.library import banned, layout
     from deadwax.radio import vibes
@@ -259,7 +315,12 @@ def worked_out(
     from deadwax.resolve.cache import Cache, CacheError
     from deadwax.sync import listening
 
-    once = credentials is not None
+    def nothing(text: str) -> int:
+        if credentials is None:
+            say(text)
+            return EXIT_OK
+        return nothing_to_go_by_switched(args, credentials, text, public=public)
+
     try:
         bans = banned.load(args.banned)
     except banned.BannedError as exc:
@@ -269,32 +330,27 @@ def worked_out(
         plays = listening.read(args.plays).plays
     except listening.Unreadable as exc:
         if isinstance(exc.__cause__, FileNotFoundError):
-            nothing_to_go_by(
-                f"No listening to go by: there is no record of plays at {args.plays} yet.", once
+            return nothing(
+                f"No listening to go by: there is no record of plays at {args.plays} yet."
             )
-            return EXIT_OK
         logger.error("%s; it was left as it is", exc)
         return EXIT_FAILURE
     if not plays:
-        nothing_to_go_by(
-            f"No listening to go by: the record of plays at {args.plays} holds no plays.", once
+        return nothing(
+            f"No listening to go by: the record of plays at {args.plays} holds no plays."
         )
-        return EXIT_OK
     if not args.cache.is_file():
         # Never opened, so never created: a dry run leaves the home as it found it.
-        nothing_to_go_by(
-            f"No vibe can be named: there is no genre cache at {args.cache}. {RESOLVE_FIRST}", once
+        return nothing(
+            f"No vibe can be named: there is no genre cache at {args.cache}. {RESOLVE_FIRST}"
         )
-        return EXIT_OK
     try:
         with Cache.open_read_only(args.cache) as cache:
             if not cache.holds_genre_tables():
-                nothing_to_go_by(
+                return nothing(
                     f"No vibe can be named: the genre cache at {args.cache} holds no genre "
-                    f"names yet. {RESOLVE_FIRST}",
-                    once,
+                    f"names yet. {RESOLVE_FIRST}"
                 )
-                return EXIT_OK
             index = song_credits(args.manifest_dir)
             names = song_names(index, cache)
     except CacheError as exc:
@@ -303,8 +359,7 @@ def worked_out(
     kept = vibes.heard(plays, names, bans.keys)
     found = vibes.find(kept, names)
     if not found.named:
-        nothing_to_go_by(report(found, kept, [], index), once)
-        return EXIT_OK
+        return nothing(report(found, kept, [], index))
     try:
         today, builds = past_builds(args.state, today)
     except (Refused, StateError) as exc:
@@ -325,7 +380,17 @@ def worked_out(
             LEFT_AS_THEY_WERE,
         )
         return EXIT_FAILURE
-    return pushed(args, credentials, lists, index, found.newest, today, watched=watched, stop=stop)
+    return pushed(
+        args,
+        credentials,
+        lists,
+        index,
+        found.newest,
+        today,
+        watched=watched,
+        stop=stop,
+        public=public,
+    )
 
 
 def past_builds(state_path: Path, today: date | None = None) -> tuple[date, tuple[Build, ...]]:
@@ -344,13 +409,40 @@ def past_builds(state_path: Path, today: date | None = None) -> tuple[date, tupl
     return today, state.load(state_path).builds(today)
 
 
-def nothing_to_go_by(text: str, once: bool) -> None:
-    """Say why there is nothing to build from; under ``--once``, that the server was left alone.
+def nothing_to_go_by_switched(
+    args: argparse.Namespace, credentials: Credentials, text: str, *, public: bool
+) -> int:
+    """Say why there is nothing to build from, and apply ``RADIO_PUBLIC`` to the kept lists.
 
     Slots are emptied only by a build that named a vibe: plays that name none
-    say nothing about what the radio should hold, so the last build's lists stand.
+    say nothing about what the radio should hold, so the last build's lists
+    stand, songs and all. Whether they are public is the owner's switch, not
+    the plays', so it is applied to the marked playlists the state names (#282);
+    with none named, as on a new install, the server is never asked.
     """
-    say(f"{text}\n{LEFT_AS_THEY_WERE}" if once else text)
+    from deadwax.radio import push, state
+    from deadwax.snapshot.transport import UrllibTransport
+    from deadwax.sync.subsonic import NavidromeError, Subsonic
+
+    say(text)
+    try:
+        kept = state.load(args.state).playlists
+        changed = push.switched(Subsonic(credentials, UrllibTransport()), kept, public=public)
+    except (NavidromeError, state.StateError, OSError) as exc:
+        logger.error(
+            "The radio build could not make its playlists %s: %s",
+            "public" if public else "not public",
+            exc,
+        )
+        return EXIT_FAILURE
+    if not changed:
+        say(LEFT_AS_THEY_WERE)
+        return EXIT_OK
+    say(f"Every radio playlist's songs were left as they were; {PUBLIC_VARIABLE} changed these:")
+    for playlist in changed:
+        made = "made public" if playlist.public else "made not public"
+        say(f"  {playlist.was}: {made}, named {playlist.name}.")
+    return EXIT_OK
 
 
 def pushed(
@@ -363,6 +455,7 @@ def pushed(
     *,
     watched: bool = False,
     stop: threading.Event | None = None,
+    public: bool = False,
 ) -> int:
     """Build every made list's playlist in Navidrome, in ``today``'s entry, saying what each is.
 
@@ -391,6 +484,7 @@ def pushed(
             day=today,
             state_path=args.state,
             stop=stop,
+            public=public,
         )
     except push.Stopped as exc:
         told(exc.done, lists, watched)

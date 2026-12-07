@@ -9,7 +9,9 @@ from __future__ import annotations
 
 import json
 import re
+import tomllib
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from deadwax import links
 
@@ -48,6 +50,19 @@ def test_the_request_server_lives_in_the_sidecar_and_reads_its_socket_read_only(
     assert "network_mode: service:tailscale" in request
     assert "tailscale-socket:/var/run/tailscale:ro" in request
     assert "TS_SOCKET: /var/run/tailscale/tailscaled.sock" in service("tailscale")
+
+
+def test_the_request_server_mounts_the_inbox_and_nothing_else_of_the_books() -> None:
+    """#295: a book shared from the phone lands in narrate's inbox, and nowhere else."""
+    request = [line for line in service("request").splitlines() if not line.strip().startswith("#")]
+    books = [line for line in request if "/data/books" in line or "BOOKS_PATH" in line]
+    assert [line.strip() for line in books] == [
+        "- ${BOOKS_PATH:-./data/books}/inbox:/data/books/inbox",
+        "DEADWAX_AUDIOBOOK_INBOX: /data/books/inbox",
+    ]
+    # A service's environment replaces the anchor's: the home and the zone are repeated.
+    assert "      DEADWAX_HOME: /data/home" in request
+    assert "      TZ: ${TZ:-UTC}" in request
 
 
 def test_the_sidecar_serves_navidrome_and_the_request_loopback_and_never_funnels() -> None:
@@ -155,3 +170,19 @@ def test_the_phone_page_says_who_sets_the_tagged_phones_capability() -> None:
         assert said in prose, said
     assert "never asks for it" not in prose
     assert "set the capability yourself" not in prose
+
+
+def test_every_deadwax_service_runs_this_versions_published_image_or_builds_it() -> None:
+    """compose.yaml names the release's own GHCR tags, the ones release.yml's
+    images job pushes for each target, and keeps a build to fall back on."""
+    pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    version = pyproject["project"]["version"]
+    owner = (urlsplit(links.DOCS_URL).hostname or "").removesuffix(".github.io")
+    named = re.findall(r"^\s+image: (ghcr\.io/[^\s]+)$", "\n".join(CONFIG_LINES), re.MULTILINE)
+
+    assert sorted(named) == sorted(
+        f"ghcr.io/{owner}/deadwax:{version}{suffix}" for suffix in ("", "-books", "-books-cuda")
+    )
+    assert not re.search(r"^\s+image: deadwax:", "\n".join(CONFIG_LINES), re.MULTILINE)
+    for target in ("base", "books", "books-cuda"):
+        assert f"target: {target}" in COMPOSE
