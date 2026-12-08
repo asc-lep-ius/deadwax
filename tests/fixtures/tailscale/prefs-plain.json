@@ -1,0 +1,14 @@
+{
+  "ControlURL": "https://controlplane.tailscale.com",
+  "RouteAll": true,
+  "ExitNodeID": "",
+  "ExitNodeIP": "",
+  "InternalExitNodePrior": "",
+  "ExitNodeAllowLANAccess": false,
+  "WantRunning": true,
+  "Hostname": "box",
+  "AdvertiseRoutes": [
+    "0.0.0.0/0",
+    "::/0"
+  ]
+}

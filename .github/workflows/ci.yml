@@ -1,0 +1,44 @@
+# The gates on the public repository (#136). Development CI runs on the private
+# GitLab; this repeats its Python gates for every push and pull request here.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    name: gates (Python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    env:
+      UV_PYTHON: ${{ matrix.python }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+      # --frozen installs exactly the lock and checks nothing; the lock check
+      # below fails on a pyproject.toml edited without `uv lock`, offline, and
+      # every uv run is --frozen so none re-downloads the CUDA wheels (#275).
+      - run: uv sync --frozen
+      - run: uv lock --check --offline
+      - run: uv run --frozen ruff check .
+      - run: uv run --frozen ruff format --check .
+      - run: uv run --frozen pyright
+      - run: uv run --frozen pytest --tb=short -q
+      # An entry-point string is resolved only when it is first run.
+      - run: uv run --frozen deadwax --help

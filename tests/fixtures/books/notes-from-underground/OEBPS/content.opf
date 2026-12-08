@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<package xmlns:opf="http://www.idpf.org/2007/opf" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id" xml:lang="en">
+  <metadata>
+    <dc:rights>Public domain in the USA.</dc:rights>
+    <dc:identifier id="id">http://www.gutenberg.org/600</dc:identifier>
+    <dc:creator id="author_0">Fyodor Dostoyevsky</dc:creator>
+    <meta property="file-as" refines="#author_0">Dostoyevsky, Fyodor</meta>
+    <meta property="role" refines="#author_0" scheme="marc:relators">aut</meta>
+    <dc:contributor id="author_1">Constance Garnett</dc:contributor>
+    <meta property="file-as" refines="#author_1">Garnett, Constance</meta>
+    <meta property="role" refines="#author_1" scheme="marc:relators">trl</meta>
+    <dc:title>Notes from the Underground</dc:title>
+    <dc:language>en</dc:language>
+    <dc:subject>Political fiction</dc:subject>
+    <dc:subject>Russia -- History -- 1801-1917 -- Fiction</dc:subject>
+    <dc:subject>Russia -- Officials and employees -- Fiction</dc:subject>
+    <dc:date>1996-07-01</dc:date>
+    <meta property="dcterms:modified">2026-10-01T10:02:09Z</meta>
+    <dc:source>https://www.gutenberg.org/files/600/600-h/600-h.htm</dc:source>
+    <meta property="schema:accessMode">textual</meta>
+    <meta property="schema:accessibilityFeature">readingOrder</meta>
+    <meta property="schema:accessibilityHazard">none</meta>
+    <meta property="schema:accessModeSufficient">textual,visual</meta>
+    <meta property="schema:accessibilitySummary">This publication may not have complete alternative text descriptions.</meta>
+    <meta name="cover" content="id-8689133353291493840"/>
+  </metadata>
+  <manifest>
+    <!--Image: 1580 x 2366 size=258080 q=70-->
+    <item href="2255952361367965744_cover.jpg" id="id-8689133353291493840" media-type="image/jpeg" properties="cover-image"/>
+    <item href="pgepub.css" id="item1" media-type="text/css"/>
+    <item href="0.css" id="item2" media-type="text/css"/>
+    <item href="1.css" id="item3" media-type="text/css"/>
+    <!--Chunk: size=5503 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-0.htm.xhtml" id="pg-header" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=1088 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-1.htm.xhtml" id="item4" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=6503 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-2.htm.xhtml" id="item5" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=6965 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-3.htm.xhtml" id="item6" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=9023 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-4.htm.xhtml" id="item7" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=3712 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-5.htm.xhtml" id="item8" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=5641 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-6.htm.xhtml" id="item9" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=2914 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-7.htm.xhtml" id="item10" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=12201 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-8.htm.xhtml" id="item11" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=11168 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-9.htm.xhtml" id="item12" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=6768 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-10.htm.xhtml" id="item13" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=3590 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-11.htm.xhtml" id="item14" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=7372 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-12.htm.xhtml" id="item15" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=954 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-13.htm.xhtml" id="item16" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=26642 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-14.htm.xhtml" id="item17" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=9615 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-15.htm.xhtml" id="item18" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=20139 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-16.htm.xhtml" id="item19" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=20899 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-17.htm.xhtml" id="item20" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=9897 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-18.htm.xhtml" id="item21" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=22043 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-19.htm.xhtml" id="item22" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=16096 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-20.htm.xhtml" id="item23" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=21986 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-21.htm.xhtml" id="item24" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=14900 Split on div.chapter-->
+    <item href="5443182450650413017_600-h-22.htm.xhtml" id="item25" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=11449 Split on footer-->
+    <item href="5443182450650413017_600-h-23.htm.xhtml" id="item26" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=19618-->
+    <item href="5443182450650413017_600-h-24.htm.xhtml" id="pg-footer" media-type="application/xhtml+xml"/>
+    <item href="toc.xhtml" id="ncx" media-type="application/xhtml+xml" properties="nav"/>
+    <item href="toc.ncx" id="ncx2" media-type="application/x-dtbncx+xml"/>
+    <item href="wrap0000.xhtml" id="coverpage-wrapper" media-type="application/xhtml+xml" properties="svg"/>
+  </manifest>
+  <spine toc="ncx2">
+    <itemref idref="coverpage-wrapper"/>
+    <itemref idref="pg-header"/>
+    <itemref idref="item4"/>
+    <itemref idref="item5"/>
+    <itemref idref="item6"/>
+    <itemref idref="item7"/>
+    <itemref idref="item8"/>
+    <itemref idref="item9"/>
+    <itemref idref="item10"/>
+    <itemref idref="item11"/>
+    <itemref idref="item12"/>
+    <itemref idref="item13"/>
+    <itemref idref="item14"/>
+    <itemref idref="item15"/>
+    <itemref idref="item16"/>
+    <itemref idref="item17"/>
+    <itemref idref="item18"/>
+    <itemref idref="item19"/>
+    <itemref idref="item20"/>
+    <itemref idref="item21"/>
+    <itemref idref="item22"/>
+    <itemref idref="item23"/>
+    <itemref idref="item24"/>
+    <itemref idref="item25"/>
+    <itemref idref="item26"/>
+    <itemref idref="pg-footer"/>
+  </spine>
+</package>

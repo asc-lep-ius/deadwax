@@ -1,0 +1,12 @@
+[02:13:22 AM] DEBUG    MainThread - Archive: 0 urls            downloader.py:237
+[02:13:22 AM] DEBUG    MainThread - Downloader initialized     downloader.py:239
+[02:13:22 AM] INFO     MainThread - Processing query:              search.py:140
+                       https://music.youtube.com/watch?v=LoggedVid              
+                       eo|https://open.spotify.com/track/000000000              
+                       0000000000000                                            
+[02:13:22 AM] DEBUG    MainThread - Found 1 songs in 0 lists       search.py:361
+[02:13:22 AM] DEBUG    MainThread - Downloading 1 songs        downloader.py:286
+[02:13:25 AM] ERROR    MainThread - Error occurred while       downloader.py:497
+                       reinitializing song: 'uri'                               
+[02:13:25 AM] DEBUG    MainThread - Took 2 seconds            entry_point.py:182
+

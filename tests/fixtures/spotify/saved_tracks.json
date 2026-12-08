@@ -1,0 +1,69 @@
+{
+  "href": "https://api.spotify.com/v1/me/tracks?offset=0&limit=50",
+  "limit": 50,
+  "offset": 0,
+  "total": 2,
+  "next": null,
+  "items": [
+    {
+      "added_at": "2025-01-18T07:41:09Z",
+      "track": {
+        "id": "1TfqLAPs4K3s2rJMoCokcS",
+        "name": "Sweet Jane",
+        "duration_ms": 251000,
+        "is_local": false,
+        "type": "track",
+        "artists": [
+          {
+            "id": "22sLuJYcvZOSoLLRYev1s5",
+            "name": "The Velvet Underground"
+          }
+        ],
+        "album": {
+          "id": "5Q0Nhxo0l2bP3pNjpGJwV1",
+          "name": "Loaded",
+          "artists": [
+            {
+              "id": "22sLuJYcvZOSoLLRYev1s5",
+              "name": "The Velvet Underground"
+            }
+          ]
+        },
+        "external_ids": {
+          "isrc": "gb-ayE-06-01499"
+        },
+        "explicit": false
+      }
+    },
+    {
+      "added_at": "2025-02-02T12:00:00Z",
+      "track": {
+        "id": "4u7EnebtmKWzUH433cf5Qv",
+        "name": "Bohemian Rhapsody",
+        "duration_ms": 354000,
+        "is_local": false,
+        "type": "track",
+        "artists": [
+          {
+            "id": "1dfeR4HaWDbWqFHLkxsg1d",
+            "name": "Queen"
+          }
+        ],
+        "album": {
+          "id": "1GbtB4zTqAsyfZEsm1RZfx",
+          "name": "A Night at the Opera",
+          "artists": [
+            {
+              "id": "1dfeR4HaWDbWqFHLkxsg1d",
+              "name": "Queen"
+            }
+          ]
+        },
+        "external_ids": {
+          "isrc": "not-an-isrc"
+        },
+        "explicit": false
+      }
+    }
+  ]
+}

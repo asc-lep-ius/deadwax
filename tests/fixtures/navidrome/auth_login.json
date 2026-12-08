@@ -1,0 +1,11 @@
+{
+  "_synthesised": "Synthesised from the OpenSubsonic spec and Navidrome 0.64 source, not recorded: no Navidrome credentials existed when this was written. See README.md.",
+  "id": "0Us3rListener000000000",
+  "name": "listener",
+  "username": "listener",
+  "isAdmin": true,
+  "lastFMApiKey": "",
+  "subsonicSalt": "6b1f3a",
+  "subsonicToken": "0123456789abcdef0123456789abcdef",
+  "token": "eyJhbGciOiJIUzI1NiJ9.synthesised.signature"
+}

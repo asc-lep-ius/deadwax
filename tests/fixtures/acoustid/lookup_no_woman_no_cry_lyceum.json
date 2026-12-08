@@ -1,0 +1,1407 @@
+{
+ "results": [
+  {
+   "id": "0a144914-2fab-4bf1-b079-6010adbbc71c",
+   "recordings": [
+    {
+     "id": "5b6e1773-1a19-4c8e-8b96-e3bf16ec476e"
+    },
+    {
+     "artists": [
+      {
+       "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+       "name": "Bob Marley & The Wailers"
+      }
+     ],
+     "duration": 428.0,
+     "id": "75ece8f3-eada-4804-b651-5e4d1fc3f823",
+     "releasegroups": [
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley and The Wailers"
+        }
+       ],
+       "id": "e64c467f-ef01-3448-960e-4aade8d62144",
+       "secondarytypes": [
+        "Live"
+       ],
+       "title": "Live!",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "1a4c52cd-483a-347c-93f9-4d512767c7ba",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Legend: The Best of Bob Marley and The Wailers",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "1a2430a5-7028-3f8c-836e-96fb379b909a",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Meggido",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "8a909a07-4d60-3c6f-bcc7-10978ed407ad",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "One Love: The Very Best Of",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "4408e2cd-7603-3a89-bf7b-e70556786a54",
+       "title": "No Woman, No Cry",
+       "type": "Single"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "3e1d1d00-efaf-3361-929d-d49dc883a770",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Africa Unite: The Singles Collection",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+         "name": "Various Artists"
+        }
+       ],
+       "id": "41923451-ff73-407f-ab5f-8a712df4b6e0",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Best Live Albums",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "1f790385-eee1-46cf-97c5-11150d1be389",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "The Box Set",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "94fc63fd-3629-4d38-b64c-93a287e12ba7",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Les 50 Plus Belles Chansons",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "17bd4d37-6f9a-4248-9930-ddde2d8f5b35",
+       "secondarytypes": [
+        "Soundtrack"
+       ],
+       "title": "Marley: The Original Soundtrack",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "c82c33b7-64c9-4987-b1f4-1b467680e35e",
+       "title": "No Woman, No Cry (live at the Lyceum, London)",
+       "type": "Single"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "0ebfd5cc-c155-3394-a1d7-2eff8c5dbaae",
+       "secondarytypes": [
+        "Live"
+       ],
+       "title": "Live - The Collection",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "af8e2a79-fc05-4e29-8590-111a93300eeb",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "The Complete Collection: The Island Years",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "3b3dd6b7-e2a6-478e-8795-89266a5f6792",
+       "secondarytypes": [
+        "Compilation",
+        "Mixtape/Street"
+       ],
+       "title": "Best Of Bob Marley: Jamaica Excursion Edition",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "96da8a10-d499-39a4-b0dd-b6c4075718b3",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Preacherman",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "96b2515d-0649-3650-ab4e-3512d7b7ab75",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "18 Greatest Hits",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+         "name": "Various Artists"
+        }
+       ],
+       "id": "7fc5699d-322d-4770-b93d-3c3827c93862",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "70's & 80's Party Tracks",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "03170256-02c9-44c7-abad-e0ea3dd47c22",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Catch a Fire",
+       "type": "Album"
+      }
+     ],
+     "title": "No Woman, No Cry"
+    },
+    {
+     "artists": [
+      {
+       "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+       "name": "Bob Marley"
+      }
+     ],
+     "duration": 429.84,
+     "id": "f12b76ad-b78d-46e2-b218-39b7e5207e65",
+     "releasegroups": [
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley"
+        }
+       ],
+       "id": "07368902-3ed8-4d0a-9aa3-222f199e4edb",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Triple Best Of",
+       "type": "Album"
+      }
+     ],
+     "title": "No Woman No Cry (live)"
+    }
+   ],
+   "score": 0.97781515
+  },
+  {
+   "id": "7076d84e-9128-478b-9e1b-0566a7bb0fa0",
+   "recordings": [
+    {
+     "artists": [
+      {
+       "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+       "name": "Bob Marley & The Wailers"
+      }
+     ],
+     "duration": 430.266,
+     "id": "16207816-5403-4093-ad59-44d3799ffa26",
+     "releasegroups": [
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "cabf5fb7-7a1a-47a1-a909-203c222e67dc",
+       "secondarytypes": [
+        "Live"
+       ],
+       "title": "1978-07-07: Ahoy Club, Rotterdam, Netherlands",
+       "type": "Album"
+      }
+     ],
+     "title": "No Woman No Cry"
+    },
+    {
+     "artists": [
+      {
+       "id": "125ec42a-7229-4250-afc5-e057484327fe",
+       "name": "[unknown]"
+      }
+     ],
+     "duration": 430.0,
+     "id": "28f365fe-aa30-4e2b-9922-5b7d971960b8",
+     "releasegroups": [
+      {
+       "artists": [
+        {
+         "id": "125ec42a-7229-4250-afc5-e057484327fe",
+         "name": "[unknown]"
+        }
+       ],
+       "id": "d9b99307-3724-4133-9eda-ce558c03dd51",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Spielpläne 7/8",
+       "type": "Other"
+      }
+     ],
+     "title": "No woman no cry Bob Marley/Vincent Ford (Bob Marley & The Wailers) Island"
+    },
+    {
+     "artists": [
+      {
+       "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+       "name": "Bob Marley & The Wailers"
+      }
+     ],
+     "duration": 251.0,
+     "id": "2e6de09f-8de0-4817-83e4-e8f4d3ce19b4",
+     "releasegroups": [
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "1a4c52cd-483a-347c-93f9-4d512767c7ba",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Legend: The Best of Bob Marley and The Wailers",
+       "type": "Album"
+      }
+     ],
+     "title": "No Woman No Cry"
+    },
+    {
+     "artists": [
+      {
+       "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+       "name": "Bob Marley & The Wailers"
+      }
+     ],
+     "duration": 225.36,
+     "id": "3d2e2430-fd97-43a9-8704-7ffb9869f70e",
+     "releasegroups": [
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley"
+        }
+       ],
+       "id": "ca36b257-fb90-4833-8b54-1bb14e9e98d1",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Bob Marley",
+       "type": "Album"
+      }
+     ],
+     "title": "No Woman No Cry"
+    },
+    {
+     "artists": [
+      {
+       "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+       "name": "Bob Marley & The Wailers"
+      }
+     ],
+     "duration": 422.733,
+     "id": "5f92f7de-f6b4-4c52-9f87-e774a268e194",
+     "releasegroups": [
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "19bcffb6-af68-3299-aa3b-ca9da957477d",
+       "secondarytypes": [
+        "Live"
+       ],
+       "title": "Burnin (live)",
+       "type": "Album"
+      }
+     ],
+     "title": "No Woman, No Cry"
+    },
+    {
+     "artists": [
+      {
+       "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+       "name": "Bob Marley & The Wailers"
+      }
+     ],
+     "duration": 428.0,
+     "id": "75ece8f3-eada-4804-b651-5e4d1fc3f823",
+     "releasegroups": [
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley and The Wailers"
+        }
+       ],
+       "id": "e64c467f-ef01-3448-960e-4aade8d62144",
+       "secondarytypes": [
+        "Live"
+       ],
+       "title": "Live!",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "1a4c52cd-483a-347c-93f9-4d512767c7ba",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Legend: The Best of Bob Marley and The Wailers",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "1a2430a5-7028-3f8c-836e-96fb379b909a",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Meggido",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "8a909a07-4d60-3c6f-bcc7-10978ed407ad",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "One Love: The Very Best Of",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "4408e2cd-7603-3a89-bf7b-e70556786a54",
+       "title": "No Woman, No Cry",
+       "type": "Single"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "3e1d1d00-efaf-3361-929d-d49dc883a770",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Africa Unite: The Singles Collection",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+         "name": "Various Artists"
+        }
+       ],
+       "id": "41923451-ff73-407f-ab5f-8a712df4b6e0",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Best Live Albums",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "1f790385-eee1-46cf-97c5-11150d1be389",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "The Box Set",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "94fc63fd-3629-4d38-b64c-93a287e12ba7",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Les 50 Plus Belles Chansons",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "17bd4d37-6f9a-4248-9930-ddde2d8f5b35",
+       "secondarytypes": [
+        "Soundtrack"
+       ],
+       "title": "Marley: The Original Soundtrack",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "c82c33b7-64c9-4987-b1f4-1b467680e35e",
+       "title": "No Woman, No Cry (live at the Lyceum, London)",
+       "type": "Single"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "0ebfd5cc-c155-3394-a1d7-2eff8c5dbaae",
+       "secondarytypes": [
+        "Live"
+       ],
+       "title": "Live - The Collection",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "af8e2a79-fc05-4e29-8590-111a93300eeb",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "The Complete Collection: The Island Years",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "3b3dd6b7-e2a6-478e-8795-89266a5f6792",
+       "secondarytypes": [
+        "Compilation",
+        "Mixtape/Street"
+       ],
+       "title": "Best Of Bob Marley: Jamaica Excursion Edition",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "96da8a10-d499-39a4-b0dd-b6c4075718b3",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Preacherman",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "96b2515d-0649-3650-ab4e-3512d7b7ab75",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "18 Greatest Hits",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+         "name": "Various Artists"
+        }
+       ],
+       "id": "7fc5699d-322d-4770-b93d-3c3827c93862",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "70's & 80's Party Tracks",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "03170256-02c9-44c7-abad-e0ea3dd47c22",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Catch a Fire",
+       "type": "Album"
+      }
+     ],
+     "title": "No Woman, No Cry"
+    },
+    {
+     "artists": [
+      {
+       "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+       "name": "Bob Marley & The Wailers"
+      }
+     ],
+     "duration": 433.773,
+     "id": "a2faaabc-fa52-4914-8445-96289d5a4996",
+     "releasegroups": [
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "7e7d0cfd-6f20-3a84-9be4-9a851389d3d8",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Gold",
+       "type": "Album"
+      }
+     ],
+     "title": "No Woman No Cry"
+    },
+    {
+     "artists": [
+      {
+       "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+       "name": "Bob Marley & The Wailers"
+      }
+     ],
+     "duration": 430.0,
+     "id": "d694a389-ec2f-4bf9-8c1e-da4c4bf5dde7",
+     "releasegroups": [
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "c82c33b7-64c9-4987-b1f4-1b467680e35e",
+       "title": "No Woman, No Cry (live at the Lyceum, London)",
+       "type": "Single"
+      }
+     ],
+     "title": "No Woman, No Cry"
+    },
+    {
+     "artists": [
+      {
+       "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+       "name": "Bob Marley"
+      }
+     ],
+     "duration": 429.84,
+     "id": "f12b76ad-b78d-46e2-b218-39b7e5207e65",
+     "releasegroups": [
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley"
+        }
+       ],
+       "id": "07368902-3ed8-4d0a-9aa3-222f199e4edb",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Triple Best Of",
+       "type": "Album"
+      }
+     ],
+     "title": "No Woman No Cry (live)"
+    },
+    {
+     "artists": [
+      {
+       "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+       "name": "Bob Marley & The Wailers"
+      }
+     ],
+     "duration": 426.0,
+     "id": "f9965806-7b1d-46c8-82e2-e7cdd55e9562",
+     "releasegroups": [
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "e8cba17b-a951-33e8-8514-761ec3b91dd9",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Best Of",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+         "name": "Various Artists"
+        }
+       ],
+       "id": "589b1a5e-b053-4504-b7c8-614ed8769d10",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Songs 2: Von Folk bis Hip Hop",
+       "type": "Album"
+      }
+     ],
+     "title": "No Woman No Cry"
+    },
+    {
+     "artists": [
+      {
+       "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+       "name": "Bob Marley & The Wailers"
+      }
+     ],
+     "duration": 429.2,
+     "id": "fbe8240d-d681-48e7-a591-9b5ecec6550d",
+     "releasegroups": [
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "1a4c52cd-483a-347c-93f9-4d512767c7ba",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Legend: The Best of Bob Marley and The Wailers",
+       "type": "Album"
+      }
+     ],
+     "title": "No Woman No Cry (live)"
+    },
+    {
+     "artists": [
+      {
+       "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+       "name": "Bob Marley & The Wailers"
+      }
+     ],
+     "duration": 432.4,
+     "id": "fc6b9cfe-9b03-4dbb-a5b1-e4d0229a2ec8",
+     "releasegroups": [
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "dcedc070-3d24-3484-821d-5de0249538c1",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Songs of Freedom",
+       "type": "Album"
+      }
+     ],
+     "title": "No Woman, No Cry"
+    }
+   ],
+   "score": 0.9774855
+  },
+  {
+   "id": "6de11126-d279-4c13-8e7c-e8f2a9ef2283",
+   "recordings": [
+    {
+     "artists": [
+      {
+       "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+       "name": "Bob Marley & The Wailers"
+      }
+     ],
+     "duration": 428.0,
+     "id": "75ece8f3-eada-4804-b651-5e4d1fc3f823",
+     "releasegroups": [
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley and The Wailers"
+        }
+       ],
+       "id": "e64c467f-ef01-3448-960e-4aade8d62144",
+       "secondarytypes": [
+        "Live"
+       ],
+       "title": "Live!",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "1a4c52cd-483a-347c-93f9-4d512767c7ba",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Legend: The Best of Bob Marley and The Wailers",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "1a2430a5-7028-3f8c-836e-96fb379b909a",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Meggido",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "8a909a07-4d60-3c6f-bcc7-10978ed407ad",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "One Love: The Very Best Of",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "4408e2cd-7603-3a89-bf7b-e70556786a54",
+       "title": "No Woman, No Cry",
+       "type": "Single"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "3e1d1d00-efaf-3361-929d-d49dc883a770",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Africa Unite: The Singles Collection",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+         "name": "Various Artists"
+        }
+       ],
+       "id": "41923451-ff73-407f-ab5f-8a712df4b6e0",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Best Live Albums",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "1f790385-eee1-46cf-97c5-11150d1be389",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "The Box Set",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "94fc63fd-3629-4d38-b64c-93a287e12ba7",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Les 50 Plus Belles Chansons",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "17bd4d37-6f9a-4248-9930-ddde2d8f5b35",
+       "secondarytypes": [
+        "Soundtrack"
+       ],
+       "title": "Marley: The Original Soundtrack",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "c82c33b7-64c9-4987-b1f4-1b467680e35e",
+       "title": "No Woman, No Cry (live at the Lyceum, London)",
+       "type": "Single"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "0ebfd5cc-c155-3394-a1d7-2eff8c5dbaae",
+       "secondarytypes": [
+        "Live"
+       ],
+       "title": "Live - The Collection",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "af8e2a79-fc05-4e29-8590-111a93300eeb",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "The Complete Collection: The Island Years",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "3b3dd6b7-e2a6-478e-8795-89266a5f6792",
+       "secondarytypes": [
+        "Compilation",
+        "Mixtape/Street"
+       ],
+       "title": "Best Of Bob Marley: Jamaica Excursion Edition",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "96da8a10-d499-39a4-b0dd-b6c4075718b3",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Preacherman",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "96b2515d-0649-3650-ab4e-3512d7b7ab75",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "18 Greatest Hits",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+         "name": "Various Artists"
+        }
+       ],
+       "id": "7fc5699d-322d-4770-b93d-3c3827c93862",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "70's & 80's Party Tracks",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "03170256-02c9-44c7-abad-e0ea3dd47c22",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Catch a Fire",
+       "type": "Album"
+      }
+     ],
+     "title": "No Woman, No Cry"
+    }
+   ],
+   "score": 0.8301358
+  },
+  {
+   "id": "3ecf47ad-0644-4b66-bd08-bb33f1be4aa9",
+   "recordings": [
+    {
+     "artists": [
+      {
+       "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+       "name": "Bob Marley & The Wailers"
+      }
+     ],
+     "duration": 428.0,
+     "id": "75ece8f3-eada-4804-b651-5e4d1fc3f823",
+     "releasegroups": [
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley and The Wailers"
+        }
+       ],
+       "id": "e64c467f-ef01-3448-960e-4aade8d62144",
+       "secondarytypes": [
+        "Live"
+       ],
+       "title": "Live!",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "1a4c52cd-483a-347c-93f9-4d512767c7ba",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Legend: The Best of Bob Marley and The Wailers",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "1a2430a5-7028-3f8c-836e-96fb379b909a",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Meggido",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "8a909a07-4d60-3c6f-bcc7-10978ed407ad",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "One Love: The Very Best Of",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "4408e2cd-7603-3a89-bf7b-e70556786a54",
+       "title": "No Woman, No Cry",
+       "type": "Single"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "3e1d1d00-efaf-3361-929d-d49dc883a770",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Africa Unite: The Singles Collection",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+         "name": "Various Artists"
+        }
+       ],
+       "id": "41923451-ff73-407f-ab5f-8a712df4b6e0",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Best Live Albums",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "1f790385-eee1-46cf-97c5-11150d1be389",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "The Box Set",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "94fc63fd-3629-4d38-b64c-93a287e12ba7",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Les 50 Plus Belles Chansons",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "17bd4d37-6f9a-4248-9930-ddde2d8f5b35",
+       "secondarytypes": [
+        "Soundtrack"
+       ],
+       "title": "Marley: The Original Soundtrack",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "c82c33b7-64c9-4987-b1f4-1b467680e35e",
+       "title": "No Woman, No Cry (live at the Lyceum, London)",
+       "type": "Single"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "0ebfd5cc-c155-3394-a1d7-2eff8c5dbaae",
+       "secondarytypes": [
+        "Live"
+       ],
+       "title": "Live - The Collection",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "af8e2a79-fc05-4e29-8590-111a93300eeb",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "The Complete Collection: The Island Years",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "3b3dd6b7-e2a6-478e-8795-89266a5f6792",
+       "secondarytypes": [
+        "Compilation",
+        "Mixtape/Street"
+       ],
+       "title": "Best Of Bob Marley: Jamaica Excursion Edition",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "96da8a10-d499-39a4-b0dd-b6c4075718b3",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Preacherman",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "96b2515d-0649-3650-ab4e-3512d7b7ab75",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "18 Greatest Hits",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+         "name": "Various Artists"
+        }
+       ],
+       "id": "7fc5699d-322d-4770-b93d-3c3827c93862",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "70's & 80's Party Tracks",
+       "type": "Album"
+      },
+      {
+       "artists": [
+        {
+         "id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+         "name": "Bob Marley & The Wailers"
+        }
+       ],
+       "id": "03170256-02c9-44c7-abad-e0ea3dd47c22",
+       "secondarytypes": [
+        "Compilation"
+       ],
+       "title": "Catch a Fire",
+       "type": "Album"
+      }
+     ],
+     "title": "No Woman, No Cry"
+    }
+   ],
+   "score": 0.8301358
+  }
+ ],
+ "status": "ok"
+}

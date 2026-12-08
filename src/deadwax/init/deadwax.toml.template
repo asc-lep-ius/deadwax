@@ -1,0 +1,30 @@
+# Which parts of deadwax this install runs. Written by 'deadwax init'; edit by
+# hand if you like, then commit the change yourself.
+#
+# The playlist core -- manifests, snapshot from a CSV or a YouTube playlist,
+# resolve, render, library and sync -- is always on and has no switch here.
+# A switch left out of this table is on, except deezer, which is off.
+# 'deadwax doctor' checks what each switch that is on needs.
+
+[features]
+# request --serve: add songs and playlists from the phone, over Tailscale.
+phone = {phone}
+# acquire: fetch the audio from YouTube.
+download = {download}
+# snapshot's Spotify Web API path. The Exportify CSV import needs no switch.
+spotify-api = {spotify-api}
+# narrate: turn books into audiobooks.
+books = {books}
+# acquire --check-versions / --replace-versions, through AcoustID.
+versions = {versions}
+# request's search asks Deezer for ISRCs before MusicBrainz. Off unless you
+# turn it on: Deezer's developer terms (https://developers.deezer.com/termsofuse)
+# reserve its API to developers Deezer has expressly approved. Read them first.
+deezer = {deezer}
+# lyrics: ask LRCLIB (https://lrclib.net) for each song's lyrics, once a song,
+# and keep them in cache/lyrics.sqlite. LRCLIB needs no key or account.
+lyrics = {lyrics}
+# radio: work out the vibes of recent listening from the plays the sync
+# records, and the radio playlists they fill. For now it only prints them:
+# it asks nobody and writes nothing.
+radio = {radio}

@@ -1,0 +1,14 @@
+{
+  "ControlURL": "https://controlplane.tailscale.com",
+  "RouteAll": true,
+  "ExitNodeID": "nMullvad",
+  "ExitNodeIP": "",
+  "InternalExitNodePrior": "",
+  "ExitNodeAllowLANAccess": false,
+  "WantRunning": true,
+  "Hostname": "box",
+  "AdvertiseRoutes": [
+    "0.0.0.0/0",
+    "::/0"
+  ]
+}

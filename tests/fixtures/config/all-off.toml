@@ -1,0 +1,10 @@
+# Every switch off: the playlist core alone.
+[features]
+phone       = false
+download    = false
+spotify-api = false
+books       = false
+versions    = false
+deezer      = false
+lyrics      = false
+radio       = false

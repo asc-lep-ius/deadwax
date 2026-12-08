@@ -1,0 +1,129 @@
+{
+ "synthetic": "Synthetic: written in the shape of Deezer's public search, not recorded from it. The ids are invented and there is no rank; the hits, their order, ISRCs, titles, durations, artists and albums are the metadata the tests assert on.",
+ "typed": "bohemian rapsody queen",
+ "answer": {
+  "data": [
+   {
+    "id": 10001,
+    "title": "Bohemian Rhapsody (Live Aid)",
+    "isrc": "GBUM71805979",
+    "duration": 148,
+    "artist": {
+     "name": "Queen"
+    },
+    "album": {
+     "title": "Bohemian Rhapsody (The Original Soundtrack)"
+    }
+   },
+   {
+    "id": 10002,
+    "title": "Bohemian Rhapsody",
+    "isrc": "GBUM71029604",
+    "duration": 354,
+    "artist": {
+     "name": "Queen"
+    },
+    "album": {
+     "title": "Bohemian Rhapsody (The Original Soundtrack)"
+    }
+   },
+   {
+    "id": 10003,
+    "title": "Killer Queen",
+    "isrc": "GBUM71029606",
+    "duration": 182,
+    "artist": {
+     "name": "Queen"
+    },
+    "album": {
+     "title": "Bohemian Rhapsody (The Original Soundtrack)"
+    }
+   },
+   {
+    "id": 10004,
+    "title": "20th Century Fox Fanfare",
+    "isrc": "GBUM71805969",
+    "duration": 25,
+    "artist": {
+     "name": "Queen"
+    },
+    "album": {
+     "title": "Bohemian Rhapsody (The Original Soundtrack)"
+    }
+   },
+   {
+    "id": 10005,
+    "title": "Hammer To Fall (Live Aid)",
+    "isrc": "GBUM71805984",
+    "duration": 244,
+    "artist": {
+     "name": "Queen"
+    },
+    "album": {
+     "title": "Bohemian Rhapsody (The Original Soundtrack)"
+    }
+   },
+   {
+    "id": 10006,
+    "title": "I Want To Break Free",
+    "isrc": "GBUM71805978",
+    "duration": 223,
+    "artist": {
+     "name": "Queen"
+    },
+    "album": {
+     "title": "Bohemian Rhapsody (The Original Soundtrack)"
+    }
+   },
+   {
+    "id": 10007,
+    "title": "Keep Yourself Alive (Live At The Rainbow, London / March 1974)",
+    "isrc": "GBUM71805972",
+    "duration": 236,
+    "artist": {
+     "name": "Queen"
+    },
+    "album": {
+     "title": "Bohemian Rhapsody (The Original Soundtrack)"
+    }
+   },
+   {
+    "id": 10008,
+    "title": "Somebody To Love",
+    "isrc": "GBUM71029613",
+    "duration": 298,
+    "artist": {
+     "name": "Queen"
+    },
+    "album": {
+     "title": "Bohemian Rhapsody (The Original Soundtrack)"
+    }
+   },
+   {
+    "id": 10009,
+    "title": "Ay-Oh (Live Aid)",
+    "isrc": "GBUM71805981",
+    "duration": 41,
+    "artist": {
+     "name": "Queen"
+    },
+    "album": {
+     "title": "Bohemian Rhapsody (The Original Soundtrack)"
+    }
+   },
+   {
+    "id": 10010,
+    "title": "Radio Ga Ga (Live Aid)",
+    "isrc": "GBUM71805980",
+    "duration": 246,
+    "artist": {
+     "name": "Queen"
+    },
+    "album": {
+     "title": "Bohemian Rhapsody (The Original Soundtrack)"
+    }
+   }
+  ],
+  "total": 131
+ }
+}

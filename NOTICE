@@ -1,0 +1,427 @@
+deadwax — third-party notices
+=============================
+
+deadwax is free software, distributed under the GNU General Public License,
+version 3 or (at your option) any later version. The full licence text is in
+`LICENSE`.
+
+This file records every third-party component deadwax imports, invokes or
+downloads, and the licence each one is under. Python package licences were read
+from the metadata of the installed distributions (`importlib.metadata`) on
+2026-11-21; the versions are the ones `uv.lock` resolves. The external tools'
+licences were read from their upstream repositories and, where the tool is
+packaged, from the distribution's copyright file; *External tools* says which
+of them each image carries and which the entrypoint installs at first start.
+
+Python dependencies
+-------------------
+
+### Runtime
+
+| Package | Version | Licence |
+|---|---|---|
+| mutagen | 1.48.1 | GPL-2.0-or-later |
+
+mutagen is the only runtime dependency. Because it is GPL-2.0-or-later, a
+distributed combination of deadwax and mutagen is governed by the GPL; deadwax
+as a whole is under GPL-3.0-or-later, which GPL-2.0-or-later permits.
+
+### The `narrate` extra
+
+The narration extra is optional. It is imported only inside `narrate`'s code
+paths, so a core install never needs it.
+
+| Package | Version | Licence |
+|---|---|---|
+| sherpa-onnx | 1.13.8+cuda12.cudnn9.onnxruntime1.28.2 (Linux x86_64) | Apache-2.0; bundles ONNX Runtime 1.28.2 (MIT) |
+| nvidia-cudnn-cu12 | 9.1.0.70 | NVIDIA Proprietary Software |
+| nvidia-cuda-runtime-cu12 | 12.9.79 | LicenseRef-NVIDIA-Proprietary |
+| nvidia-cublas-cu12 | 12.9.3.13 | LicenseRef-NVIDIA-Proprietary |
+| nvidia-cufft-cu12 | 11.4.1.4 | LicenseRef-NVIDIA-Proprietary |
+| nvidia-curand-cu12 | 10.3.10.19 | NVIDIA Proprietary Software |
+| nvidia-cuda-nvrtc-cu12 | 12.9.86 | LicenseRef-NVIDIA-Proprietary |
+| nvidia-nvjitlink-cu12 | 12.9.86 (transitive) | LicenseRef-NVIDIA-Proprietary |
+| pdfplumber | 0.11.10 | MIT |
+| pypdf | 7.1.0 | BSD-3-Clause |
+
+pdfplumber's own requirements are distributed with it and are listed here too:
+
+| Package | Version | Licence |
+|---|---|---|
+| pdfminer.six | 20260107 | MIT |
+| Pillow | 13.0.0 | MIT-CMU |
+| pypdfium2 | 5.15.2 | BSD-3-Clause, Apache-2.0, dependency licenses (bundles PDFium and the libraries named in `pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/`) |
+| charset-normalizer | 3.5.2 | MIT |
+| cryptography | 50.0.2 | Apache-2.0 OR BSD-3-Clause |
+| cffi | 2.1.1 | MIT-0 |
+| pycparser | 3.12 | BSD-3-Clause |
+
+The NVIDIA wheels are redistributed by NVIDIA under its proprietary licence;
+their licence text is in each wheel's `.dist-info` directory:
+`License.txt` for nvidia-cudnn-cu12 and nvidia-curand-cu12 (for example
+`nvidia_cudnn_cu12-9.1.0.70.dist-info/License.txt`), and `licenses/` for the
+other five. The Linux x86_64
+build of sherpa-onnx is published by k2-fsa at
+<https://k2-fsa.github.io/sherpa/onnx/cuda.html>; its licence is the Apache
+License 2.0 in that distribution's `licenses/LICENSE`.
+
+External tools
+--------------
+
+deadwax runs these tools as external processes rather than importing them.
+Where each one comes from depends on how deadwax was installed, and falls in
+one of three groups.
+
+**The Python package** (`pip install deadwax-playlists`) ships no tool at all. For it,
+each tool's source is the upstream one named in its row.
+
+**In every image, redistributed.** The `base` image carries ffmpeg, git, fpcalc
+(Debian `libchromaprint-tools`) and qrencode, installed from Debian with the
+rest of the image's Debian packages, and uv and the tailscale CLI, copied from
+their publishers' own images. The `books` and `books-cuda` images add pandoc,
+Calibre, OCRmyPDF, Tesseract and Ghostscript, from Debian. For these, the
+upstream rows below are not the source. The corresponding source of every
+GPL, LGPL or AGPL package installed in the `base`, `books` and `books-cuda`
+targets is built by the Dockerfile's `sources` target into a source image.
+A release publishes it in the same GHCR repository as the images, under the
+tag `<version>-sources` (`0.1.0-sources` for the 0.1.0 images), and tags it
+before any image of that version. Each image names that tag in its
+`deadwax.sources` annotation and label. Before an image is pushed, the
+copyleft packages of every platform it is built for are checked against that
+source image's `SOURCES`, so the source image holds the source of each at the
+exact version installed. `SOURCES` in it lists every file:
+
+- `debian/` holds the Debian source packages, at the exact versions
+  installed, of every copyleft Debian package in the images -- these tools
+  among them, Ghostscript included -- and of each source package one of them
+  was built using. pandoc is a static Haskell build, so its source there also
+  includes the source packages of every Haskell library it links (texmath,
+  skylighting, citeproc and the rest of `libghc-pandoc-dev`'s dependencies),
+  at the versions Debian carries for it; the GHC compiler's own libraries are
+  left out as the compiler's.
+- `upstream/` holds the source of the copyleft code compiled into a Python
+  wheel: sherpa-onnx's extension (Apache-2.0) links espeak-ng
+  (GPL-3.0-or-later) through piper-phonemize, so it holds the sherpa-onnx
+  1.13.8 tag and the espeak-ng and piper-phonemize archives that tag's `cmake/`
+  pins, each at its SHA-256 (`docker/upstream-sources.tsv`).
+
+The other copyleft Python packages in the images (deadwax and mutagen) are
+pure Python, and their source is the `.py` files the image installs.
+`docker/check-sources.sh`, which CI runs against each image, fails when a
+copyleft package in it has no entry in that list. In an image, each Debian
+package's licence text is `/usr/share/doc/<package>/copyright`.
+
+**Installed by the entrypoint at first start, not redistributed.** No image
+carries yt-dlp, yt-dlp-ejs, deno or spotDL. `docker/entrypoint.sh` installs
+them, with their own requirements, into the home's `cache/tools/` at a
+service's first start: yt-dlp with yt-dlp-ejs and deno, which yt-dlp's
+documentation lists as its requirements, and spotDL. Each is fetched by the
+user's own container from its upstream -- PyPI, or deno's GitHub release -- at
+the version and SHA-256 `docker/tools.lock` pins, and an install whose hash
+does not match is refused. The lock pins yt-dlp twice: 2026.8.19 under
+`[yt-dlp]`, the one `acquire` and `request` run, and 2026.11.23 under
+`[spotdl]`, the one installed beside spotDL for spotDL's own use. Both carry
+yt-dlp-ejs 0.8.0.
+
+The pinning covers those installs only. With `DEADWAX_UPDATE_YTDLP=1`, which
+is the default in `compose.yaml`, a service then installs the latest
+`yt-dlp[default]` from PyPI over the `[yt-dlp]` pin, and that install is
+neither pinned nor hash-checked: the yt-dlp in use is whatever PyPI's latest
+was at that start, which the service's log (`docker compose logs`) names.
+Set it to `0` to run the pinned yt-dlp only.
+
+| Tool | Used for | Licence | Upstream source | Licence text |
+|---|---|---|---|---|
+| ffmpeg | encoding narration to Opus, loudness measurement; in every image | GPL-2.0-or-later for the default Debian/Ubuntu build (see below) | <https://ffmpeg.org> | `/usr/share/doc/ffmpeg/copyright`, <https://ffmpeg.org/legal.html> |
+| fpcalc (Chromaprint; Debian `libchromaprint-tools`) | fingerprinting library files to recognise duplicates; in every image | MIT, with LGPL-2.1-or-later parts (`src/avresample`); the binary links FFmpeg's libraries | <https://github.com/acoustid/chromaprint> | `/usr/share/doc/libchromaprint-tools/copyright`; `LICENSE.md` in that repository |
+| git | reading and committing manifests; in every image | GPL-2.0-only | <https://git-scm.com> | `/usr/share/doc/git/copyright`; `COPYING` in the repository |
+| qrencode | drawing the phone's pairing link as a QR code (`request --pair`, `src/deadwax/request/tailnet.py`); in every image | LGPL-2.1-or-later | <https://github.com/fukuchi/libqrencode> | `/usr/share/doc/qrencode/copyright`; `COPYING` in that repository |
+| tailscale (the CLI) | the only route into `request --serve` (`tailscale serve`); run by `request --pair` and `doctor`; in every image | BSD-3-Clause | <https://github.com/tailscale/tailscale> | `LICENSE` in that repository |
+| uv | installing the entrypoint's tools; in every image | MIT OR Apache-2.0 | <https://github.com/astral-sh/uv> | `LICENSE-MIT` and `LICENSE-APACHE` in that repository |
+| pandoc | reading documents; in the `books` images | GPL-2.0-or-later | <https://pandoc.org> | `/usr/share/doc/pandoc/copyright`; `COPYING.md` in the repository |
+| Calibre `ebook-convert` | reading ebooks; in the `books` images | GPL-3.0-only | <https://calibre-ebook.com> | `/usr/share/doc/calibre/copyright`; `LICENSE` in the repository |
+| ocrmypdf | adding a text layer to a scan; in the `books` images | MPL-2.0 | <https://ocrmypdf.readthedocs.io> | `/usr/share/doc/ocrmypdf/copyright`; `LICENSE` in the repository |
+| Tesseract | the OCR engine ocrmypdf drives; in the `books` images | Apache-2.0 | <https://github.com/tesseract-ocr/tesseract> | `/usr/share/doc/tesseract-ocr/copyright`; `LICENSE` in that repository |
+| Ghostscript | the PDF interpreter ocrmypdf drives; deadwax does not run it directly; in the `books` images | AGPL-3.0-or-later | <https://ghostscript.com> | `/usr/share/doc/ghostscript/copyright`; `LICENSE` in the repository |
+| yt-dlp | reading YouTube metadata and fetching audio; installed by the entrypoint, 2026.8.19 under `[yt-dlp]` and 2026.11.23 under `[spotdl]` | Unlicense | <https://github.com/yt-dlp/yt-dlp> | `LICENSE` in that repository |
+| yt-dlp-ejs | one of yt-dlp's documented requirements for YouTube; installed by the entrypoint with yt-dlp, 0.8.0 in both sections | Unlicense AND MIT AND ISC | <https://github.com/yt-dlp/ejs> | `LICENSE` in that repository |
+| deno | one of yt-dlp's documented requirements for YouTube; installed by the entrypoint, 2.9.8 under `[deno]` | MIT | <https://github.com/denoland/deno> | `LICENSE.md` in that repository |
+| spotDL | matching a Spotify track to YouTube and downloading it; installed by the entrypoint, 4.5.2 under `[spotdl]` | MIT | <https://github.com/spotDL/spotify-downloader> | `LICENSE` in that repository |
+
+The entrypoint's installs include these copyleft (GPL, LGPL or MPL) packages,
+each at the version `docker/tools.lock` pins in the section named. Their
+licences were read from the installed distributions at exactly those pins
+(each `*.dist-info`). Every other package in each section is under a
+permissive licence; `docker/tools.lock`, locked on 2026-11-28, lists them all.
+deno, the `[deno]` section's only entry, is MIT.
+
+| Section | Package | Version | Licence |
+|---|---|---|---|
+| `[yt-dlp]` | certifi | 2026.11.20 | MPL-2.0 |
+| `[yt-dlp]` | mutagen | 1.48.1 | GPL-2.0-or-later |
+| `[spotdl]` | certifi | 2026.11.20 | MPL-2.0 |
+| `[spotdl]` | mutagen | 1.48.1 | GPL-2.0-or-later |
+| `[spotdl]` | pykakasi | 2.3.0 | GPL-3.0-or-later |
+| `[spotdl]` | spotapi | 1.2.8 | GPL-3.0 (its `LICENSE`; its metadata declares none) |
+| `[spotdl]` | text-unidecode | 1.3 | Artistic License or GPL-2.0-or-later |
+| `[spotdl]` | Unidecode | 1.4.0 | GPL-2.0-or-later |
+
+ffmpeg's licence depends on how the binary was built. Debian and Ubuntu build
+the default `ffmpeg` binary with `--enable-gpl`, which makes it GPL-2.0-or-later
+(the Debian copyright file says the resulting binaries are "licensed under
+GPL v2+"), and Debian's extra libavcodec/libavfilter flavour links Apache-2.0
+libraries and is effectively GPL-3.0-or-later. A build configured without the
+GPL parts would instead be LGPL-2.1-or-later. The configuration is visible in
+`ffmpeg -version`, and the full text is in the copyright file named above.
+
+Narration models
+----------------
+
+The narration models are downloaded at run time into `cache/tts/` by
+`narrate/models.py`; they are not part of the Python package. Each is pinned to
+a SHA-256 there, and the archive is refused unless the download matches. Users
+still need to know what they are agreeing to, so both are listed here.
+
+### Kokoro v1.0
+
+- Archive: `kokoro-multi-lang-v1_0.tar.bz2`, fetched from
+  <https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2>
+- SHA-256: `60703707bc05ccd48d60e1eb723f38b07d6e474795a0b6a588d7220400e0f7a4`
+- Licence: Apache-2.0, as the archive's own `LICENSE`, for both the model and
+  the sherpa-onnx packaging.
+- Model card: <https://huggingface.co/hexgrad/Kokoro-82M>
+- The archive also ships `espeak-ng-data`, the espeak-ng pronunciation data,
+  which is **GPL-3.0-or-later**. Its source and licence text are at
+  <https://github.com/espeak-ng/espeak-ng> (`COPYING`).
+
+### Supertonic 3
+
+- Archive: `sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2`, fetched from
+  <https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2>
+- SHA-256: `82fa96f91c4ef8abaae3a14a3f4153facf88bed821d1f7331cec2700f432c427`
+- Model card: <https://huggingface.co/Supertone/supertonic-3>
+- Licence: **OpenRAIL-M** (BigScience Open RAIL-M License), which the model
+  card states governs the accompanying model. It carries binding use-based
+  restrictions, reproduced verbatim in the licence text below. Supertone's
+  sample code is MIT; the archive's bundled `LICENSE` file reads MIT
+  (Copyright (c) 2025 Supertone Inc.) and covers that sample material, while
+  the model card's OpenRAIL-M licence is the one that governs the model
+  weights the archive carries.
+- Copyright (c) 2026 Supertone Inc.
+
+The model card's licence is reproduced in full below, including Attachment A,
+the use restrictions that paragraph 5 makes binding on downstream users.
+
+Supertonic 3 model licence (OpenRAIL-M, verbatim)
+-------------------------------------------------
+
+BigScience Open RAIL-M License
+dated August 18, 2022
+
+Section I: PREAMBLE
+
+This Open RAIL-M License was created by BigScience, a collaborative open innovation project aimed at
+the responsible development and use of large multilingual datasets and Large Language Models
+(“LLMs”). While a similar license was originally designed for the BLOOM model, we decided to adapt it
+and create this license in order to propose a general open and responsible license applicable to other
+machine learning based AI models (e.g. multimodal generative models).
+In short, this license strives for both the open and responsible downstream use of the accompanying
+model. When it comes to the open character, we took inspiration from open source permissive licenses
+regarding the grant of IP rights. Referring to the downstream responsible use, we added use-based
+restrictions not permitting the use of the Model in very specific scenarios, in order for the licensor to be
+able to enforce the license in case potential misuses of the Model may occur. Even though downstream
+derivative versions of the model could be released under different licensing terms, the latter will always
+have to include - at minimum - the same use-based restrictions as the ones in the original license (this
+license).
+The development and use of artificial intelligence (“AI”), does not come without concerns. The world has
+witnessed how AI techniques may, in some instances, become risky for the public in general. These risks
+come in many forms, from racial discrimination to the misuse of sensitive information.
+BigScience believes in the intersection between open and responsible AI development; thus, this License
+aims to strike a balance between both in order to enable responsible open-science in the field of AI.
+This License governs the use of the model (and its derivatives) and is informed by the model card
+associated with the model.
+
+NOW THEREFORE, You and Licensor agree as follows:
+
+1. Definitions
+(a) "License" means the terms and conditions for use, reproduction, and Distribution as defined in
+this document.
+(b) “Data” means a collection of information and/or content extracted from the dataset used with the
+Model, including to train, pretrain, or otherwise evaluate the Model. The Data is not licensed under
+this License.
+(c)“Output” means the results of operating a Model as embodied in informational content resulting
+therefrom.
+(d)“Model” means any accompanying machine-learning based assemblies (including checkpoints),
+consisting of learnt weights, parameters (including optimizer states), corresponding to the model
+architecture as embodied in the Complementary Material, that have been trained or tuned, in whole or
+in part on the Data, using the Complementary Material.
+(e) “Derivatives of the Model” means all modifications to the Model, works based on the Model, or any
+other model which is created or initialized by transfer of patterns of the weights, parameters,
+activations or output of the Model, to the other model, in order to cause the other model to perform
+similarly to the Model, including - but not limited to - distillation methods entailing the use of
+intermediate data representations or methods based on the generation of synthetic data by the Model
+for training the other model.
+(f)“Complementary Material” means the accompanying source code and scripts used to define,
+run, load, benchmark or evaluate the Model, and used to prepare data for training or evaluation, if
+any. This includes any accompanying documentation, tutorials, examples, etc, if any.
+(g) “Distribution” means any transmission, reproduction, publication or other sharing of the Model or
+Derivatives of the Model to a third party, including providing the Model as a hosted service made
+available by electronic or other remote means - e.g. API-based or web access.
+(h) “Licensor” means the copyright owner or entity authorized by the copyright owner that is
+granting the License, including the persons or entities that may have rights in the Model and/or
+distributing the Model.
+(i) "You" (or "Your") means an individual or Legal Entity exercising permissions granted by this
+License and/or making use of the Model for whichever purpose and in any field of use, including
+usage of the Model in an end-use application - e.g. chatbot, translator, image generator.
+(j) “Third Parties” means individuals or legal entities that are not under common control with
+Licensor or You.
+(k) "Contribution" means any work of authorship, including the original version of the Model and
+any modifications or additions to that Model or Derivatives of the Model thereof, that is
+intentionally submitted to Licensor for inclusion in the Model by the copyright owner or by an
+individual or Legal Entity authorized to submit on behalf of the copyright owner. For the
+purposes of this definition,
+“submitted” means any form of electronic, verbal, or written
+communication sent to the Licensor or its representatives, including but not limited to
+communication on electronic mailing lists, source code control systems, and issue tracking
+systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and
+improving the Model, but excluding communication that is conspicuously marked or otherwise
+designated in writing by the copyright owner as "Not a Contribution."
+(l) "Contributor" means Licensor and any individual or Legal Entity on behalf of whom a
+Contribution has been received by Licensor and subsequently incorporated within the Model.
+
+
+Section II: INTELLECTUAL PROPERTY RIGHTS
+
+Both copyright and patent grants apply to the Model, Derivatives of the Model and Complementary
+Material. The Model and Derivatives of the Model are subject to additional terms as described in Section III.
+
+2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor
+hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare, publicly display, publicly perform, sublicense, and distribute the
+Complementary Material, the Model, and Derivatives of the Model.
+
+3. Grant of Patent License. Subject to the terms and conditions of this License and where and as
+applicable, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge,
+royalty-free, irrevocable (except as stated in this paragraph) patent license to make, have made, use, offer
+to sell, sell, import, and otherwise transfer the Model and the Complementary Material, where such
+license applies only to those patent claims licensable by such Contributor that are necessarily infringed by
+their Contribution(s) alone or by combination of their Contribution(s) with the Model to which such
+Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim
+or counterclaim in a lawsuit) alleging that the Model and/or Complementary Material or a Contribution
+incorporated within the Model and/or Complementary Material constitutes direct or contributory patent
+infringement, then any patent licenses granted to You under this License for the Model and/or Work shall
+terminate as of the date such litigation is asserted or filed.
+Section III: CONDITIONS OF USAGE, DISTRIBUTION AND REDISTRIBUTION
+
+4. Distribution and Redistribution. You may host for Third Party remote access purposes (e.g.
+software-as-a-service), reproduce and distribute copies of the Model or Derivatives of the Model thereof
+in any medium, with or without modifications, provided that You meet the following conditions:
+
+a. Use-based restrictions as referenced in paragraph 5 MUST be included as an enforceable provision
+by You in any type of legal agreement (e.g. a license) governing the use and/or distribution of the
+Model or Derivatives of the Model, and You shall give notice to subsequent users You Distribute to,
+that the Model or Derivatives of the Model are subject to paragraph 5. This provision does not apply
+to the use of Complementary Material.
+
+b. You must give any Third Party recipients of the Model or Derivatives of the Model a copy of this
+License;
+
+c. You must cause any modified files to carry prominent notices stating that You changed the files;
+
+d. You must retain all copyright, patent, trademark, and attribution notices excluding those notices
+that do not pertain to any part of the Model, Derivatives of the Model.
+You may add Your own copyright statement to Your modifications and may provide additional or
+different license terms and conditions - respecting paragraph 4.a.
+- for use, reproduction, or Distribution
+of Your modifications, or for any such Derivatives of the Model as a whole, provided Your use,
+reproduction, and Distribution of the Model otherwise complies with the conditions stated in this License.
+
+5. Use-based restrictions. The restrictions set forth in Attachment A are considered Use-based restrictions.
+Therefore You cannot use the Model and the Derivatives of the Model for the specified restricted uses. You
+may use the Model subject to this License, including only for lawful purposes and in accordance with the
+License. Use may include creating any content with, finetuning, updating, running, training, evaluating and/or
+reparametrizing the Model. You shall require all of Your users who use the Model or a Derivative of the Model
+to comply with the terms of this paragraph (paragraph 5).
+
+6. The Output You Generate. Except as set forth herein, Licensor claims no rights in the Output You
+generate using the Model. You are accountable for the Output you generate and its subsequent uses. No
+use of the output can contravene any provision as stated in the License.
+
+Section IV: OTHER PROVISIONS
+
+7. Updates and Runtime Restrictions. To the maximum extent permitted by law, Licensor reserves the
+right to restrict (remotely or otherwise) usage of the Model in violation of this License, update the Model
+through electronic means, or modify the Output of the Model based on updates. You shall undertake
+reasonable efforts to use the latest version of the Model.
+
+8. Trademarks and related. Nothing in this License permits You to make use of Licensors’ trademarks,
+trade names, logos or to otherwise suggest endorsement or misrepresent the relationship between the
+parties; and any rights not expressly granted herein are reserved by the Licensors.
+
+9. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides
+the Model and the Complementary Material (and each Contributor provides its Contributions) on an "AS
+IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied,
+including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT,
+MERCHANTABILITY , or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for
+determining the appropriateness of using or redistributing the Model, Derivatives of the Model, and the
+Complementary Material and assume any risks associated with Your exercise of permissions under this
+License.
+
+10. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence),
+contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or
+agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect,
+special, incidental, or consequential damages of any character arising as a result of this License or out of
+the use or inability to use the Model and the Complementary Material (including but not limited to
+damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other
+commercial damages or losses), even if such Contributor has been advised of the possibility of such
+damages.
+
+11. Accepting Warranty or Additional Liability. While redistributing the Model, Derivatives of the
+Model and the Complementary Material thereof, You may choose to offer, and charge a fee for, acceptance
+of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License.
+However, in accepting such obligations, You may act only on Your own behalf and on Your sole
+responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and
+hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor
+by reason of your accepting any such warranty or additional liability.
+
+12. If any provision of this License is held to be invalid, illegal or unenforceable, the remaining
+provisions shall be unaffected thereby and remain valid as if such provision had not been set forth herein.
+
+END OF TERMS AND CONDITIONS
+
+Attachment A
+
+Use Restrictions
+
+You agree not to use the Model or Derivatives of the Model:
+(a) In any way that violates any applicable national, federal, state, local or international law
+or regulation;
+(b) For the purpose of exploiting, harming or attempting to exploit or harm minors in any
+way;
+(c) To generate or disseminate verifiably false information and/or content with the purpose of
+harming others;
+(d) To generate or disseminate personal identifiable information that can be used to harm an
+individual;
+(e) To generate or disseminate information and/or content (e.g. images, code, posts, articles),
+and place the information and/or content in any context (e.g. bot generating tweets)
+without expressly and intelligibly disclaiming that the information and/or content is
+machine generated;
+(f) To defame, disparage or otherwise harass others;
+(g) To impersonate or attempt to impersonate (e.g. deepfakes) others without their consent;
+(h) For fully automated decision making that adversely impacts an individual’s legal rights or
+otherwise creates or modifies a binding, enforceable obligation;
+(i) For any use intended to or which has the effect of discriminating against or harming
+individuals or groups based on online or offline social behavior or known or predicted
+personal or personality characteristics;
+(j) To exploit any of the vulnerabilities of a specific group of persons based on their age,
+social, physical or mental characteristics, in order to materially distort the behavior of a
+person pertaining to that group in a manner that causes or is likely to cause that person or
+another person physical or psychological harm;
+(k) For any use intended to or which has the effect of discriminating against individuals or
+groups based on legally protected characteristics or categories;
+(l) To provide medical advice and medical results interpretation;
+(m) To generate or disseminate information for the purpose to be used for administration of
+justice, law enforcement, immigration or asylum processes, such as predicting an
+individual will commit fraud/crime commitment (e.g. by text profiling, drawing causal
+relationships between assertions made in documents, indiscriminate and
+arbitrarily-targeted use).
+

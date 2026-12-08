@@ -1,0 +1,36 @@
+name: Feature request
+description: Something deadwax could do for your playlists, your library or your books.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        deadwax is a playlist archive and manifest layer. Before you ask for a
+        new source, please read its sources policy: deadwax supports no site
+        dedicated to infringement, decrypts no DRM, and has no Spotify or
+        Deezer audio path. A request for any of those will be closed.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you are trying to do, and where deadwax falls short today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+      description: The behaviour you have in mind, as you would use it.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you have tried
+  - type: checkboxes
+    id: policy
+    attributes:
+      label: Sources policy
+      options:
+        - label: This request needs no DRM decryption, no Spotify or Deezer audio, and no site dedicated to infringement.
+          required: true

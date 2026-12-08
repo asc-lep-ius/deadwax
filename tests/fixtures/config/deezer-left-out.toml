@@ -1,0 +1,7 @@
+# Every switch but deezer, as the owner's deployment had before #160.
+[features]
+phone       = true
+download    = true
+spotify-api = true
+books       = true
+versions    = true

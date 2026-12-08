@@ -1,0 +1,28 @@
+{
+  "artist-credit": [
+    {
+      "artist": {
+        "name": "Massive Attack",
+        "type": "Group",
+        "disambiguation": "",
+        "id": "10adbe5e-a2c0-4bf3-8249-2b4cbf6e6ca8",
+        "country": "GB",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+        "sort-name": "Massive Attack"
+      },
+      "name": "Massive Attack",
+      "joinphrase": ""
+    }
+  ],
+  "disambiguation": "",
+  "id": "f3bba4cd-8018-468b-902e-bc8f029593e5",
+  "title": "Teardrop",
+  "length": 330026,
+  "video": false,
+  "isrcs": [
+    "GBAAA0600010",
+    "GBAAA9800322",
+    "GBUM71805233"
+  ],
+  "first-release-date": "1998-04-17"
+}

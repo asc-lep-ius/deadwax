@@ -1,0 +1,49 @@
+{
+  "href": "https://api.spotify.com/v1/me/playlists?offset=0&limit=50",
+  "limit": 50,
+  "next": null,
+  "offset": 0,
+  "total": 4,
+  "items": [
+    {
+      "id": "3cEYpjA9oz9GiPac4AsH4n",
+      "name": "Late Night",
+      "public": false,
+      "collaborative": false,
+      "snapshot_id": "MTQsNmYxZDRkNTVhYjk0",
+      "owner": {"id": "listener", "display_name": "Listener", "type": "user"},
+      "tracks": {"total": 3},
+      "type": "playlist"
+    },
+    {
+      "id": "1BxfuPKGuaTgP7aM0Bbdwr",
+      "name": "Odds and Ends",
+      "public": false,
+      "collaborative": false,
+      "snapshot_id": "MyxhNzA5ZDkzYTQ0MWQ0",
+      "owner": {"id": "listener", "display_name": "Listener", "type": "user"},
+      "tracks": {"total": 2},
+      "type": "playlist"
+    },
+    {
+      "id": "37i9dQZEVXcJZyENOWUFo7",
+      "name": "Discover Weekly",
+      "public": false,
+      "collaborative": false,
+      "snapshot_id": "MTY5OTk5OTk5OSwwMDAw",
+      "owner": {"id": "spotify", "display_name": "Spotify", "type": "user"},
+      "tracks": {"total": 30},
+      "type": "playlist"
+    },
+    {
+      "id": "5Rrf7mqe2YnMcOFOjBNQMz",
+      "name": "Kitchen Radio",
+      "public": true,
+      "collaborative": false,
+      "snapshot_id": "OCwxYjIzYzQ1ZDY3ODk",
+      "owner": {"id": "someone-else", "display_name": "A Friend", "type": "user"},
+      "tracks": {"total": 12},
+      "type": "playlist"
+    }
+  ]
+}

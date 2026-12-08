@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<package xmlns:opf="http://www.idpf.org/2007/opf" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id" xml:lang="de">
+  <metadata>
+    <dc:rights>Public domain in the USA.</dc:rights>
+    <dc:identifier id="id">http://www.gutenberg.org/22367</dc:identifier>
+    <dc:creator id="author_0">Franz Kafka</dc:creator>
+    <meta property="file-as" refines="#author_0">Kafka, Franz</meta>
+    <meta property="role" refines="#author_0" scheme="marc:relators">aut</meta>
+    <dc:title>Die Verwandlung</dc:title>
+    <dc:language>de</dc:language>
+    <dc:subject>Psychological fiction</dc:subject>
+    <dc:subject>Metamorphosis -- Fiction</dc:subject>
+    <dc:date>2007-08-21</dc:date>
+    <meta property="dcterms:modified">2026-11-09T14:37:48Z</meta>
+    <dc:source>https://www.gutenberg.org/files/22367/22367-h/22367-h.htm</dc:source>
+    <meta property="schema:accessMode">textual</meta>
+    <meta property="schema:accessibilityFeature">readingOrder</meta>
+    <meta property="schema:accessibilityHazard">none</meta>
+    <meta property="schema:accessModeSufficient">textual,visual</meta>
+    <meta property="schema:accessibilitySummary">This publication may not have complete alternative text descriptions.</meta>
+    <meta name="cover" content="id-6487811773496426312"/>
+  </metadata>
+  <manifest>
+    <!--Image: 338 x 600 size=36133 -->
+    <item href="4735715235334408757_title-page.jpg" id="id-6487811773496426312" media-type="image/jpeg" properties="cover-image"/>
+    <item href="pgepub.css" id="item1" media-type="text/css"/>
+    <item href="0.css" id="item2" media-type="text/css"/>
+    <item href="1.css" id="item3" media-type="text/css"/>
+    <!--Chunk: size=139407 Split on footer-->
+    <item href="380337140494991823_22367-h-0.htm.xhtml" id="pg-header" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=19607-->
+    <item href="380337140494991823_22367-h-1.htm.xhtml" id="pg-footer" media-type="application/xhtml+xml"/>
+    <item href="toc.xhtml" id="ncx" media-type="application/xhtml+xml" properties="nav"/>
+    <item href="toc.ncx" id="ncx2" media-type="application/x-dtbncx+xml"/>
+    <item href="wrap0000.xhtml" id="coverpage-wrapper" media-type="application/xhtml+xml" properties="svg"/>
+  </manifest>
+  <spine toc="ncx2">
+    <itemref idref="coverpage-wrapper"/>
+    <itemref idref="pg-header"/>
+    <itemref idref="pg-footer"/>
+  </spine>
+</package>

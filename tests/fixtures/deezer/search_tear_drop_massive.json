@@ -1,0 +1,129 @@
+{
+ "synthetic": "Synthetic: written in the shape of Deezer's public search, not recorded from it. The ids are invented and there is no rank; the hits, their order, ISRCs, titles, durations, artists and albums are the metadata the tests assert on.",
+ "typed": "tear drop massive",
+ "answer": {
+  "data": [
+   {
+    "id": 70001,
+    "title": "Teardrop",
+    "isrc": "GBAAA9800322",
+    "duration": 327,
+    "artist": {
+     "name": "Massive Attack"
+    },
+    "album": {
+     "title": "Mezzanine"
+    }
+   },
+   {
+    "id": 70002,
+    "title": "Teardrop (Mazaruni Dub One)",
+    "isrc": "GBUM71805032",
+    "duration": 365,
+    "artist": {
+     "name": "Massive Attack"
+    },
+    "album": {
+     "title": "Mezzanine (Deluxe)"
+    }
+   },
+   {
+    "id": 70003,
+    "title": "Teardrop (Live)",
+    "isrc": "UKDNQ1573968",
+    "duration": 323,
+    "artist": {
+     "name": "Massive Attack"
+    },
+    "album": {
+     "title": "Mezzanine Concert Broadcast (Live)"
+    }
+   },
+   {
+    "id": 70004,
+    "title": "Teardrop (Mad Professor Mazaruni Vocal Mix)",
+    "isrc": "GBAAA9800324",
+    "duration": 366,
+    "artist": {
+     "name": "Massive Attack"
+    },
+    "album": {
+     "title": "Mezzanine - The Remixes"
+    }
+   },
+   {
+    "id": 70005,
+    "title": "Teardrop (Underdog Vocal Mix #3)",
+    "isrc": "GB2DY2500019",
+    "duration": 545,
+    "artist": {
+     "name": "Massive Attack"
+    },
+    "album": {
+     "title": "Teardrop"
+    }
+   },
+   {
+    "id": 70006,
+    "title": "Teardrop (Scream Team Remix)",
+    "isrc": "GBAAA9800325",
+    "duration": 403,
+    "artist": {
+     "name": "Massive Attack"
+    },
+    "album": {
+     "title": "Teardrop"
+    }
+   },
+   {
+    "id": 70007,
+    "title": "Teardrop (Mad Professor Mazaruni Instrumental)",
+    "isrc": "GBAAA9800323",
+    "duration": 384,
+    "artist": {
+     "name": "Massive Attack"
+    },
+    "album": {
+     "title": "Teardrop"
+    }
+   },
+   {
+    "id": 70008,
+    "title": "Teardrop (Edit)",
+    "isrc": "GBAAA9800321",
+    "duration": 289,
+    "artist": {
+     "name": "Massive Attack"
+    },
+    "album": {
+     "title": "Teardrop"
+    }
+   },
+   {
+    "id": 70009,
+    "title": "Teardrop (Mazaruni Vocal Mix 2)",
+    "isrc": "GB2DY2500018",
+    "duration": 351,
+    "artist": {
+     "name": "Massive Attack"
+    },
+    "album": {
+     "title": "Teardrop"
+    }
+   },
+   {
+    "id": 70010,
+    "title": "Teardrop (Scream Team Remix)",
+    "isrc": "GBAAA9800325",
+    "duration": 403,
+    "artist": {
+     "name": "Massive Attack"
+    },
+    "album": {
+     "title": "Teardrop"
+    }
+   }
+  ],
+  "total": 12
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "isrc": "USSM18700123",
+  "recordings": [
+    {
+      "id": "f0c9e2b7-5d3a-4c81-9f6e-2a7b4d8c1e55",
+      "title": "Layla",
+      "length": 425000,
+      "video": false
+    },
+    {
+      "id": "3a8d1c40-6b29-4f7e-8d05-9c1b7e2a4f68",
+      "title": "Layla (remastered)",
+      "length": 425000,
+      "video": false
+    }
+  ]
+}

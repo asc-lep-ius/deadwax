@@ -1,0 +1,55 @@
+{
+  "_recorded": "Recorded 2026-10-06 from Navidrome 0.64.0 (1072e9f7), unauthenticated.",
+  "subsonic-response": {
+    "status": "ok",
+    "version": "1.16.1",
+    "type": "navidrome",
+    "serverVersion": "0.64.0 (1072e9f7)",
+    "openSubsonic": true,
+    "openSubsonicExtensions": [
+      {
+        "name": "transcodeOffset",
+        "versions": [
+          1
+        ]
+      },
+      {
+        "name": "formPost",
+        "versions": [
+          1
+        ]
+      },
+      {
+        "name": "songLyrics",
+        "versions": [
+          1,
+          2
+        ]
+      },
+      {
+        "name": "indexBasedQueue",
+        "versions": [
+          1
+        ]
+      },
+      {
+        "name": "transcoding",
+        "versions": [
+          1
+        ]
+      },
+      {
+        "name": "playbackReport",
+        "versions": [
+          1
+        ]
+      },
+      {
+        "name": "topSongsByArtistId",
+        "versions": [
+          1
+        ]
+      }
+    ]
+  }
+}

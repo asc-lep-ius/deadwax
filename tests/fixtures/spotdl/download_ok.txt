@@ -1,0 +1,12 @@
+                       lyrics providers: Genius, AzLyrics,                      
+                       MusixMatch                                               
+[06:06:38 PM] DEBUG    MainThread - Downloading Lowlander      downloader.py:716
+                       Kings - Lift the Rope Up using                           
+                       https://music.youtube.com/watch?v=Logge                  
+                       dVideo                                                   
+[06:06:40 PM] INFO     MainThread - Downloaded "Lowlander      downloader.py:890
+                       Kings - Lift the Rope Up":                               
+                       https://music.youtube.com/watch?v=Logge                  
+                       dVideo                                                   
+[06:06:40 PM] DEBUG    MainThread - Took 14 seconds           entry_point.py:182
+

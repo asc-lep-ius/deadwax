@@ -1,0 +1,1248 @@
+{
+  "created": "2026-10-06T22:43:23.183Z",
+  "count": 126,
+  "offset": 0,
+  "recordings": [
+    {
+      "id": "7095027c-95e9-4af8-a879-1ebd83217096",
+      "score": 100,
+      "title": "Teardrop",
+      "length": 278866,
+      "artist-credit": [
+        {
+          "name": "Massive Attack",
+          "joinphrase": "",
+          "artist": {
+            "id": "10adbe5e-a2c0-4bf3-8249-2b4cbf6e6ca8",
+            "name": "Massive Attack",
+            "sort-name": "Massive Attack"
+          }
+        }
+      ],
+      "first-release-date": "1998-07-06",
+      "isrcs": [
+        "GBAAA9800321"
+      ],
+      "releases": [
+        {
+          "id": "d20c8f7f-c313-496a-87bf-076f550d2173",
+          "title": "Now That's What I Call Music! 40",
+          "status": "Official",
+          "date": "1998-08-03",
+          "country": "GB"
+        },
+        {
+          "id": "f01963be-504f-4eb5-99f5-21a3f44d649f",
+          "title": "Now That’s What I Call Music! 40",
+          "status": "Official",
+          "date": "1998-08-03",
+          "country": "GB"
+        },
+        {
+          "id": "033b6e44-b33d-4335-82c4-f6eafbaf88e3",
+          "title": "The Best… Album in the World… Ever!",
+          "status": "Official",
+          "date": "1998-07-06",
+          "country": "GB"
+        }
+      ]
+    },
+    {
+      "id": "077611a6-3944-494b-b129-c77b8e074329",
+      "score": 100,
+      "title": "Teardrop",
+      "length": 291000,
+      "artist-credit": [
+        {
+          "name": "Massive Attack",
+          "joinphrase": "",
+          "artist": {
+            "id": "10adbe5e-a2c0-4bf3-8249-2b4cbf6e6ca8",
+            "name": "Massive Attack",
+            "sort-name": "Massive Attack"
+          }
+        }
+      ],
+      "first-release-date": "1998",
+      "isrcs": [
+        "GBAAA9800321"
+      ],
+      "releases": [
+        {
+          "id": "d8ec045b-ec99-4613-8d6a-2a34fbf871ad",
+          "title": "Pete Tong Classics",
+          "status": "Official",
+          "date": "2014-11-10",
+          "country": "GB"
+        },
+        {
+          "id": "c9a1b1d0-8542-44c5-829c-bf476c0297a8",
+          "title": "101 Dinner Party Songs",
+          "status": "Official",
+          "date": "2009-11-30",
+          "country": "GB"
+        },
+        {
+          "id": "c4d40e72-40a2-4eaf-a5e5-996a1e40d330",
+          "title": "Promo Only: Modern Rock Radio, May 1998",
+          "status": "Promotion",
+          "date": "1998",
+          "country": "US"
+        },
+        {
+          "id": "22f9c0df-2c07-483f-ba86-a9137dc76b6a",
+          "title": "The Songs",
+          "status": "Official",
+          "date": "2007-09-24",
+          "country": "GB"
+        },
+        {
+          "id": "e25818ac-77cf-4364-9f2f-15e1f2498dab",
+          "title": "101 Indie Classics",
+          "status": "Official",
+          "date": "2009-11-16",
+          "country": "GB"
+        },
+        {
+          "id": "0f1d46d9-94e3-4bbe-94ed-2199664aa4a8",
+          "title": "101 Indie Classics",
+          "status": "Official",
+          "date": "2009-11-16",
+          "country": "GB"
+        },
+        {
+          "id": "c4135d63-d385-498f-abaa-f8e380bc5d54",
+          "title": "The Ultimate Relaxation Album",
+          "status": "Official"
+        }
+      ]
+    },
+    {
+      "id": "f3bba4cd-8018-468b-902e-bc8f029593e5",
+      "score": 100,
+      "title": "Teardrop",
+      "length": 330026,
+      "artist-credit": [
+        {
+          "name": "Massive Attack",
+          "joinphrase": "",
+          "artist": {
+            "id": "10adbe5e-a2c0-4bf3-8249-2b4cbf6e6ca8",
+            "name": "Massive Attack",
+            "sort-name": "Massive Attack"
+          }
+        }
+      ],
+      "first-release-date": "1998-04-17",
+      "isrcs": [
+        "GBAAA0600010",
+        "GBUM71805233",
+        "GBAAA9800322"
+      ],
+      "releases": [
+        {
+          "id": "7969ec38-5d8f-4c3e-9e53-4de380f3739d",
+          "title": "Pure Music: The Complete Pure Music Collection",
+          "status": "Official",
+          "date": "2002",
+          "country": "BE"
+        },
+        {
+          "id": "5e124a08-15ee-4799-a07c-cdd9f150f474",
+          "title": "Collected",
+          "date": "2006",
+          "country": "CA"
+        },
+        {
+          "id": "4f08f261-bfe7-486a-b734-d081bf1624b4",
+          "title": "Triple J: Hottest 100, Volume 6",
+          "status": "Official",
+          "date": "1999-07-05",
+          "country": "AU"
+        },
+        {
+          "id": "0d33ef7a-1f5d-4365-b807-b412271b99c3",
+          "title": "Mezzanine",
+          "status": "Official",
+          "date": "1998-05-12",
+          "country": "US"
+        },
+        {
+          "id": "aca552aa-7329-4659-8281-d68de02d6e4f",
+          "title": "Mezzanine",
+          "status": "Official",
+          "date": "2019-08-23",
+          "country": "XE"
+        },
+        {
+          "id": "cd803089-60df-4c21-9134-17180021891c",
+          "title": "Mezzanine",
+          "status": "Official",
+          "date": "",
+          "country": "US"
+        },
+        {
+          "id": "e2c9d6ba-3cda-4c0f-9d89-ba26c8139f11",
+          "title": "Альтернативная музыка для вечеринки",
+          "status": "Withdrawn"
+        },
+        {
+          "id": "c72a5f14-d097-4652-ac41-9fc01f325001",
+          "title": "Radioactivity Volume 98-06",
+          "status": "Promotion",
+          "date": "1998-06",
+          "country": "AU"
+        },
+        {
+          "id": "dd3aae48-0219-4a81-82fe-066e16180cc1",
+          "title": "Digital Love",
+          "status": "Official",
+          "date": "2004-07-14",
+          "country": "JP"
+        },
+        {
+          "id": "92c3a33c-1583-4e29-bcb6-e2be345967d7",
+          "title": "Blue Lines / Protection / Mezzanine",
+          "status": "Official",
+          "date": "2002",
+          "country": "FR"
+        },
+        {
+          "id": "c388e976-d998-46fa-9121-580aa0502861",
+          "title": "Triple J: Hottest 100 of the Past 20 Years",
+          "status": "Bootleg",
+          "date": "2013",
+          "country": "AU"
+        },
+        {
+          "id": "3a88cd36-d998-44e4-b576-1c6fecfb4920",
+          "title": "100% Hits: Best of ’98",
+          "status": "Official",
+          "date": "1998",
+          "country": "AU"
+        },
+        {
+          "id": "5d6ebec4-227f-4904-b773-7a4976ecc745",
+          "title": "The Best of British",
+          "status": "Official",
+          "date": "2000",
+          "country": "AU"
+        },
+        {
+          "id": "e91502b9-8ff6-4346-9981-8938eea2ec4f",
+          "title": "Teardrop",
+          "status": "Official",
+          "date": "2025-06-04",
+          "country": "XW"
+        },
+        {
+          "id": "5fd4acd7-a5bf-4eaa-bb21-6ec494c73c84",
+          "title": "Chill Summer",
+          "status": "Official",
+          "date": "2021-07-30",
+          "country": "DZ"
+        },
+        {
+          "id": "84f4130a-9fe2-4262-a533-20e76369dd2d",
+          "title": "Collected",
+          "status": "Promotion",
+          "date": "2006-04-24",
+          "country": "XW"
+        },
+        {
+          "id": "4a245b69-4550-4a87-8a38-7d1b45ca2345",
+          "title": "Collected"
+        },
+        {
+          "id": "175702cc-39ad-49e6-95d3-db0484dd37dc",
+          "title": "Werbehits",
+          "status": "Official",
+          "date": "1999",
+          "country": "DE"
+        },
+        {
+          "id": "7e4c6724-234a-4470-baa2-12343963f0cd",
+          "title": "Ministry of Sound: Chilled Ibiza",
+          "status": "Bootleg",
+          "date": "2024",
+          "country": "XW"
+        },
+        {
+          "id": "209421b5-938c-4ce3-8185-c9fb2cdf8213",
+          "title": "Ibiza Sunset Anthems",
+          "status": "Official"
+        },
+        {
+          "id": "ed85d34e-675c-4f96-8631-64489c7dd734",
+          "title": "Indie Chillout",
+          "status": "Official"
+        },
+        {
+          "id": "22b75234-c48c-4bdf-bcda-a57328757641",
+          "title": "Mezzanine",
+          "status": "Official",
+          "date": "1998-04-20",
+          "country": "AR"
+        },
+        {
+          "id": "5f7035c6-dbb1-4de6-acbe-23e27de6026f",
+          "title": "Triple J: Hottest 100, 20 Years of Triple J’s Hottest 100",
+          "status": "Official",
+          "date": "2013-07-19",
+          "country": "AU"
+        },
+        {
+          "id": "055ab385-074c-466a-abc0-f34dfe051612",
+          "title": "House M.D. - Original Television Soundtrack",
+          "status": "Official",
+          "date": "2007",
+          "country": "XE"
+        },
+        {
+          "id": "2fa63133-a4c9-3f41-8deb-162189de83ff",
+          "title": "Mezzanine",
+          "status": "Official",
+          "date": "1998-04-17",
+          "country": "AU"
+        },
+        {
+          "id": "ba0a9122-b99f-4d65-b832-322f7deb36f5",
+          "title": "Kink FM Presents Going Underground",
+          "status": "Official",
+          "date": "1998",
+          "country": "BE"
+        },
+        {
+          "id": "ec83bfae-bd38-4261-8d53-61e1be37662c",
+          "title": "The Suggs Selection",
+          "status": "Official",
+          "date": "",
+          "country": "GB"
+        },
+        {
+          "id": "b480a7d3-6930-403e-a641-f7f9f7fb1246",
+          "title": "Collected",
+          "status": "Official",
+          "date": "2006",
+          "country": "XE"
+        },
+        {
+          "id": "8a2bc798-42d0-452b-9269-e842c389a81d",
+          "title": "Sunday Morning",
+          "status": "Official",
+          "date": "2008",
+          "country": "AU"
+        },
+        {
+          "id": "6e239af7-904b-44a8-b482-b507bd3c063b",
+          "title": "Les 30 ans des Inrockuptibles",
+          "status": "Official",
+          "date": "2016-10",
+          "country": "FR"
+        },
+        {
+          "id": "18fdfbdd-7c94-42bd-ad75-b2daa1d2982b",
+          "title": "Les 30 ans des Inrockuptibles",
+          "status": "Official",
+          "date": "2016-10-21",
+          "country": "FR"
+        },
+        {
+          "id": "4447a8b7-439c-434e-9937-34231d4eb7cd",
+          "title": "Collected",
+          "status": "Official",
+          "date": "2006-03-23",
+          "country": "JP"
+        },
+        {
+          "id": "850e5871-7bde-424b-9ac8-4811ed548dfc",
+          "title": "Collected",
+          "status": "Official",
+          "date": "2006",
+          "country": "AU"
+        },
+        {
+          "id": "d6b1e5f3-0404-34bf-b89b-910e88da2c89",
+          "title": "Collected",
+          "status": "Official",
+          "date": "2006-03-27",
+          "country": "GB"
+        },
+        {
+          "id": "b3d37069-ff8b-37bb-b745-20e4b7189bab",
+          "title": "Collected",
+          "status": "Official",
+          "date": "2006-04-04",
+          "country": "US"
+        },
+        {
+          "id": "c9e3f320-3604-457f-8854-7af15d784de3",
+          "title": "Collected",
+          "status": "Official",
+          "date": "2006-03-27",
+          "country": "GB"
+        },
+        {
+          "id": "8fb32a46-846a-439a-a995-9443f0588d9f",
+          "title": "Bite Size",
+          "status": "Official",
+          "date": "2006-12-25",
+          "country": "GB"
+        },
+        {
+          "id": "bc5d83b1-c962-4b9f-8803-8c50545ba71c",
+          "title": "Collected",
+          "status": "Official",
+          "date": "2006-03-27",
+          "country": "GB"
+        },
+        {
+          "id": "a509e3fb-3779-4538-aa44-2f3573276752",
+          "title": "Lulz: A corruption of LOL #VI: Bawwwww",
+          "status": "Bootleg",
+          "date": "2009",
+          "country": "XW"
+        },
+        {
+          "id": "648cab02-3384-4c9c-8582-ce0a544e6f3b",
+          "title": "MTV Most Wanted",
+          "status": "Official",
+          "date": "1998",
+          "country": "AU"
+        },
+        {
+          "id": "a6180d94-a4d7-4d47-b7f8-1227fbcaeb6c",
+          "title": "Suggs Selection",
+          "status": "Official",
+          "date": "2014-06-02",
+          "country": "GB"
+        },
+        {
+          "id": "3d08afe7-3700-4317-b257-b95edd2821ff",
+          "title": "Collected",
+          "status": "Official",
+          "date": "2006",
+          "country": "XE"
+        },
+        {
+          "id": "c590f476-6ec7-485e-8f8e-06e3436dacc1",
+          "title": "Keinijg #5",
+          "status": "Official",
+          "date": "1998",
+          "country": "BE"
+        },
+        {
+          "id": "ece2dfa3-c9cc-451c-86b9-a92bcc28c92f",
+          "title": "Collected",
+          "status": "Official",
+          "date": "",
+          "country": "XE"
+        },
+        {
+          "id": "377288c1-62b4-4d06-ab88-afe6e109536f",
+          "title": "Collected",
+          "status": "Official",
+          "date": "2006",
+          "country": "US"
+        },
+        {
+          "id": "b52ae737-d87d-4dbd-b6b0-260198d5de61",
+          "title": "Lazy Sunday 2",
+          "status": "Official",
+          "date": "2001",
+          "country": "NZ"
+        },
+        {
+          "id": "8c3434e9-6138-4232-a6e7-f9abfd925527",
+          "title": "Chillout Music From SIA Café",
+          "status": "Official",
+          "date": "2005",
+          "country": "PL"
+        },
+        {
+          "id": "fb5b02dc-aba2-4b15-b119-0a95322d0e99",
+          "title": "Academy 15th Anniversary",
+          "status": "Official",
+          "date": "2000",
+          "country": "GB"
+        },
+        {
+          "id": "652db198-8081-4125-8a7b-7d9c201a049a",
+          "title": "Music of the Millenium",
+          "status": "Official"
+        },
+        {
+          "id": "e6019b8b-dc3b-4106-b3e7-6d49cb1d6b28",
+          "title": "Collected",
+          "status": "Official",
+          "date": "2006-04-24",
+          "country": "MX"
+        },
+        {
+          "id": "3b6ca2a6-3f25-4d38-b7f7-819f335457a1",
+          "title": "Mezzanine",
+          "status": "Official",
+          "date": "2004",
+          "country": "XE"
+        },
+        {
+          "id": "75a5b34f-4f29-4b29-9424-7e9ab7e2057a",
+          "title": "Triple J: Hottest 100 of All Time",
+          "status": "Official",
+          "date": "2009-08-25",
+          "country": "AU"
+        },
+        {
+          "id": "990336df-7885-4195-aa3b-785496bc4e27",
+          "title": "The Best Ever Chillout Mix",
+          "status": "Official",
+          "date": "2001-06-07",
+          "country": "AU"
+        },
+        {
+          "id": "93922cf2-fb65-46cd-a9ba-44934cd84cfd",
+          "title": "House M.D.: Original Television Soundtrack",
+          "status": "Official",
+          "date": "2007-09-18",
+          "country": "US"
+        },
+        {
+          "id": "9b36f299-84ef-4107-910b-064d78115075",
+          "title": "House M.D.",
+          "status": "Official"
+        },
+        {
+          "id": "b592fdf5-cf8d-4910-abf9-25ee4b923123",
+          "title": "Mezzanine",
+          "status": "Official",
+          "date": "2014",
+          "country": "GB"
+        },
+        {
+          "id": "2c757202-c100-4718-8f51-925a7bdae6f6",
+          "title": "Sex Tape : 50 chansons pour le sexe",
+          "status": "Official",
+          "date": "2009-07-13",
+          "country": "FR"
+        },
+        {
+          "id": "18036da8-af1b-49e2-9567-8b292117cf73",
+          "title": "The Box Presents... Your Favorite Dance Music Vol. 7 - 98",
+          "status": "Bootleg",
+          "date": "1998",
+          "country": "NL"
+        },
+        {
+          "id": "6430e334-839b-4bc8-b6ba-6dd04e443ef9",
+          "title": "Siglo 21 2.0",
+          "status": "Official",
+          "date": "1999",
+          "country": "ES"
+        },
+        {
+          "id": "2130a763-a5b7-4452-b695-008e4a15d0b3",
+          "title": "Mezzanine",
+          "status": "Official",
+          "date": "1998",
+          "country": "CA"
+        },
+        {
+          "id": "2e994708-1098-4dcb-ad54-a830de2e3051",
+          "title": "Mezzanine",
+          "status": "Official",
+          "date": "1998-04-20",
+          "country": "XE"
+        },
+        {
+          "id": "a83ce336-27a9-4183-807e-cb4b47ec54ed",
+          "title": "Mezzanine",
+          "status": "Official"
+        },
+        {
+          "id": "e656c0f6-69c2-4482-a0ce-253428e53820",
+          "title": "Alternative Moments",
+          "status": "Official",
+          "date": "2001-02-12",
+          "country": "DE"
+        },
+        {
+          "id": "f52f5b91-773e-43cc-b15f-f5f53eddaa30",
+          "title": "Mezzanine",
+          "status": "Official",
+          "date": "2019-08-23",
+          "country": "XW"
+        },
+        {
+          "id": "528a0ff7-6225-44ac-a138-c96ac03fe2ce",
+          "title": "Q: 1998: Best: The Best Tracks From the Best Albums of 1998",
+          "status": "Promotion",
+          "date": "1998",
+          "country": "GB"
+        },
+        {
+          "id": "86c16b08-2107-4cf3-b27a-11295474bce7",
+          "title": "Knuffelrock 16",
+          "status": "Official",
+          "date": "2004",
+          "country": "BE"
+        },
+        {
+          "id": "824dd3e7-e0e6-4be6-8d55-74b4c0140f97",
+          "title": "Singles Collection",
+          "status": "Official",
+          "date": "2003-03-03",
+          "country": "XW"
+        },
+        {
+          "id": "5cfdc382-95b5-4dc2-9d55-43e5085d380d",
+          "title": "Mezzanine",
+          "status": "Official",
+          "date": "1998",
+          "country": "PL"
+        },
+        {
+          "id": "b6d2d5c1-df75-4003-856d-6e01dcd43358",
+          "title": "Teardrop",
+          "status": "Official"
+        },
+        {
+          "id": "467fb2d0-2c5e-4d5c-957f-456192e66a0e",
+          "title": "Teardrop",
+          "status": "Official",
+          "date": "1998-04-21",
+          "country": "US"
+        },
+        {
+          "id": "1b1f6344-da25-365f-9ae4-edefa8659bed",
+          "title": "Teardrop",
+          "status": "Official",
+          "date": "1998",
+          "country": "XE"
+        },
+        {
+          "id": "510be30b-d2b1-417f-9298-8e64d654330d",
+          "title": "Tear Drop",
+          "status": "Official",
+          "date": "1998-04-27",
+          "country": "GB"
+        },
+        {
+          "id": "0f28ee6c-c7aa-4f14-a0f9-a4e2b3c30612",
+          "title": "Tear Drop",
+          "status": "Promotion",
+          "date": "1998",
+          "country": "GB"
+        },
+        {
+          "id": "8216e949-45ba-441c-aa2f-97cbf77da9bc",
+          "title": "Mezzanine",
+          "status": "Official",
+          "date": "1998",
+          "country": "AU"
+        },
+        {
+          "id": "66bea1b8-1e6a-4fd2-84bd-4a4459eca0b0",
+          "title": "Mezzanine",
+          "status": "Official",
+          "date": "2006-08-28",
+          "country": "XW"
+        },
+        {
+          "id": "fd1603b6-d6c6-43e9-9553-88032d65a942",
+          "title": "Mezzanine",
+          "status": "Official",
+          "date": "1998-04-20",
+          "country": "XE"
+        },
+        {
+          "id": "6e512ec0-1316-4abb-b6b6-07dbd8b005ed",
+          "title": "Mezzanine",
+          "status": "Official",
+          "date": "1998-04-29",
+          "country": "JP"
+        },
+        {
+          "id": "0db99464-6500-4a1d-b7e6-40846a4337da",
+          "title": "Millennium Hits",
+          "status": "Bootleg",
+          "date": "2000",
+          "country": "RU"
+        },
+        {
+          "id": "a4507222-413d-447a-9f64-60ff5c95a173",
+          "title": "Teardrop",
+          "status": "Promotion",
+          "date": "1998",
+          "country": "US"
+        },
+        {
+          "id": "ad9c07de-8af8-49c6-afad-2f43dc176ad9",
+          "title": "1998:Best",
+          "status": "Promotion",
+          "date": "1998-12",
+          "country": "GB"
+        },
+        {
+          "id": "d1e4509e-9347-3846-8dc0-af16112a853c",
+          "title": "Mezzanine",
+          "status": "Official",
+          "date": "2002-03-29",
+          "country": "JP"
+        },
+        {
+          "id": "0734b0a9-61e9-43c2-9052-be209f07319a",
+          "title": "Singles 90/98",
+          "status": "Bootleg",
+          "date": "",
+          "country": "RU"
+        },
+        {
+          "id": "bd486a57-f75f-4630-a6c3-1805b5b9fafe",
+          "title": "House M.D.: Season 1",
+          "status": "Bootleg"
+        },
+        {
+          "id": "82c0d3ae-aada-417c-b6f2-3215fa13c236",
+          "title": "Electronic Collection: Best Trips",
+          "status": "Bootleg",
+          "date": "2001",
+          "country": "US"
+        },
+        {
+          "id": "25178cb2-328c-43eb-82cc-58a0b86defd3",
+          "title": "Indie Anthems",
+          "status": "Official",
+          "date": "2002",
+          "country": "AU"
+        },
+        {
+          "id": "d8c007f3-04d7-4fed-9443-7b3616ddd482",
+          "title": "Humo: Alle 98 Goed",
+          "status": "Official",
+          "date": "1998",
+          "country": "BE"
+        },
+        {
+          "id": "091acc2c-16df-4bf8-abae-89b73d3089b0",
+          "title": "The Chillout Mix",
+          "status": "Official",
+          "date": "1999-10-04",
+          "country": "GB"
+        },
+        {
+          "id": "76f79b25-4ba3-4d73-b4f4-0f882eb715b1",
+          "title": "Greatest Hits 1996/2000",
+          "status": "Bootleg"
+        },
+        {
+          "id": "4c203600-7998-4f15-bf3d-3a8f00f3dfa8",
+          "title": "Mezzanine",
+          "status": "Official",
+          "date": "1998-04-20",
+          "country": "GB"
+        },
+        {
+          "id": "ca5504e8-71e0-4718-bfe5-a23bd98bc63b",
+          "title": "Mezzanine",
+          "status": "Official",
+          "date": "1998",
+          "country": "GB"
+        },
+        {
+          "id": "2d7677e1-a57a-4fb5-be1f-e635a59bb786",
+          "title": "Pop 2001",
+          "status": "Official",
+          "date": "2001",
+          "country": "FR"
+        },
+        {
+          "id": "9f584586-8fa3-3fd3-a7bb-76ae991495a0",
+          "title": "Mezzanine",
+          "status": "Official",
+          "date": "1998-04-20",
+          "country": "GB"
+        },
+        {
+          "id": "7b7b2fc8-5378-4ff6-8969-1765daf3bcd3",
+          "title": "Singles 90/98",
+          "status": "Official",
+          "date": "1998-12-07",
+          "country": "GB"
+        },
+        {
+          "id": "b7fadf15-8121-4f46-b10d-a33b6ec35858",
+          "title": "The Massive Collection",
+          "status": "Official"
+        },
+        {
+          "id": "876e1572-2e09-4ff2-b86b-26680bf41d45",
+          "title": "Pure Music 2",
+          "status": "Official",
+          "date": "1998",
+          "country": "BE"
+        },
+        {
+          "id": "3aa82398-bdd8-45ca-92b0-f079b0c5e26c",
+          "title": "Triple J: Hottest 100, Volume 6",
+          "status": "Official",
+          "date": "2005-06-27",
+          "country": "AU"
+        },
+        {
+          "id": "5ddf4fbc-c415-4974-9d2b-abb7b96b45f7",
+          "title": "Mezzanine",
+          "status": "Official",
+          "date": "1998",
+          "country": "US"
+        },
+        {
+          "id": "e4d0b6e5-864c-4adb-b8d6-dad29d836225",
+          "title": "Mezzanine",
+          "status": "Official",
+          "date": "2013",
+          "country": "XE"
+        },
+        {
+          "id": "adeea0f2-adcf-4f19-85a1-78128733ffef",
+          "title": "Mezzanine",
+          "status": "Official",
+          "date": "1998",
+          "country": "GB"
+        },
+        {
+          "id": "e66df787-0b4e-43ee-8985-f528898062ba",
+          "title": "Fascinating Rhythms: Sound Systems & Dancefloor",
+          "status": "Official",
+          "date": "2013-11",
+          "country": "XE"
+        }
+      ]
+    },
+    {
+      "id": "2980a6bd-aca8-46e5-806f-9ce1222fac86",
+      "score": 95,
+      "title": "Teardrop (live)",
+      "length": 323400,
+      "artist-credit": [
+        {
+          "name": "Massive Attack",
+          "joinphrase": "",
+          "artist": {
+            "id": "10adbe5e-a2c0-4bf3-8249-2b4cbf6e6ca8",
+            "name": "Massive Attack",
+            "sort-name": "Massive Attack"
+          }
+        }
+      ],
+      "first-release-date": "2020-05-12",
+      "isrcs": [
+        "UKDNQ1573968"
+      ],
+      "releases": [
+        {
+          "id": "b9ca849b-2632-42e0-a171-43345f083d2f",
+          "title": "Mezzanine Concert Broadcast (Live)",
+          "status": "Official",
+          "date": "2020-05-12",
+          "country": "XW"
+        }
+      ]
+    },
+    {
+      "id": "1f9b769e-984f-443a-bf7c-a1d252d7d56d",
+      "score": 88,
+      "title": "Teardrop (Simon Doty remix)",
+      "length": 353000,
+      "disambiguation": "part of “Anjunadeep Open Air Prague” DJ‐mix",
+      "artist-credit": [
+        {
+          "name": "Massive Attack",
+          "joinphrase": "",
+          "artist": {
+            "id": "10adbe5e-a2c0-4bf3-8249-2b4cbf6e6ca8",
+            "name": "Massive Attack",
+            "sort-name": "Massive Attack"
+          }
+        }
+      ],
+      "first-release-date": "2019-10-22",
+      "isrcs": [
+        "US23A1529507"
+      ],
+      "releases": [
+        {
+          "id": "5dae93eb-e670-48ab-9dcd-769287fecb34",
+          "title": "Anjunadeep Open Air Prague",
+          "status": "Official"
+        }
+      ]
+    },
+    {
+      "id": "ea27fa9e-3f6b-40b0-b209-e5a2e9bb375c",
+      "score": 88,
+      "title": "Teardrop (Scream Team remix)",
+      "length": 405466,
+      "artist-credit": [
+        {
+          "name": "Massive Attack",
+          "joinphrase": "",
+          "artist": {
+            "id": "10adbe5e-a2c0-4bf3-8249-2b4cbf6e6ca8",
+            "name": "Massive Attack",
+            "sort-name": "Massive Attack"
+          }
+        }
+      ],
+      "first-release-date": "1998-04-21",
+      "isrcs": [
+        "GBAAA9800325"
+      ],
+      "releases": [
+        {
+          "id": "e91502b9-8ff6-4346-9981-8938eea2ec4f",
+          "title": "Teardrop",
+          "status": "Official",
+          "date": "2025-06-04",
+          "country": "XW"
+        },
+        {
+          "id": "824dd3e7-e0e6-4be6-8d55-74b4c0140f97",
+          "title": "Singles Collection",
+          "status": "Official",
+          "date": "2003-03-03",
+          "country": "XW"
+        },
+        {
+          "id": "b6d2d5c1-df75-4003-856d-6e01dcd43358",
+          "title": "Teardrop",
+          "status": "Official"
+        },
+        {
+          "id": "a4507222-413d-447a-9f64-60ff5c95a173",
+          "title": "Teardrop",
+          "status": "Promotion",
+          "date": "1998",
+          "country": "US"
+        },
+        {
+          "id": "467fb2d0-2c5e-4d5c-957f-456192e66a0e",
+          "title": "Teardrop",
+          "status": "Official",
+          "date": "1998-04-21",
+          "country": "US"
+        },
+        {
+          "id": "1b1f6344-da25-365f-9ae4-edefa8659bed",
+          "title": "Teardrop",
+          "status": "Official",
+          "date": "1998",
+          "country": "XE"
+        },
+        {
+          "id": "510be30b-d2b1-417f-9298-8e64d654330d",
+          "title": "Tear Drop",
+          "status": "Official",
+          "date": "1998-04-27",
+          "country": "GB"
+        },
+        {
+          "id": "a7c96630-4699-48ec-a7e7-3dd43b082eed",
+          "title": "Anine: The Remix Album",
+          "status": "Bootleg",
+          "date": "1999",
+          "country": "GB"
+        },
+        {
+          "id": "7b7b2fc8-5378-4ff6-8969-1765daf3bcd3",
+          "title": "Singles 90/98",
+          "status": "Official",
+          "date": "1998-12-07",
+          "country": "GB"
+        }
+      ]
+    },
+    {
+      "id": "46444b72-b4e6-4121-a3ca-0a112d7e05dd",
+      "score": 86,
+      "title": "Teardrop (Underdog Instr mix #2)",
+      "length": 547280,
+      "artist-credit": [
+        {
+          "name": "Massive Attack",
+          "joinphrase": "",
+          "artist": {
+            "id": "10adbe5e-a2c0-4bf3-8249-2b4cbf6e6ca8",
+            "name": "Massive Attack",
+            "sort-name": "Massive Attack"
+          }
+        }
+      ],
+      "first-release-date": "2025-06-04",
+      "isrcs": [
+        "GB2DY2500020"
+      ],
+      "releases": [
+        {
+          "id": "e91502b9-8ff6-4346-9981-8938eea2ec4f",
+          "title": "Teardrop",
+          "status": "Official",
+          "date": "2025-06-04",
+          "country": "XW"
+        }
+      ]
+    },
+    {
+      "id": "82c56c66-8843-4844-8b51-3c10c856f5e9",
+      "score": 86,
+      "title": "Teardrop (Mad Professor Mazaruni instrumental)",
+      "length": 384200,
+      "artist-credit": [
+        {
+          "name": "Massive Attack",
+          "joinphrase": "",
+          "artist": {
+            "id": "10adbe5e-a2c0-4bf3-8249-2b4cbf6e6ca8",
+            "name": "Massive Attack",
+            "sort-name": "Massive Attack"
+          }
+        }
+      ],
+      "first-release-date": "1994",
+      "isrcs": [
+        "GBAAA9800324",
+        "GBAAA9800323"
+      ],
+      "releases": [
+        {
+          "id": "6b501409-11f7-4020-aa54-fcebab9748ba",
+          "title": "Mezzanine: The Remixes",
+          "status": "Official",
+          "date": "2006-01-30",
+          "country": "GB"
+        },
+        {
+          "id": "1351199b-1534-4975-9a1c-a473d166387c",
+          "title": "Rising Tears",
+          "status": "Bootleg"
+        },
+        {
+          "id": "a7c96630-4699-48ec-a7e7-3dd43b082eed",
+          "title": "Anine: The Remix Album",
+          "status": "Bootleg",
+          "date": "1999",
+          "country": "GB"
+        },
+        {
+          "id": "406b4d6e-8b89-457c-a2b4-9843a9beb832",
+          "title": "Rising Tears (The Remix Experience)",
+          "status": "Bootleg",
+          "date": "1994",
+          "country": "AU"
+        },
+        {
+          "id": "510be30b-d2b1-417f-9298-8e64d654330d",
+          "title": "Tear Drop",
+          "status": "Official",
+          "date": "1998-04-27",
+          "country": "GB"
+        },
+        {
+          "id": "1b1f6344-da25-365f-9ae4-edefa8659bed",
+          "title": "Teardrop",
+          "status": "Official",
+          "date": "1998",
+          "country": "XE"
+        },
+        {
+          "id": "467fb2d0-2c5e-4d5c-957f-456192e66a0e",
+          "title": "Teardrop",
+          "status": "Official",
+          "date": "1998-04-21",
+          "country": "US"
+        },
+        {
+          "id": "e91502b9-8ff6-4346-9981-8938eea2ec4f",
+          "title": "Teardrop",
+          "status": "Official",
+          "date": "2025-06-04",
+          "country": "XW"
+        },
+        {
+          "id": "824dd3e7-e0e6-4be6-8d55-74b4c0140f97",
+          "title": "Singles Collection",
+          "status": "Official",
+          "date": "2003-03-03",
+          "country": "XW"
+        },
+        {
+          "id": "b6d2d5c1-df75-4003-856d-6e01dcd43358",
+          "title": "Teardrop",
+          "status": "Official"
+        },
+        {
+          "id": "7b7b2fc8-5378-4ff6-8969-1765daf3bcd3",
+          "title": "Singles 90/98",
+          "status": "Official",
+          "date": "1998-12-07",
+          "country": "GB"
+        }
+      ]
+    },
+    {
+      "id": "ae971f2b-4e4a-4118-a7e2-657f13148231",
+      "score": 84,
+      "title": "Teardrop (Mad Professor Mazaruni vocal mix)",
+      "length": 368000,
+      "artist-credit": [
+        {
+          "name": "Massive Attack",
+          "joinphrase": "",
+          "artist": {
+            "id": "10adbe5e-a2c0-4bf3-8249-2b4cbf6e6ca8",
+            "name": "Massive Attack",
+            "sort-name": "Massive Attack"
+          }
+        }
+      ],
+      "first-release-date": "1998-12-07",
+      "isrcs": [
+        "GBAAA9800324"
+      ],
+      "releases": [
+        {
+          "id": "12231fb4-89bd-4cf5-80fd-71c257d55137",
+          "title": "Trip Hop Trax - Downtempo",
+          "status": "Promotion",
+          "date": "1999-08",
+          "country": "FR"
+        },
+        {
+          "id": "e91502b9-8ff6-4346-9981-8938eea2ec4f",
+          "title": "Teardrop",
+          "status": "Official",
+          "date": "2025-06-04",
+          "country": "XW"
+        },
+        {
+          "id": "b7f8c69a-3256-4e29-8231-7ffeb5b869a8",
+          "title": "The Chillout",
+          "status": "Official",
+          "date": "2001-06-02",
+          "country": "GB"
+        },
+        {
+          "id": "f59e2b5c-2aa1-49bf-90e3-0af83d06a761",
+          "title": "The Best of Chillout: Past and Present",
+          "status": "Official",
+          "date": "2004",
+          "country": "US"
+        },
+        {
+          "id": "18e9190e-11ce-4165-a273-9ba462ea0377",
+          "title": "The Best of Chillout: Past and Present",
+          "status": "Official",
+          "date": "2004",
+          "country": "CA"
+        },
+        {
+          "id": "824dd3e7-e0e6-4be6-8d55-74b4c0140f97",
+          "title": "Singles Collection",
+          "status": "Official",
+          "date": "2003-03-03",
+          "country": "XW"
+        },
+        {
+          "id": "a4507222-413d-447a-9f64-60ff5c95a173",
+          "title": "Teardrop",
+          "status": "Promotion",
+          "date": "1998",
+          "country": "US"
+        },
+        {
+          "id": "b6d2d5c1-df75-4003-856d-6e01dcd43358",
+          "title": "Teardrop",
+          "status": "Official"
+        },
+        {
+          "id": "7b7b2fc8-5378-4ff6-8969-1765daf3bcd3",
+          "title": "Singles 90/98",
+          "status": "Official",
+          "date": "1998-12-07",
+          "country": "GB"
+        },
+        {
+          "id": "c84a2741-e269-489d-833a-66cae806a315",
+          "title": "Chillout 2002: The Ultimate Chillout",
+          "status": "Official",
+          "date": "2002-05-07",
+          "country": "US"
+        },
+        {
+          "id": "946b61a5-a010-4c48-a503-7d12f58b0975",
+          "title": "Remix Album",
+          "status": "Bootleg",
+          "date": "1998",
+          "country": "RU"
+        },
+        {
+          "id": "53509197-162e-40f0-9c7b-170a53a965d7",
+          "title": "Plexus: The Ultimate B-Side Collection, Volume 2",
+          "status": "Bootleg",
+          "date": "1998",
+          "country": "GB"
+        },
+        {
+          "id": "6b501409-11f7-4020-aa54-fcebab9748ba",
+          "title": "Mezzanine: The Remixes",
+          "status": "Official",
+          "date": "2006-01-30",
+          "country": "GB"
+        }
+      ]
+    },
+    {
+      "id": "ea5a4255-5bbf-4836-ad96-8c10aadaab7a",
+      "score": 84,
+      "title": "Teardrop",
+      "length": 330773,
+      "artist-credit": [
+        {
+          "name": "Massive Attack",
+          "joinphrase": " & ",
+          "artist": {
+            "id": "10adbe5e-a2c0-4bf3-8249-2b4cbf6e6ca8",
+            "name": "Massive Attack",
+            "sort-name": "Massive Attack"
+          }
+        },
+        {
+          "name": "Elizabeth Fraser",
+          "joinphrase": "",
+          "artist": {
+            "id": "0bf0cabe-def2-4113-8dc5-6e721b9c3a92",
+            "name": "Elizabeth Fraser",
+            "sort-name": "Fraser, Elizabeth"
+          }
+        }
+      ],
+      "first-release-date": "2022-03-30",
+      "isrcs": [
+        "GBAAA9800322"
+      ],
+      "releases": [
+        {
+          "id": "74b5ba06-2257-4fd8-aa2d-9ba11b492481",
+          "title": "Nouvel an - Années 90",
+          "status": "Official",
+          "date": "2026-04-17",
+          "country": "FR"
+        },
+        {
+          "id": "7e316399-7e3d-4fcc-8bf0-d354c0a82dc8",
+          "title": "Trip Hop Classics",
+          "status": "Withdrawn"
+        }
+      ]
+    }
+  ]
+}

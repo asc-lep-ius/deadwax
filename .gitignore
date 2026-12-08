@@ -1,0 +1,71 @@
+# Environment
+.env
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Testing
+.pytest_cache/
+.hypothesis/
+.coverage
+coverage.xml
+htmlcov/
+
+# Tooling caches
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.cache/
+pytest.xml
+
+# deadwax runtime state — never commit these
+cache/*.sqlite
+cache/*.sqlite-*
+cache/lyrics.pace
+# What the sync last pushed, per manifest: this checkout's memory of one server.
+cache/sync/
+# Each radio slot's playlist ID on this checkout's server (#254).
+cache/radio/
+# acquire --watch's pause marker (#127), and request's own state (#132).
+cache/acquire/
+cache/request/
+# What each genre tag library --refresh-genres rewrote held before (#239).
+cache/library/
+# A book's extracted text, rebuilt from its kept source, and the narration
+# models, fetched against pinned hashes. Neither is the truth of a book.
+cache/books/
+cache/narrate/
+cache/tts/
+cookies/
+# Exportify archives and CSVs. Not committed, since a binary blob in history
+# diffs against nothing, but kept: resolve --genres reads their Genres column,
+# and those names rebuild from these files and from nowhere else (#222).
+exports/
+*.spotdl
+unmatched.csv
+versions.csv
+# Run logs from long jobs supervised in tmux.
+*.log
+
+# Secrets
+secrets/.env
+
+# Claude Code — per-session markers, never committed
+.claude/state/
+.claude/settings.local.json
+
+# rotated logs: acquire.log.20260919-0228.gz and anything else rotation renames
+*.log.*
+
+# compose.yaml's default host paths (.env.example): a home, a library and
+# Navidrome's state, none of them source. And the yt-dlp the entrypoint installs.
+/data/
+cache/tools/
+/site/

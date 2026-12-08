@@ -1,0 +1,29 @@
+Input #0, ogg, from 'file:/library/sine.opus':
+  Duration: 00:00:01.01, start: 0.000000, bitrate: 35 kb/s
+  Stream #0:0: Audio: opus, 48000 Hz, mono, fltp
+    Metadata:
+      encoder         : Lavc60.31.102 libopus
+Stream mapping:
+  Stream #0:0 -> #0:0 (opus (native) -> pcm_s16le (native))
+Output #0, null, to 'pipe:':
+  Metadata:
+    encoder         : Lavf60.16.100
+  Stream #0:0: Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s
+    Metadata:
+      encoder         : Lavc60.31.102 pcm_s16le
+[out#0/null @ 0x63a1bf5fcd00] video:0kB audio:94kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown
+size=N/A time=00:00:00.99 bitrate=N/A speed= 213x    
+[Parsed_ebur128_0 @ 0x63a1bf64cec0] Summary:
+
+  Integrated loudness:
+    I:         -41.1 LUFS
+    Threshold: -51.1 LUFS
+
+  Loudness range:
+    LRA:         0.0 LU
+    Threshold:   0.0 LUFS
+    LRA low:     0.0 LUFS
+    LRA high:    0.0 LUFS
+
+  Sample peak:
+    Peak:      -37.8 dBFS

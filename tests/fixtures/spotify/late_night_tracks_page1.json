@@ -1,0 +1,71 @@
+{
+  "href": "https://api.spotify.com/v1/playlists/3cEYpjA9oz9GiPac4AsH4n/tracks?offset=0&limit=2",
+  "limit": 2,
+  "offset": 0,
+  "total": 3,
+  "next": "https://api.spotify.com/v1/playlists/3cEYpjA9oz9GiPac4AsH4n/tracks?offset=2&limit=2",
+  "items": [
+    {
+      "added_at": "2024-03-01T18:22:41Z",
+      "is_local": false,
+      "track": {
+        "id": "6rqhFgbbKwnb9MLmUQDhG6",
+        "name": "Smokestack Lightning",
+        "duration_ms": 191000,
+        "is_local": false,
+        "type": "track",
+        "artists": [
+          {
+            "id": "7mnBLXK823vNxN3UWB7Gfz",
+            "name": "Howlin' Wolf"
+          }
+        ],
+        "album": {
+          "id": "1To7kv722A8SpZF789MZy7",
+          "name": "Moanin' in the Moonlight",
+          "artists": [
+            {
+              "id": "7mnBLXK823vNxN3UWB7Gfz",
+              "name": "Howlin' Wolf"
+            }
+          ]
+        },
+        "external_ids": {
+          "isrc": "USMC15746289"
+        },
+        "explicit": false
+      }
+    },
+    {
+      "added_at": "2024-03-01T18:23:07Z",
+      "is_local": false,
+      "track": {
+        "id": "0eGsygTp906u18L0Oimnem",
+        "name": "Tomorrow Never Knows",
+        "duration_ms": 178000,
+        "is_local": false,
+        "type": "track",
+        "artists": [
+          {
+            "id": "3WrFJ7ztbogyGnTHbHJFl2",
+            "name": "The Beatles"
+          }
+        ],
+        "album": {
+          "id": "0ETFjACtuP2ADo6LFhL6HN",
+          "name": "Revolver",
+          "artists": [
+            {
+              "id": "3WrFJ7ztbogyGnTHbHJFl2",
+              "name": "The Beatles"
+            }
+          ]
+        },
+        "external_ids": {
+          "isrc": "GBAYE0601498"
+        },
+        "explicit": false
+      }
+    }
+  ]
+}

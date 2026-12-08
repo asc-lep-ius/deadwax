@@ -1,0 +1,416 @@
+{
+  "created": "2026-12-01T00:00:00.000Z",
+  "count": 4,
+  "offset": 0,
+  "artists": [
+    {
+      "id": "b2b2b2b2-0000-4000-8000-000000000001",
+      "type": "Person",
+      "type-id": "b2b2b2b2-0000-4000-8000-000000000002",
+      "score": 100,
+      "gender-id": "b2b2b2b2-0000-4000-8000-000000000003",
+      "name": "Northlight",
+      "sort-name": "Northlight",
+      "gender": "male",
+      "area": {
+        "id": "b2b2b2b2-0000-4000-8000-000000000004",
+        "type": "City",
+        "type-id": "b2b2b2b2-0000-4000-8000-000000000005",
+        "name": "Invented Place 1",
+        "sort-name": "Invented Place 1",
+        "life-span": {
+          "ended": null
+        }
+      },
+      "begin-area": {
+        "id": "b2b2b2b2-0000-4000-8000-000000000006",
+        "type": "City",
+        "type-id": "b2b2b2b2-0000-4000-8000-000000000007",
+        "name": "Invented Place 2",
+        "sort-name": "Invented Place 2",
+        "life-span": {
+          "ended": null
+        }
+      },
+      "ipis": [
+        "00000000000"
+      ],
+      "isnis": [
+        "0000000000000000"
+      ],
+      "life-span": {
+        "begin": "2000",
+        "ended": null
+      },
+      "aliases": [
+        {
+          "sort-name": "Northlight Alias 1",
+          "name": "Northlight Alias 1",
+          "locale": null,
+          "type": null,
+          "primary": null,
+          "begin-date": null,
+          "end-date": null
+        },
+        {
+          "sort-name": "Northlight Alias 2",
+          "type-id": "b2b2b2b2-0000-4000-8000-000000000008",
+          "name": "Northlight Alias 2",
+          "locale": null,
+          "type": "Search hint",
+          "primary": null,
+          "begin-date": null,
+          "end-date": null
+        },
+        {
+          "sort-name": "Northlight Alias 3",
+          "name": "Northlight Alias 3",
+          "locale": null,
+          "type": null,
+          "primary": null,
+          "begin-date": null,
+          "end-date": null
+        },
+        {
+          "sort-name": "Northlight Alias 4",
+          "name": "Northlight Alias 4",
+          "locale": null,
+          "type": null,
+          "primary": null,
+          "begin-date": null,
+          "end-date": null
+        },
+        {
+          "sort-name": "Northlight Alias 5",
+          "name": "Northlight Alias 5",
+          "locale": null,
+          "type": null,
+          "primary": null,
+          "begin-date": null,
+          "end-date": null
+        },
+        {
+          "sort-name": "Northlight Alias 6",
+          "name": "Northlight Alias 6",
+          "locale": null,
+          "type": null,
+          "primary": null,
+          "begin-date": null,
+          "end-date": null
+        },
+        {
+          "sort-name": "Northlight Alias 7",
+          "name": "Northlight Alias 7",
+          "locale": null,
+          "type": null,
+          "primary": null,
+          "begin-date": null,
+          "end-date": null
+        },
+        {
+          "sort-name": "Northlight Alias 8",
+          "name": "Northlight Alias 8",
+          "locale": null,
+          "type": null,
+          "primary": null,
+          "begin-date": null,
+          "end-date": null
+        },
+        {
+          "sort-name": "Northlight Alias 9",
+          "name": "Northlight Alias 9",
+          "locale": null,
+          "type": null,
+          "primary": null,
+          "begin-date": null,
+          "end-date": null
+        },
+        {
+          "sort-name": "Northlight Alias 10",
+          "name": "Northlight Alias 10",
+          "locale": null,
+          "type": null,
+          "primary": null,
+          "begin-date": null,
+          "end-date": null
+        },
+        {
+          "sort-name": "Northlight Alias 11",
+          "name": "Northlight Alias 11",
+          "locale": null,
+          "type": null,
+          "primary": null,
+          "begin-date": null,
+          "end-date": null
+        },
+        {
+          "sort-name": "Northlight Alias 12",
+          "type-id": "b2b2b2b2-0000-4000-8000-000000000009",
+          "name": "Northlight Alias 12",
+          "locale": null,
+          "type": "Artist name",
+          "primary": null,
+          "begin-date": null,
+          "end-date": null
+        },
+        {
+          "sort-name": "Northlight Alias 13",
+          "type-id": "b2b2b2b2-0000-4000-8000-000000000010",
+          "name": "Northlight Alias 13",
+          "locale": null,
+          "type": "Artist name",
+          "primary": null,
+          "begin-date": null,
+          "end-date": null
+        },
+        {
+          "sort-name": "Northlight Alias 14",
+          "type-id": "b2b2b2b2-0000-4000-8000-000000000011",
+          "name": "Northlight Alias 14",
+          "locale": "ja",
+          "type": "Artist name",
+          "primary": null,
+          "begin-date": null,
+          "end-date": null
+        },
+        {
+          "sort-name": "Northlight Alias 15",
+          "name": "Northlight Alias 15",
+          "locale": null,
+          "type": null,
+          "primary": null,
+          "begin-date": null,
+          "end-date": null
+        },
+        {
+          "sort-name": "Northlight Alias 16",
+          "name": "Northlight Alias 16",
+          "locale": null,
+          "type": null,
+          "primary": null,
+          "begin-date": null,
+          "end-date": null
+        },
+        {
+          "sort-name": "Northlight Alias 17",
+          "name": "Northlight Alias 17",
+          "locale": null,
+          "type": null,
+          "primary": null,
+          "begin-date": null,
+          "end-date": null
+        }
+      ],
+      "tags": [
+        {
+          "count": 34,
+          "name": "invented tag 1"
+        },
+        {
+          "count": 0,
+          "name": "invented tag 2"
+        },
+        {
+          "count": 1,
+          "name": "invented tag 3"
+        },
+        {
+          "count": 1,
+          "name": "invented tag 4"
+        },
+        {
+          "count": 1,
+          "name": "invented tag 5"
+        },
+        {
+          "count": 25,
+          "name": "invented tag 6"
+        },
+        {
+          "count": 1,
+          "name": "invented tag 7"
+        },
+        {
+          "count": 22,
+          "name": "invented tag 8"
+        },
+        {
+          "count": 5,
+          "name": "invented tag 9"
+        },
+        {
+          "count": 30,
+          "name": "invented tag 10"
+        },
+        {
+          "count": 1,
+          "name": "invented tag 11"
+        },
+        {
+          "count": -2,
+          "name": "invented tag 12"
+        },
+        {
+          "count": 7,
+          "name": "invented tag 13"
+        },
+        {
+          "count": 7,
+          "name": "invented tag 14"
+        },
+        {
+          "count": 2,
+          "name": "invented tag 15"
+        },
+        {
+          "count": -2,
+          "name": "invented tag 16"
+        },
+        {
+          "count": -2,
+          "name": "invented tag 17"
+        },
+        {
+          "count": 1,
+          "name": "invented tag 18"
+        },
+        {
+          "count": 3,
+          "name": "invented tag 19"
+        },
+        {
+          "count": 16,
+          "name": "invented tag 20"
+        },
+        {
+          "count": 0,
+          "name": "invented tag 21"
+        },
+        {
+          "count": -1,
+          "name": "invented tag 22"
+        },
+        {
+          "count": 0,
+          "name": "invented tag 23"
+        },
+        {
+          "count": 1,
+          "name": "invented tag 24"
+        },
+        {
+          "count": -2,
+          "name": "invented tag 25"
+        },
+        {
+          "count": 8,
+          "name": "invented tag 26"
+        },
+        {
+          "count": -2,
+          "name": "invented tag 27"
+        },
+        {
+          "count": 0,
+          "name": "invented tag 28"
+        },
+        {
+          "count": 1,
+          "name": "invented tag 29"
+        },
+        {
+          "count": 0,
+          "name": "invented tag 30"
+        },
+        {
+          "count": 0,
+          "name": "invented tag 31"
+        },
+        {
+          "count": 6,
+          "name": "invented tag 32"
+        },
+        {
+          "count": 1,
+          "name": "invented tag 33"
+        },
+        {
+          "count": 1,
+          "name": "invented tag 34"
+        },
+        {
+          "count": 2,
+          "name": "invented tag 35"
+        },
+        {
+          "count": -2,
+          "name": "invented tag 36"
+        },
+        {
+          "count": 1,
+          "name": "invented tag 37"
+        },
+        {
+          "count": 1,
+          "name": "invented tag 38"
+        },
+        {
+          "count": 5,
+          "name": "invented tag 39"
+        },
+        {
+          "count": 0,
+          "name": "invented tag 40"
+        },
+        {
+          "count": 1,
+          "name": "invented tag 41"
+        }
+      ]
+    },
+    {
+      "id": "b2b2b2b2-0000-4000-8000-000000000012",
+      "type": "Person",
+      "type-id": "b2b2b2b2-0000-4000-8000-000000000013",
+      "score": 59,
+      "gender-id": "b2b2b2b2-0000-4000-8000-000000000014",
+      "name": "Northlight",
+      "sort-name": "Northlight",
+      "gender": "male",
+      "begin-area": {
+        "id": "b2b2b2b2-0000-4000-8000-000000000015",
+        "type": "Country",
+        "type-id": "b2b2b2b2-0000-4000-8000-000000000016",
+        "name": "Invented Place 3",
+        "sort-name": "Invented Place 3",
+        "life-span": {
+          "ended": null
+        }
+      },
+      "disambiguation": "invented disambiguation",
+      "life-span": {
+        "begin": "2000",
+        "ended": null
+      }
+    },
+    {
+      "id": "b2b2b2b2-0000-4000-8000-000000000017",
+      "score": 59,
+      "name": "Northlight",
+      "sort-name": "Northlight",
+      "disambiguation": "invented disambiguation",
+      "life-span": {
+        "ended": null
+      }
+    },
+    {
+      "id": "b2b2b2b2-0000-4000-8000-000000000018",
+      "score": 54,
+      "name": "The Other Northlight",
+      "sort-name": "The Other Northlight",
+      "life-span": {
+        "ended": null
+      }
+    }
+  ]
+}

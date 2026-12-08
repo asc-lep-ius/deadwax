@@ -1,0 +1,65 @@
+{
+ "results": [
+  {
+   "id": "1abd9ce5-189a-4b76-9238-bfcfc2350a86",
+   "recordings": [
+    {
+     "artists": [
+      {
+       "id": "d993169f-2033-4810-bae8-564d4aab89cd",
+       "name": "$NOT"
+      }
+     ],
+     "duration": 136.0,
+     "id": "96265f22-98a5-4742-86e9-0436d8aac4ef",
+     "releasegroups": [
+      {
+       "artists": [
+        {
+         "id": "d993169f-2033-4810-bae8-564d4aab89cd",
+         "name": "$NOT"
+        }
+       ],
+       "id": "6670b3ee-8d72-4fba-bb78-85c20aa636c1",
+       "title": "Billy Boy",
+       "type": "Single"
+      }
+     ],
+     "title": "Billy Boy"
+    }
+   ],
+   "score": 0.9582344
+  },
+  {
+   "id": "f9672b6c-176d-4849-bb33-e914f658b2cd",
+   "recordings": [
+    {
+     "artists": [
+      {
+       "id": "d993169f-2033-4810-bae8-564d4aab89cd",
+       "name": "$NOT"
+      }
+     ],
+     "duration": 136.0,
+     "id": "96265f22-98a5-4742-86e9-0436d8aac4ef",
+     "releasegroups": [
+      {
+       "artists": [
+        {
+         "id": "d993169f-2033-4810-bae8-564d4aab89cd",
+         "name": "$NOT"
+        }
+       ],
+       "id": "6670b3ee-8d72-4fba-bb78-85c20aa636c1",
+       "title": "Billy Boy",
+       "type": "Single"
+      }
+     ],
+     "title": "Billy Boy"
+    }
+   ],
+   "score": 0.94699365
+  }
+ ],
+ "status": "ok"
+}

@@ -1,0 +1,6 @@
+[features]
+phone       = true
+download    = true
+spotify-api = false
+books       = false
+versions    = false
