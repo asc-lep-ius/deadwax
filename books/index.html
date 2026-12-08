@@ -1,0 +1,1526 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A playlist that outlives the player.">
+      
+      
+      
+        <link rel="canonical" href="https://asc-lep-ius.github.io/deadwax/books/">
+      
+      
+        <link rel="prev" href="../features/spotify-api/">
+      
+      
+        <link rel="next" href="../sync/deleting/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Books - deadwax</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#books" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="deadwax" class="md-header__button md-logo" aria-label="deadwax" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            deadwax
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Books
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="deadwax" class="md-nav__button md-logo" aria-label="deadwax" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    deadwax
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../why/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Why deadwax
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The recommended setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../playlists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting your playlists in
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Every feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phone
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phone/shortcut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The phone's shortcut
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/download/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../youtube/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YouTube and your IP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Version checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/deezer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deezer search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/lyrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lyrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/radio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Radio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/spotify-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spotify Web API (advanced)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Books
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Books
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Turn it on
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-a-book" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a book
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#held" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a book is held
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#change-a-book" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change a book
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#voices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The voices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GPU or CPU
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#licences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The model licences
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Turn it off
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sync
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sync
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sync/deleting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deleting a song
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iphone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    iPhone
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Turn it on
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-a-book" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a book
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#held" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a book is held
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#change-a-book" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change a book
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#voices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The voices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GPU or CPU
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#licences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The model licences
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Turn it off
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="books">Books<a class="headerlink" href="#books" title="Permanent link">&para;</a></h1>
+<p>deadwax can read a book aloud with a voice that runs on your own machine. You
+copy the book into an inbox folder, and a few minutes later its first part
+plays in Tempus, from an audiobook library Navidrome serves beside your music.
+The rest of the book is read while you listen.</p>
+<p>Books and music are kept apart: reading a book never touches your playlists or
+your music library.</p>
+<p>Every command on this page runs in the books service, as
+<code>docker compose exec narrate deadwax narrate …</code>. With an NVIDIA card the
+service is <code>narrate-cuda</code>, so write <code>narrate-cuda</code> in place of the first
+<code>narrate</code>.</p>
+<h2 id="on">Turn it on<a class="headerlink" href="#on" title="Permanent link">&para;</a></h2>
+<ol>
+<li>In Navidrome's settings, add a library named <code>Audiobooks</code> at the folder
+   <code>/audiobooks</code>.</li>
+<li>Turn on the <code>books</code> <a href="../setup/#switches">switch</a>. Run
+   <code>docker compose run --rm sync deadwax init</code>, and at the features prompt type
+   every feature you want, such as <code>phone,download,lyrics,radio,books</code>: what
+   you type replaces the ticked list. Press enter at every other question, the
+   audiobook folders included.</li>
+<li>Add <code>books</code> to <code>COMPOSE_PROFILES</code> in <code>.env</code>, or <code>books-cuda</code> on a machine
+   with an NVIDIA card, so the service starts again after an update.</li>
+<li>
+<p>Start the service:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>narrate<span class="w">         </span><span class="c1"># or narrate-cuda with an NVIDIA card</span>
+</code></pre></div>
+</li>
+</ol>
+<p>The first start downloads the books image, which is large: see
+<a href="../features/#resources">what it costs the server</a>. Each voice is
+downloaded with the first book that needs it: 384 MB for English, about 520 MB
+with the German one too. To download both now instead, run
+<code>docker compose exec narrate deadwax narrate --fetch-models</code>.</p>
+<h2 id="add-a-book">Add a book<a class="headerlink" href="#add-a-book" title="Permanent link">&para;</a></h2>
+<p>Share the file to the <strong>Narrate</strong> shortcut on your phone (see
+<a href="../phone/shortcut/#narrate">The Narrate shortcut</a>). Or copy it into
+<code>data/books/inbox</code> on the server, with <code>scp</code> if it is on another computer.
+That is all. The service looks at the inbox every ten
+seconds, waits until the file has stopped growing, and takes books in oldest
+first.</p>
+<p>A file shared from the phone may be up to 2 GB. A larger one is refused before
+it is sent, and the phone says how large a file the server takes. To change
+the limit, set <code>REQUEST_UPLOAD_MAX_BYTES</code> in <code>secrets/.env</code>, for example to
+<code>4GB</code>, and restart the phone service. An upload that breaks off leaves nothing
+in the inbox, so share the file again.</p>
+<p>A file whose first bytes are not the type its name says, such as a photo
+named <code>book.epub</code>, is refused as it is shared, and the phone says what the
+file should have been. A text format (<code>.txt</code>, <code>.md</code>, <code>.html</code>, <code>.htm</code>) is
+refused if it holds binary bytes, which a text saved as UTF-16 does: save it
+as UTF-8 first. Any 8-bit encoding is fine.</p>
+<p>What it does with the file depends on what it is:</p>
+<ul>
+<li><strong>An ebook or document</strong> (EPUB, PDF, MOBI, AZW3, DOCX, ODT, HTML, Markdown or
+  plain text) is split into its chapters and read aloud. A scanned PDF is read
+  with text recognition first. The contents, index, notes, bibliography and
+  similar pages are left out; a preface, foreword or introduction is read.</li>
+<li><strong>An audiobook you already have</strong> (<code>.m4b</code>, <code>.mp3</code>, <code>.opus</code>, <code>.ogg</code>, <code>.m4a</code>
+  or <code>.flac</code>) is moved into the audiobook library exactly as it is, never
+  converted. Its title and author come from its tags, or else from a file name
+  like <code>Author - Title.m4b</code>.</li>
+<li><strong>Anything else</strong> moves to <code>rejected/</code> in the inbox, with a <code>.txt</code> file
+  beside it saying why. Nothing is deleted.</li>
+</ul>
+<p>A file you already added once is moved to <code>done/</code> in the inbox and not read
+again.</p>
+<p>Share or copy into the inbox only books you trust, and give nobody else write access to
+it: the programs that open a book are large, and
+<a href="../security/#books">Security</a> says why that matters.</p>
+<p><strong>What you see.</strong> The book appears in Navidrome's <code>Audiobooks</code> library under
+its author and title, one track per part. The first part is about five
+minutes long, so you can start listening almost at once. Every later part is
+at least ten minutes, because Tempus remembers your place only in tracks
+longer than that.</p>
+<p><strong>Follow along:</strong></p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>narrate<span class="w"> </span>deadwax<span class="w"> </span>narrate<span class="w"> </span>--list
+docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>narrate
+</code></pre></div>
+<p><code>--list</code> prints one line per book: its short name, its state, how many parts
+are done and, for a held book, why.</p>
+<h2 id="held">When a book is held<a class="headerlink" href="#held" title="Permanent link">&para;</a></h2>
+<p>A book that cannot be read is <strong>held</strong>, never thrown away. <code>--list</code> and the
+service's log say why. The usual reasons:</p>
+<ul>
+<li><strong>A converter or text recognition is missing.</strong> The books image has them
+  all, so this happens only outside it. Install what the reason names.</li>
+<li><strong>The book is locked with DRM</strong> ("DRM: cannot be narrated"). deadwax cannot
+  read it.</li>
+<li><strong>The book's language is unclear.</strong> Open its file in
+  <code>data/home/manifests/books/</code>, set <code>language</code> to <code>en</code> or <code>de</code> and <code>state</code> to
+  <code>extracted</code>, then run <code>deadwax narrate --apply &lt;book&gt;</code>.</li>
+<li><strong>The text does not look right</strong>, for example a scan with too many garbled
+  characters, or one chapter holding most of the book.</li>
+</ul>
+<p>A held book is tried again when the service starts, if the reason has gone
+away (a tool installed, for example). To try one again now, run
+<code>deadwax narrate --retry &lt;book&gt;</code>, or copy the same file into the inbox again.</p>
+<p>A book whose reading fails partway is left as it is and tried again the next
+time the service starts. The parts already made are kept.</p>
+<h2 id="change-a-book">Change a book<a class="headerlink" href="#change-a-book" title="Permanent link">&para;</a></h2>
+<p>Each book has a file in <code>data/home/manifests/books/</code>, named after the book. It
+lists the book's title and author, its chapters (each with <code>include</code> set to
+<code>true</code> or <code>false</code>), its voice, and its parts. It never holds the book's text.
+Edit it, then run:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>narrate<span class="w"> </span>deadwax<span class="w"> </span>narrate<span class="w"> </span>--apply<span class="w"> </span>&lt;book&gt;
+</code></pre></div>
+<p><code>--apply</code> checks your edit and saves it. If the edit changes what is read, the
+parts it affects are read again. Until you run <code>--apply</code>, the service leaves
+that book alone.</p>
+<p>To read a whole book again with today's voice and rules, run
+<code>deadwax narrate --redo &lt;book&gt;</code>. This moves where the parts begin and end, so
+your place in the book is lost.</p>
+<h2 id="voices">The voices<a class="headerlink" href="#voices" title="Permanent link">&para;</a></h2>
+<p>One voice reads a whole book, chosen from the book's main language:</p>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Model</th>
+<th>Voice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>English</td>
+<td>Kokoro v1.0</td>
+<td><code>af_bella</code></td>
+</tr>
+<tr>
+<td>German</td>
+<td>Supertonic 3</td>
+<td>voice 0</td>
+</tr>
+</tbody>
+</table>
+<p>A chapter in another language is read in the book's voice, with a warning in
+the log.</p>
+<p><code>NARRATE_VOICE_EN</code> and <code>NARRATE_VOICE_DE</code> in <code>secrets/.env</code> choose other
+voices for new books. A book already read keeps its voice until you <code>--redo</code>
+it.</p>
+<p>Before a voice reads anything, it speaks a test sentence with a number in it,
+and is refused if the number comes out missing. The voices are downloaded into
+<code>data/home/cache/tts/</code> and refused unless each matches its pinned checksum.</p>
+<h2 id="gpu">GPU or CPU<a class="headerlink" href="#gpu" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Service</th>
+<th>Runs on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>books</code></td>
+<td><code>narrate</code></td>
+<td>the CPU</td>
+</tr>
+<tr>
+<td><code>books-cuda</code></td>
+<td><code>narrate-cuda</code></td>
+<td>an NVIDIA card, through the NVIDIA Container Toolkit</td>
+</tr>
+</tbody>
+</table>
+<p>With <code>books-cuda</code>, if the card is busy or missing, the service says why once in
+its log and reads the rest of that book on the CPU. It tries the card again
+with the next book. A GTX 1070 reads a book 10 to 30 times faster than it
+plays; four threads of a recent desktop CPU about 9 times.</p>
+<p>To see what each voice really runs on, and how fast:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>narrate<span class="w"> </span>deadwax<span class="w"> </span>narrate<span class="w"> </span>--check<span class="w">        </span><span class="c1"># or narrate-cuda</span>
+</code></pre></div>
+<h2 id="licences">The model licences<a class="headerlink" href="#licences" title="Permanent link">&para;</a></h2>
+<p>The voice models are not part of deadwax and are downloaded when first needed.
+By using them you accept their licences, which <code>NOTICE</code> lists in full:</p>
+<ul>
+<li><strong>Kokoro v1.0</strong>: Apache-2.0. Its download includes the espeak-ng
+  pronunciation data, which is GPL-3.0-or-later.</li>
+<li><strong>Supertonic 3</strong>: the <strong>BigScience OpenRAIL-M</strong> licence, which carries
+  binding use restrictions (its Attachment A, reproduced in <code>NOTICE</code>). Read
+  them before you have a German book read.</li>
+<li><strong>sherpa-onnx</strong>, which runs both: Apache-2.0. The NVIDIA CUDA and cuDNN
+  libraries in the <code>narrate-cuda</code> image are under NVIDIA's own licence.</li>
+</ul>
+<h2 id="off">Turn it off<a class="headerlink" href="#off" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Set <code>books = false</code> under <code>[features]</code> in <code>data/home/deadwax.toml</code>.</li>
+<li>Remove <code>books</code> or <code>books-cuda</code> from <code>COMPOSE_PROFILES</code> in <code>.env</code>.</li>
+<li>
+<p>Stop and remove the container (<code>narrate-cuda</code> with an NVIDIA card):</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>stop<span class="w"> </span>narrate<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>narrate
+</code></pre></div>
+</li>
+</ol>
+<p>The audiobook library, the kept originals and the book files stay as they are,
+and Navidrome goes on serving what was read.</p>
+<h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
+<p><strong>Where things are kept.</strong> In the compose setup, everything is under
+<code>data/books/</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inbox/</code></td>
+<td>books waiting to be read, and <code>done/</code> and <code>rejected/</code></td>
+</tr>
+<tr>
+<td><code>audiobooks/</code></td>
+<td>the parts, at <code>&lt;Author&gt;/&lt;Title&gt; [&lt;id&gt;]/</code>, which Navidrome serves</td>
+</tr>
+<tr>
+<td><code>sources/</code></td>
+<td>every file you added, kept exactly as it was, beside the library so Navidrome never serves it</td>
+</tr>
+</tbody>
+</table>
+<p>A book's file in <code>data/home/manifests/books/</code> and its kept original are enough
+to make the whole reading again. Every change to a book file is saved in your
+home's git history, as a playlist's is.</p>
+<p><strong>Audio.</strong> Each part is encoded once, to Opus at 64 kb/s mono. As each part is
+finished, Navidrome is asked to scan that book's folder, so part 1 plays while
+the rest is still being read.</p>
+<p><strong>The service stops itself</strong> rather than go on in two cases: when Navidrome
+lists no library named <code>Audiobooks</code> at start (<code>DEADWAX_AUDIOBOOK_LIBRARY</code> in
+<code>secrets/.env</code> names another), and when the disk of the audiobook library or
+of the kept originals has less than 5 GB free. Its log says which.</p>
+<p><strong>Settings.</strong> In the compose setup the books service sets the folders itself,
+<code>init</code> writes the Navidrome account, and the rest have defaults. Set any of these in <code>secrets/.env</code> to change it:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DEADWAX_AUDIOBOOK_ROOT</code>, <code>DEADWAX_AUDIOBOOK_INBOX</code></td>
+<td>the audiobook library and the inbox; <code>/data/books/audiobooks</code> and <code>/data/books/inbox</code> in a container</td>
+</tr>
+<tr>
+<td><code>DEADWAX_AUDIOBOOK_SOURCES</code></td>
+<td>where originals are kept; beside the library unless set</td>
+</tr>
+<tr>
+<td><code>NAVIDROME_URL</code>, <code>NAVIDROME_USER</code>, <code>NAVIDROME_PASSWORD</code></td>
+<td>an admin account, to ask for each scan</td>
+</tr>
+<tr>
+<td><code>DEADWAX_AUDIOBOOK_LIBRARY</code></td>
+<td>the Navidrome library's name, <code>Audiobooks</code> unless set</td>
+</tr>
+<tr>
+<td><code>NARRATE_VOICE_EN</code>, <code>NARRATE_VOICE_DE</code></td>
+<td>the voice for new books, <code>af_bella</code> and <code>0</code> unless set</td>
+</tr>
+<tr>
+<td><code>REQUEST_UPLOAD_MAX_BYTES</code></td>
+<td>the largest file the phone may share, <code>2GB</code> unless set; a number of bytes, or one with a unit such as <code>500MB</code> or <code>1.5GiB</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Without Docker.</strong> The books image carries ffmpeg, OCRmyPDF with Tesseract's
+English and German data, pandoc and Calibre. Outside it, install those
+yourself; a missing one holds only the books that need it. The voices come from
+an optional extra, which on Linux x86_64 uses k2-fsa's CUDA build of
+sherpa-onnx, published on k2-fsa's own page rather than on PyPI:</p>
+<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span><span class="s2">"deadwax-playlists[narrate]"</span><span class="w"> </span>--pip-args<span class="o">=</span><span class="s2">"--find-links https://k2-fsa.github.io/sherpa/onnx/cuda.html"</span>
+</code></pre></div>
+<p>In a checkout, <code>uv sync --extra narrate</code> finds it unaided.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../features/spotify-api/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Spotify Web API (advanced)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Spotify Web API (advanced)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../sync/deleting/" class="md-footer__link md-footer__link--next" aria-label="Next: Deleting a song">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Deleting a song
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.footer", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

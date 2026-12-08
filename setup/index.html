@@ -1,0 +1,1681 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A playlist that outlives the player.">
+      
+      
+      
+        <link rel="canonical" href="https://asc-lep-ius.github.io/deadwax/setup/">
+      
+      
+        <link rel="prev" href="../why/">
+      
+      
+        <link rel="next" href="../playlists/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>The recommended setup - deadwax</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-recommended-setup" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="deadwax" class="md-header__button md-logo" aria-label="deadwax" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            deadwax
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              The recommended setup
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="deadwax" class="md-nav__button md-logo" aria-label="deadwax" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    deadwax
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../why/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Why deadwax
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The recommended setup
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The recommended setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-setup-is-made-of" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the setup is made of
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-compose-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The compose stack
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The compose stack">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#before-the-first-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before the first start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fill-in-env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fill in .env
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-folders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The folders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The profiles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#first-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#auth-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replacing the auth key
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        deadwax init
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="deadwax init">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#answers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Answers from a file
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#switches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The switches
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../playlists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting your playlists in
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Every feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phone
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phone/shortcut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The phone's shortcut
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/download/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../youtube/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YouTube and your IP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Version checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/deezer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deezer search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/lyrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lyrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/radio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Radio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/spotify-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spotify Web API (advanced)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../books/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Books
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sync
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sync
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sync/deleting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deleting a song
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iphone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    iPhone
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-setup-is-made-of" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the setup is made of
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-compose-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The compose stack
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The compose stack">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#before-the-first-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before the first start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fill-in-env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fill in .env
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-folders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The folders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The profiles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#first-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#auth-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replacing the auth key
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        deadwax init
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="deadwax init">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#answers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Answers from a file
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#switches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The switches
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="the-recommended-setup">The recommended setup<a class="headerlink" href="#the-recommended-setup" title="Permanent link">&para;</a></h1>
+<p>The <a href="https://github.com/asc-lep-ius/deadwax#quickstart">quickstart</a> walks the
+common path. This page is the full reference behind it: every setting and
+folder, and the cases the quickstart leaves out, such as a tailnet with an
+access policy, replacing the Tailscale key, or answering <code>init</code> from a file.</p>
+<h2 id="what-the-setup-is-made-of">What the setup is made of<a class="headerlink" href="#what-the-setup-is-made-of" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A server</td>
+<td>Any always-on Linux machine with Docker and room for your music. deadwax's services run on it for as long as it is up.</td>
+</tr>
+<tr>
+<td><a href="https://www.navidrome.org">Navidrome</a></td>
+<td>The music server. It holds your library and plays it to your phone. deadwax puts your playlists in it and reads your edits back over its OpenSubsonic API.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/eddyizm/tempus">Tempus</a></td>
+<td>The Android player these pages describe. Any OpenSubsonic app works. A playlist you edit in it is saved by deadwax.</td>
+</tr>
+<tr>
+<td><a href="https://tailscale.com">Tailscale</a></td>
+<td>A private network between your own devices. It is the only way in: nothing is opened to the internet, and it tells deadwax which device is asking.</td>
+</tr>
+<tr>
+<td><a href="https://http-shortcuts.rmy.ch/">HTTP Shortcuts</a></td>
+<td>An Android app that runs a small script from the home screen or the share menu. It is the phone's side of <a href="../phone/">adding songs and playlists</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>These pages assume an Android phone; <a href="../iphone/">iPhone</a> covers the other.
+deadwax also runs without Docker, anywhere Python and git do, but every command
+here is written for the compose setup.</p>
+<h2 id="the-compose-stack">The compose stack<a class="headerlink" href="#the-compose-stack" title="Permanent link">&para;</a></h2>
+<p><code>compose.yaml</code> runs everything: Navidrome, a Tailscale container that puts
+Navidrome and the phone service on your tailnet, and one container for each
+deadwax service. <strong>No container opens a port on the server.</strong> Your tailnet is
+the only way in.</p>
+<p>Once it runs, Navidrome is at <code>https://deadwax.&lt;your tailnet&gt;.ts.net/</code> and the
+phone service at <code>https://deadwax.&lt;your tailnet&gt;.ts.net:8443/</code>.</p>
+<h3 id="before-the-first-start">Before the first start<a class="headerlink" href="#before-the-first-start" title="Permanent link">&para;</a></h3>
+<p>In the <a href="https://login.tailscale.com/admin">Tailscale admin console</a>:</p>
+<ol>
+<li>On the <strong>DNS</strong> page, turn on <strong>MagicDNS</strong> and <strong>HTTPS Certificates</strong>.</li>
+<li>Under <strong>Settings → Keys</strong>, choose <strong>Generate auth key</strong> and copy the key.</li>
+</ol>
+<p><strong>Which key to make.</strong> On a new tailnet, the key as Tailscale offers it is
+right. If your tailnet has an access policy that uses tags, give the key a tag
+the phone may reach: the server tag such a policy already uses, <code>tag:server</code>
+say. An untagged key makes a node owned by you, and the policy may let nothing
+reach it.</p>
+<p>With a tagged key, <code>init</code> cannot suggest your login, so you type it:</p>
+<ul>
+<li>If your phone is signed in to Tailscale as a user, type the login that
+  <code>tailscale whois &lt;the phone's tailnet address&gt;</code> shows.</li>
+<li>If your phone is tagged too, it has no login: see
+  <a href="../phone/#identity">Who you are</a>.</li>
+</ul>
+<h3 id="fill-in-env">Fill in <code>.env</code><a class="headerlink" href="#fill-in-env" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>.env.example<span class="w"> </span>.env<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>.env
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What to put</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TS_AUTHKEY</code></td>
+<td>The Tailscale auth key.</td>
+</tr>
+<tr>
+<td><code>PUID</code>, <code>PGID</code></td>
+<td>What <code>id -u</code> and <code>id -g</code> print. Every container, Navidrome too, runs as this user.</td>
+</tr>
+<tr>
+<td><code>TZ</code></td>
+<td>Your time zone, such as <code>Europe/Berlin</code>. Every container keeps its clock in it, and the radio is rebuilt at 05:00 in it. Left at <code>UTC</code>, that is 05:00 UTC.</td>
+</tr>
+<tr>
+<td><code>COMPOSE_PROFILES</code></td>
+<td>Which optional services run: see <a href="#the-profiles">The profiles</a>. It comes set to <code>phone,download,radio</code>.</td>
+</tr>
+<tr>
+<td><code>DEADWAX_HOME_PATH</code>, <code>MUSIC_PATH</code>, <code>BOOKS_PATH</code>, <code>NAVIDROME_DATA_PATH</code>, <code>TAILSCALE_STATE_PATH</code></td>
+<td>Where the folders are. Leave them as they are to keep everything under <code>data/</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><code>.env</code> holds only these. deadwax's own settings, such as the Navidrome login
+and the phone's token, go in <code>secrets/.env</code> in the home, which <code>init</code> writes.</p>
+<h3 id="the-folders">The folders<a class="headerlink" href="#the-folders" title="Permanent link">&para;</a></h3>
+<p>Make every folder before the first start, the book folders too, even if you
+never use books. If Docker has to make a folder, root owns it, and no container
+can write to it.</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>data/home<span class="w"> </span>data/music/library<span class="w"> </span>data/navidrome<span class="w"> </span>data/tailscale<span class="w"> </span><span class="se">\</span>
+<span class="w">         </span>data/books/audiobooks<span class="w"> </span>data/books/inbox<span class="w"> </span>data/books/sources
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/home</code></td>
+<td>The deadwax home: your playlists as a git repository, the caches, and <code>secrets/.env</code>.</td>
+</tr>
+<tr>
+<td><code>data/music</code></td>
+<td><code>library/</code>, the music Navidrome serves, and beside it the archive of songs you deleted.</td>
+</tr>
+<tr>
+<td><code>data/books</code></td>
+<td>The audiobook library, the inbox you copy books into, and the kept originals.</td>
+</tr>
+<tr>
+<td><code>data/navidrome</code></td>
+<td>Navidrome's database.</td>
+</tr>
+<tr>
+<td><code>data/tailscale</code></td>
+<td>The Tailscale container's identity, so a restart is the same device.</td>
+</tr>
+</tbody>
+</table>
+<p>The deadwax checkout ignores <code>data/</code>. If you put the folders somewhere else,
+keep them out of any other git checkout: the home becomes a git repository of
+its own.</p>
+<h3 id="the-profiles">The profiles<a class="headerlink" href="#the-profiles" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Starts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(always)</td>
+<td><code>tailscale</code>, <code>navidrome</code>, and <code>sync</code>, which runs <code>deadwax sync --watch</code> and keeps your playlists and Navidrome in step</td>
+</tr>
+<tr>
+<td><code>phone</code></td>
+<td><code>request</code>, which runs <code>deadwax request --serve</code> for the phone: see <a href="../phone/">Phone</a></td>
+</tr>
+<tr>
+<td><code>download</code></td>
+<td><code>acquire</code>, which runs <code>deadwax acquire --watch</code> and downloads your songs: see <a href="../features/download/">Download</a></td>
+</tr>
+<tr>
+<td><code>radio</code></td>
+<td><code>radio</code>, which runs <code>deadwax radio --watch</code> and rebuilds the radio playlists once a day: see <a href="../features/radio/">Radio</a></td>
+</tr>
+<tr>
+<td><code>books</code> or <code>books-cuda</code></td>
+<td><code>narrate</code>, which runs <code>deadwax narrate --watch</code>; <code>books-cuda</code> starts <code>narrate-cuda</code>, for an NVIDIA graphics card: see <a href="../books/">Books</a></td>
+</tr>
+</tbody>
+</table>
+<p><code>COMPOSE_PROFILES</code> lists the profiles a plain <code>docker compose up -d</code> starts. It
+has to agree with the <a href="#switches">switches</a> in <code>deadwax.toml</code>. A container whose
+switch is off does not crash and restart: it waits, and its log says which
+switch to turn on or which profile to drop.</p>
+<h3 id="first-start">First start<a class="headerlink" href="#first-start" title="Permanent link">&para;</a></h3>
+<p>Start the core:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>tailscale<span class="w"> </span>navidrome<span class="w"> </span>sync
+</code></pre></div>
+<p>Open <code>https://deadwax.&lt;your tailnet&gt;.ts.net/</code> and create Navidrome's admin
+account on the page it shows. Then run <a href="#init"><code>init</code></a>.</p>
+<p>Until <code>init</code> has written <code>secrets/.env</code>, every deadwax container waits and
+logs the <code>init</code> command once a minute. <code>acquire</code> also waits until you have
+imported a playlist.</p>
+<p>If another device on your tailnet is already called <code>deadwax</code>, yours is called
+<code>deadwax-1</code>, and its address is <code>https://deadwax-1.&lt;your tailnet&gt;.ts.net/</code>.</p>
+<p>The images contain none of the tools that fetch audio. The first time
+<code>acquire</code> or <code>request</code> starts, it installs them into <code>cache/tools/</code> in the
+home, at the versions <code>docker/tools.lock</code> pins. That start takes a minute
+longer and needs the network; later starts reuse them, and fetch the latest
+yt-dlp, since YouTube changes often. <a href="../features/download/">Download</a> has the
+details, and <a href="../youtube/">YouTube and your IP</a> says how deadwax treats YouTube:
+read both before you start <code>acquire</code>.</p>
+<h3 id="auth-key">Replacing the auth key<a class="headerlink" href="#auth-key" title="Permanent link">&para;</a></h3>
+<p>The Tailscale container keeps its identity in <code>data/tailscale/</code>, so once it
+has started, a new key in <code>.env</code> alone changes nothing. To replace the key:</p>
+<ol>
+<li>
+<p>Remove the container:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>rm<span class="w"> </span>-sf<span class="w"> </span>tailscale
+</code></pre></div>
+</li>
+<li>
+<p>Delete the old node in the Tailscale admin console, or it keeps the name
+   <code>deadwax</code>.</p>
+</li>
+<li>Empty <code>data/tailscale/</code>, or wherever <code>TAILSCALE_STATE_PATH</code> points. The
+   container writes it as root, so this may need <code>sudo</code>.</li>
+<li>Put the new key in <code>.env</code>.</li>
+<li>
+<p>Start everything again:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+</code></pre></div>
+</li>
+</ol>
+<h2 id="init">deadwax init<a class="headerlink" href="#init" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>sync<span class="w"> </span>deadwax<span class="w"> </span>init
+</code></pre></div>
+<p><code>init</code> asks a few questions and writes deadwax's settings for you. It suggests
+an answer wherever it can; press enter to take it. It asks, in this order:</p>
+<ol>
+<li><strong>Which features to run.</strong> These are the <a href="#switches">switches</a>. Type the
+   full list you want, separated by commas; what you type replaces the ticked
+   list.</li>
+<li><strong>Where the music library is.</strong> In the compose setup, press enter to take
+   <code>/data/music/library</code>.</li>
+<li><strong>Navidrome's address, user and password.</strong> The address is
+   <code>http://navidrome:4533</code>. <code>init</code> logs in at once; if Navidrome refuses, it
+   says so and asks again.</li>
+<li><strong>A contact for MusicBrainz</strong>, an email address or a web address.
+   MusicBrainz asks every program that uses it for one.</li>
+<li><strong>Whether you have Spotify playlists to bring over.</strong> See
+   <a href="../playlists/#exportify">Getting your playlists in</a>.</li>
+<li><strong>With the phone on:</strong> the Tailscale login your phone is signed in with,
+   then, only for a tagged phone, its capability. It also makes the phone's
+   token. See <a href="../phone/#identity">Who you are</a>.</li>
+<li><strong>With books on:</strong> the audiobook library and inbox folders. In the compose
+   setup, press enter at both: the books service already knows where they are.</li>
+<li><strong>With versions or the Spotify Web API on:</strong> the keys they need. See
+   <a href="../features/versions/">Version checks</a> and
+   <a href="../features/spotify-api/">Spotify Web API</a>.</li>
+</ol>
+<p>Then it makes the home a git repository, writes <code>secrets/.env</code> (mode 600) and
+<code>deadwax.toml</code>, and commits <code>deadwax.toml</code>. If you named a Spotify export, it
+imports it. Last, it runs <a href="../troubleshooting/"><code>deadwax doctor</code></a> and lists what
+is left to do. Passwords and tokens are never shown on screen.</p>
+<p><strong>Running it again is safe.</strong> Each question shows the current value, and enter
+keeps it: only what you type changes, and the rest of <code>secrets/.env</code>, comments
+included, stays as it was. A setting that is still empty stays empty on enter;
+type <code>+</code> to take the suggestion instead.</p>
+<p><strong>Stopping halfway.</strong> Ctrl-D or Ctrl-C keeps what you have answered so far.
+Run <code>init</code> again to finish.</p>
+<p><strong>A home with other files in it.</strong> <code>init</code> makes the home a git repository only
+if it is empty, apart from <code>cache/</code>, <code>secrets/</code>, <code>exports/</code> and
+<code>deadwax.toml</code>. A home that holds anything else and is not already a git
+repository is refused before any question is asked.</p>
+<h3 id="answers">Answers from a file<a class="headerlink" href="#answers" title="Permanent link">&para;</a></h3>
+<p>For scripted installs and CI, <code>init</code> can take every answer from a TOML file
+and ask nothing. The file holds the Navidrome password, so keep it beside
+<code>secrets/.env</code>, at <code>data/home/secrets/answers.toml</code>, mode 600; <code>init</code> warns
+when other users can read it. Then run:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>sync<span class="w"> </span>deadwax<span class="w"> </span>init<span class="w"> </span>--answers<span class="w"> </span>secrets/answers.toml
+</code></pre></div>
+<p>The file names each answer by its setting, plus two keys of its own:
+<code>features</code>, the list of switches, and <code>spotify</code>, which is an Exportify zip's
+path or its name in <code>exports/</code>, <code>false</code> for none, or <code>"api"</code> for the Spotify
+Web API.</p>
+<div class="highlight"><pre><span></span><code><span class="n">features</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"phone"</span><span class="p">,</span><span class="w"> </span><span class="s2">"download"</span><span class="p">,</span><span class="w"> </span><span class="s2">"lyrics"</span><span class="p">,</span><span class="w"> </span><span class="s2">"radio"</span><span class="p">]</span>
+<span class="n">spotify</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="n">DEADWAX_LIBRARY_ROOT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/data/music/library"</span>
+<span class="n">NAVIDROME_URL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"http://navidrome:4533"</span>
+<span class="n">NAVIDROME_USER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"admin"</span>
+<span class="n">NAVIDROME_PASSWORD</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"..."</span>
+<span class="n">MUSICBRAINZ_CONTACT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"you@example.org"</span>
+</code></pre></div>
+<p>An answer the file leaves out is kept from <code>secrets/.env</code>, or takes <code>init</code>'s
+suggestion where it has one, such as a new phone token. Any other missing
+answer, a refused one, or a key <code>init</code> does not ask fails the run. Each one is
+named, and nothing is written.</p>
+<p><strong>A tagged phone</strong> has no login to give (see
+<a href="../phone/#identity">Who you are</a>). Give an empty login and the
+capability your tailnet grants the phone:</p>
+<div class="highlight"><pre><span></span><code><span class="n">REQUEST_OWNER_LOGIN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span>
+<span class="n">REQUEST_OWNER_CAPABILITY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"example.com/cap/deadwax-request"</span>
+</code></pre></div>
+<p>The empty login means "set nothing": a login <code>secrets/.env</code> already holds is
+kept, and none is suggested. The capability is shaped like
+<code>example.com/cap/&lt;name&gt;</code>, and must be the same name as in your tailnet grant and
+in the <code>AcceptAppCaps</code> list of <code>docker/serve.json</code>. A file that gives the phone
+neither still writes, and the <code>doctor</code> report at the end says what is missing.</p>
+<p><strong>Books in the compose setup.</strong> The books service sets its own audiobook
+folders, so tick <code>books</code> and leave both folders empty, as pressing enter does
+when <code>init</code> asks. With the rest of the answers above:</p>
+<div class="highlight"><pre><span></span><code><span class="n">features</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"phone"</span><span class="p">,</span><span class="w"> </span><span class="s2">"download"</span><span class="p">,</span><span class="w"> </span><span class="s2">"lyrics"</span><span class="p">,</span><span class="w"> </span><span class="s2">"radio"</span><span class="p">,</span><span class="w"> </span><span class="s2">"books"</span><span class="p">]</span>
+<span class="n">DEADWAX_AUDIOBOOK_ROOT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span>
+<span class="n">DEADWAX_AUDIOBOOK_INBOX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span>
+</code></pre></div>
+<p>The empty folders are for the compose setup only. Outside it, nothing sets
+them for you, so give both folders: left empty, no book is narrated, and the
+<code>doctor</code> report at the end names both as missing. As with the login, an empty
+folder keeps one <code>secrets/.env</code> already holds. In the compose setup, a folder
+under <code>/data/books</code> is refused: <code>init</code> runs in the <code>sync</code> container, which
+cannot see those folders.</p>
+<p>These three, the login and the two book folders, are the only settings that may
+be an empty string. Leaving a book folder out of the file still fails the run.</p>
+<h2 id="switches">The switches<a class="headerlink" href="#switches" title="Permanent link">&para;</a></h2>
+<p><code>deadwax.toml</code> in the home says which optional features this install runs.
+After <code>init</code> with the suggested answers, it holds these switches:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[features]</span>
+<span class="n">phone</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w">    </span><span class="c1"># add songs and playlists from the phone</span>
+<span class="n">download</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w">    </span><span class="c1"># download the songs your playlists name</span>
+<span class="n">spotify-api</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w">   </span><span class="c1"># read Spotify playlists through the Spotify Web API</span>
+<span class="n">books</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w">   </span><span class="c1"># read books aloud into an audiobook library</span>
+<span class="n">versions</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w">   </span><span class="c1"># find and replace live and acoustic cuts</span>
+<span class="n">deezer</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w">   </span><span class="c1"># ask Deezer's search first on the phone</span>
+<span class="n">lyrics</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w">    </span><span class="c1"># each song's lyrics, from LRCLIB</span>
+<span class="n">radio</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w">    </span><span class="c1"># daily radio playlists from what you listen to</span>
+</code></pre></div>
+<p>To change them, run <code>init</code> again, or edit the file. <code>init</code> commits the file;
+your own edits are yours to commit.</p>
+<p><strong>Good to know:</strong></p>
+<ul>
+<li>Your playlists themselves have no switch and are always on: importing,
+  <code>resolve</code>, <code>render</code>, <code>library</code> and <code>sync</code>.</li>
+<li>A switch the file leaves out is on, except <code>deezer</code>, which is off unless the
+  file turns it on.</li>
+<li>A command whose feature is off refuses before it does anything, and names
+  the line to change.</li>
+<li>A switch deadwax does not know, or a value other than <code>true</code> or <code>false</code>,
+  stops every command. A typo should never quietly leave a feature on or off.</li>
+<li>A switch only allows a feature. Nothing runs until you start its service or
+  run its command.</li>
+</ul>
+<p>Each switch has its own page, saying what it does, what it needs and how to
+turn it off: <a href="../phone/">Phone</a>, <a href="../features/download/">Download</a>,
+<a href="../features/spotify-api/">Spotify Web API</a>, <a href="../books/">Books</a>,
+<a href="../features/versions/">Version checks</a>, <a href="../features/deezer/">Deezer search</a>,
+<a href="../features/lyrics/">Lyrics</a> and <a href="../features/radio/">Radio</a>.</p>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
+<p><a href="../playlists/">Bring your playlists in</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../why/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Why deadwax">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Why deadwax
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../playlists/" class="md-footer__link md-footer__link--next" aria-label="Next: Getting your playlists in">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Getting your playlists in
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.footer", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
